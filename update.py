@@ -1,0 +1,194 @@
+"""Weekly run: refresh data, retrain, write picks.json for the app.
+
+Files it writes
+  data/*.csv         one file per league per season (saved between runs)
+  picks.json         picks for games in the next 8 days (the app reads this)
+  pick_history.csv   every pick, locked at kickoff, then graded
+"""
+import json, math, os
+
+os.environ.setdefault("FOOTBALL_DATA_DIR", "data")
+os.environ.setdefault("REFRESH_LATEST", "1")
+
+import numpy as np
+import pandas as pd
+import football_model as m
+
+DAYS_AHEAD = 8
+HISTORY = "pick_history.csv"
+NOW = pd.Timestamp.now(tz="America/New_York").tz_localize(None)
+
+
+def upcoming_nfl():
+    g = pd.read_csv(f"{m.NFLVERSE}/schedules/games.csv")
+    g = g[g["home_score"].isna()].copy()
+    out = []
+    for r in g.itertuples(index=False):
+        kick = str(r.gametime) if pd.notna(r.gametime) else "13:00"
+        out.append(dict(league="nfl", game_id=r.game_id, week=int(r.week),
+                        start=pd.Timestamp(f"{r.gameday} {kick}"),
+                        home=m.TEAM_FIX.get(r.home_team, r.home_team),
+                        away=m.TEAM_FIX.get(r.away_team, r.away_team),
+                        neutral=str(r.location).lower() == "neutral",
+                        line=m.num(r.spread_line)))
+    return out
+
+
+def upcoming_college_cfbd():
+    lines = {}
+    for stype in ["regular", "postseason"]:
+        for g in m.cfbd("/lines", {"year": m.CUR_SEASON, "seasonType": stype}) or []:
+            books = sorted(g.get("lines") or [],
+                           key=lambda b: str(b.get("provider")).lower() != "consensus")
+            vals = [m.num(b.get("spread")) for b in books]
+            vals = [v for v in vals if v == v]
+            if vals:
+                lines[str(g["id"])] = -vals[0]
+    return [dict(league="college", game_id="cfb_" + g["id"], week=g["week"],
+                 start=g["et"].tz_localize(None), home=g["home"], away=g["away"],
+                 neutral=bool(g["neutral"]), line=lines.get(g["id"], float("nan")))
+            for g in m.cfbd_games(m.CUR_SEASON) if not g["completed"]]
+
+
+def upcoming_college():
+    if m.CFBD_API_KEY:
+        try:
+            return upcoming_college_cfbd()
+        except Exception as e:
+            print("College schedule unavailable:", str(e)[:120])
+            return []
+    out = []
+    for d in range(DAYS_AHEAD + 1):
+        day = (NOW + pd.Timedelta(days=d)).strftime("%Y%m%d")
+        data = m.espn("scoreboard", {"dates": day, "groups": 80, "limit": 1000})
+        if data is None:
+            print("College schedule unavailable for", day)
+            break
+        for ev in data.get("events", []):
+            if ev.get("status", {}).get("type", {}).get("state") != "pre":
+                continue
+            comp = (ev.get("competitions") or [{}])[0]
+            side = {c.get("homeAway"): c["team"].get("displayName")
+                    for c in comp.get("competitors", [])}
+            if "home" not in side or "away" not in side:
+                continue
+            start = pd.to_datetime(ev["date"], utc=True).tz_convert("America/New_York").tz_localize(None)
+            line, _ = m.college_odds(m.espn("summary", {"event": ev["id"]}) or {})
+            out.append(dict(league="college", game_id="cfb_" + str(ev["id"]),
+                            week=ev.get("week", {}).get("number"), start=start,
+                            home=side["home"], away=side["away"],
+                            neutral=bool(comp.get("neutralSite")), line=line))
+    return out
+
+
+def make_pick(g):
+    has_line = g["line"] == g["line"]
+    p = m.predict_matchup(g["home"], g["away"], g["league"], neutral=g["neutral"],
+                          primetime=g["start"].hour >= 19,
+                          line=g["line"] if has_line else None,
+                          date=g["start"].normalize(), week=g["week"])
+    if p is None:
+        return None
+    home_wins = p["margin"] >= 0
+    miss = p["vegas_miss"]
+    hp, ap = round(p["home_pts"]), round(p["away_pts"])
+    if home_wins and hp <= ap:            # rounding must not show a tie
+        hp = ap + 1
+    elif not home_wins and ap <= hp:
+        ap = hp + 1
+    return {
+        "league": g["league"], "game_id": g["game_id"], "week": g["week"],
+        "kickoff_et": g["start"].strftime("%Y-%m-%d %H:%M"),
+        "home": g["home"], "away": g["away"],
+        "home_favored_by": g["line"] if has_line else None,
+        "home_pts": hp, "away_pts": ap,
+        "home_win_prob": round(p["home_win_prob"], 3),
+        "winner_pick": g["home"] if home_wins else g["away"],
+        "is_underdog_pick": bool(has_line and p["margin"] * g["line"] < 0),
+        "spread_pick": None if miss is None else (g["home"] if miss > 0 else g["away"]),
+        "spread_edge_pts": None if miss is None else round(abs(miss), 2),
+    }
+
+
+def update_history(picks, data):
+    """Picks can change until kickoff, then they are locked and graded."""
+    cols = list(picks[0]) if picks else []
+    old = pd.read_csv(HISTORY) if os.path.exists(HISTORY) else pd.DataFrame()
+    if len(old) and picks:
+        old = old[~old["game_id"].isin([p["game_id"] for p in picks])]
+    new = pd.DataFrame(picks, columns=cols)
+    h = pd.concat([x for x in (old, new) if len(x)], ignore_index=True) if len(old) or len(new) else new
+    if h.empty:
+        return h
+    margin = (data[data["home_away"] == "home"].drop_duplicates("game_id")
+              .set_index("game_id")["margin"])
+    h["final_margin"] = h["game_id"].map(margin)
+    f, line = h["final_margin"], pd.to_numeric(h["home_favored_by"], errors="coerce")
+    won = (h["winner_pick"] == h["home"]) == (f > 0)
+    h["winner_right"] = won.astype(float).where(f.notna() & (f != 0))
+    cover = (h["spread_pick"] == h["home"]) == (f > line)
+    h["spread_right"] = cover.astype(float).where(
+        f.notna() & line.notna() & (f != line) & h["spread_pick"].notna())
+    h = h.sort_values(["kickoff_et", "game_id"])
+    h.to_csv(HISTORY, index=False)
+    return h
+
+
+def live_record(h):
+    out = {}
+    if h.empty:
+        return out
+    for lg, x in h.groupby("league"):
+        dogs = x[x["is_underdog_pick"].astype(str) == "True"]
+        out[lg] = {}
+        for name, s in [("winners", x["winner_right"]), ("spread", x["spread_right"]),
+                        ("underdogs", dogs["winner_right"])]:
+            s = s.dropna()
+            out[lg][name] = {"right": int(s.sum()), "games": len(s)}
+    return out
+
+
+def clean(x):
+    """JSON has no NaN."""
+    if isinstance(x, dict):
+        return {k: clean(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [clean(v) for v in x]
+    if isinstance(x, np.generic):
+        x = x.item()
+    return None if isinstance(x, float) and not math.isfinite(x) else x
+
+
+def main():
+    data = m.get_data()
+    raw = m.walk_forward(data)
+    results = m.run_backtest(raw)
+    m.DATA = data
+    m.LIVE_PARAMS, m.LIVE_VM = m.fit_live(raw)
+
+    games = upcoming_nfl() + (upcoming_college() if "college" in m.LIVE_PARAMS else [])
+    end = NOW + pd.Timedelta(days=DAYS_AHEAD)
+    games = [g for g in games if NOW < g["start"] <= end and g["league"] in m.LIVE_PARAMS]
+    picks = []
+    for g in sorted(games, key=lambda g: g["start"]):
+        try:
+            p = make_pick(g)
+            if p:
+                picks.append(p)
+        except Exception as e:
+            print("skipped", g["game_id"], repr(e)[:150])
+    if games and not picks:
+        print("WARNING: games found but no picks made (normal in weeks 1-2)")
+
+    hist = update_history(picks, data)
+    out = {"updated_et": NOW.strftime("%Y-%m-%d %H:%M"), "picks": picks,
+           "live_record": live_record(hist),
+           "backtest": m.grade_all(results).to_dict("records"),
+           "backtest_underdogs": m.underdog_table(results).to_dict("records")}
+    with open("picks.json", "w") as f:
+        json.dump(clean(out), f, indent=1, allow_nan=False)
+    print(f"\nWrote picks.json: {len(picks)} picks from {len(games)} upcoming games")
+
+
+if __name__ == "__main__":
+    main()

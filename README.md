@@ -1,0 +1,23 @@
+# Football picks
+
+Runs by itself every Tuesday and Saturday morning, retrains the model and saves:
+
+- `picks.json` - picks for the next 8 days (the app reads this)
+- `pick_history.csv` - every pick, locked at kickoff, then graded
+- `data/` - saved game stats
+
+## Setup
+1. Make a new **public** repository on github.com.
+2. Add file > Upload files: `football_model.py`, `update.py`, `requirements.txt`, `README.md`.
+3. Add file > Create new file. Name it exactly `.github/workflows/weekly.yml` and paste in
+   the contents of `weekly.yml`. Commit.
+4. Actions tab > Update picks > Run workflow.
+
+The first run downloads every season, so it can take a few hours. College is the slow part.
+If a run fails, press Run workflow again: finished seasons are saved.
+
+Before the first run, add your college key: Settings > Secrets and variables > Actions >
+New repository secret. Name it `CFBD_API_KEY` and paste the key as the value.
+Never put the key in the code, because this repository is public.
+
+NFL data: nflverse. College data: ESPN.
