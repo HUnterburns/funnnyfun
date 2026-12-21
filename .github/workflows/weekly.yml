@@ -1,0 +1,35 @@
+name: Update picks
+
+on:
+  schedule:
+    - cron: "17 11 * * 2"   # Tuesday morning: last week's results
+    - cron: "17 11 * * 6"   # Saturday morning: final injury reports
+  workflow_dispatch:        # adds a "Run workflow" button
+
+permissions:
+  contents: write           # lets it save picks.json back to the repo
+
+concurrency:
+  group: update-picks
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -u update.py
+        env:
+          CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
+      - name: Save results
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in data picks.json pick_history.csv; do [ -e "$f" ] && git add -A "$f"; done
+          git diff --cached --quiet || git commit -m "Update picks"
+          git push
