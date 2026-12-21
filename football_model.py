@@ -519,12 +519,14 @@ def pick(d, *names):
 
 
 _CFBD_NAMES = {}
+CFBD_SHORT = {}          # full name -> scoreboard abbreviation
 
 
 def cfbd_names():
     """team id -> 'Georgia Bulldogs'"""
     if not _CFBD_NAMES:
         for x in cfbd("/teams", {}, must=True):
+            CFBD_SHORT[f"{x.get('school')} {x.get('mascot') or ''}".strip()] = x.get("abbreviation")
             _CFBD_NAMES[pick(x, "id")] = f"{x.get('school')} {x.get('mascot') or ''}".strip()
     return _CFBD_NAMES
 
@@ -1623,7 +1625,7 @@ def predict_matchup(home, away, league="nfl", neutral=False, primetime=False, li
         print(f"  -> lean {side}" + ("  (small edge - pass)" if abs(miss) < min(m for m in MIN_EDGE if m > 0) else ""))
     return {"home": home, "away": away, "home_pts": hp, "away_pts": ap,
             "margin": margin, "total": total, "home_win_prob": prob,
-            "vegas_miss": miss}
+            "vegas_miss": miss, "cats": {c: round(float(f[prefix + c]), 2) for c in CATS}}
 
 
 # ============================================================

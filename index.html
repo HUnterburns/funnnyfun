@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gridiron Slots</title>
+<meta name="claude:search" content="A football slot machine app. Pull the lever and the reels land on a real upcoming NFL or college game, then see the model's projected score, spread, win chance and nine-category breakdown. Dark navy with gold, in the style of a fantasy football app.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070B18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gridiron">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--gold:#F5C542;--ink:#F4F1E8;--dim:#B9C0D8;--card:#0F1630;--line:#2A3566;--in:#16204A;--blue:#5AC8FF;--green:#1FD17A}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 620px at 50% 0,#16224A,#070B18) no-repeat #070B18;color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:460px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:18px}
+section{display:flex;flex-direction:column;gap:18px}
+h1,h2,.b{font-family:Bungee,Inter,sans-serif;font-weight:400;margin:0;line-height:1.1}
+h1{font-size:clamp(27px,8.6vw,36px);color:var(--gold);text-align:center;text-shadow:0 0 18px #f5c54273}
+h2{font-size:26px;color:var(--gold)}
+p{margin:0}.dim{color:var(--dim)}.s{font-size:13px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:13px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tabs{display:flex;gap:6px;background:#111833;border:1px solid var(--line);border-radius:99px;padding:4px;align-self:center}
+.tabs button{min-height:44px;padding:0 24px;border-radius:99px;font-weight:600;color:var(--dim)}
+.tabs [aria-pressed=true]{background:var(--gold);color:#101425;font-weight:700}
+.slot{display:flex;gap:8px}
+.box{flex:1;background:linear-gradient(#2B1A05,#4A2E08);border:3px solid var(--gold);border-radius:24px;padding:14px 11px;box-shadow:0 0 28px #f5c54240,inset 0 0 18px #0009;display:flex;flex-direction:column;gap:11px;text-align:center}
+.lights{display:flex;justify-content:center;gap:9px}.lights i{width:8px;height:8px;border-radius:50%;background:var(--gold)}.lights i:nth-child(even){background:#FF5A5F}
+.spin .lights i{animation:blink .3s infinite alternate}.spin .lights i:nth-child(even){animation-delay:.15s}
+@keyframes blink{to{opacity:.2}}
+.reels{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,2fr) minmax(0,5fr);gap:7px}
+.reel{background:#F7F3E6;color:#101425;border-radius:12px;height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;overflow:hidden;box-shadow:inset 0 12px 14px #0004,inset 0 -12px 14px #0004}
+.reel small{font-size:12px;font-weight:600;color:#5A6178}.reel .b{white-space:nowrap}
+.reel.go .b{animation:roll .11s linear infinite;filter:blur(1.5px)}
+@keyframes roll{from{transform:translateY(-34px);opacity:.3}50%{opacity:1}to{transform:translateY(34px);opacity:.3}}
+.lever{width:46px;display:flex;flex-direction:column;align-items:center;align-self:center;height:190px;touch-action:manipulation}
+.lever i{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FF8A8E,#D62F35 70%);box-shadow:0 4px 10px #0008;transition:transform .25s;z-index:1}
+.lever u{width:8px;flex:1;background:linear-gradient(90deg,#8D96B3,#E3E7F2,#8D96B3);border-radius:4px;transition:transform .25s;transform-origin:bottom}
+.lever s{width:28px;height:22px;border-radius:6px;background:#3A4677}
+.spin .lever i{transform:translateY(96px)}.spin .lever u{transform:scaleY(.25)}
+.score{display:flex;justify-content:space-around;align-items:end;text-align:center}.score .b{display:block;font-size:44px}
+.win{color:var(--gold)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile{background:var(--in);border-radius:12px;padding:10px}.tile span{display:block;font-size:13px;color:var(--dim)}.tile b{font-size:16px;overflow-wrap:anywhere}
+.cta{min-height:48px;border-radius:14px;background:var(--gold);color:#101425;font-weight:700;width:100%}
+.link{color:var(--gold);font-weight:600;min-height:44px;align-self:center}
+.back{align-self:flex-start}
+.bar{height:10px;border-radius:99px;background:var(--gold);overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}
+.lean{background:#1A2A1E;border-color:#1FA35C}
+.cat{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:8px;font-size:13px}
+.track{position:relative;height:12px;background:var(--in);border-radius:6px}.track::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#8D96B3}
+.track i{position:absolute;top:0;bottom:0;border-radius:6px}
+.game{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;text-align:left;width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.game span{display:block}.game>span:last-child{text-align:right;flex:none}
+.tag{font-size:13px;font-weight:600;color:var(--dim)}.tag.hot{color:var(--green)}
+#games{display:flex;flex-direction:column;gap:9px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section id="home">
+  <div><h1>GRIDIRON SLOTS</h1><p class="dim s" style="text-align:center">Pull the lever. Get the pick.</p></div>
+  <div class="tabs" role="group" aria-label="League"><button id="nfl" aria-pressed="true">NFL</button><button id="college" aria-pressed="false">College</button></div>
+  <div class="slot" id="slot">
+    <div class="box">
+      <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="reels">
+        <div class="reel" id="r0"><small>Away</small><span class="b"></span></div>
+        <div class="reel" id="r1"><small>at</small><span class="b" style="font-size:22px;color:#1B8F50">@</span></div>
+        <div class="reel" id="r2"><small>Home</small><span class="b"></span></div>
+      </div>
+      <p class="s" id="when" style="color:#FFE08A">Loading this week's games...</p>
+    </div>
+    <button class="lever" id="lever" aria-label="Pull the lever"><i></i><u></u><s></s></button>
+  </div>
+  <div class="card" id="quick" aria-live="polite" hidden></div>
+  <button class="link" id="toList">Or pick a game from this week</button>
+  <p class="dim s" id="foot" style="text-align:center"></p>
+</section>
+<section id="detail" hidden></section>
+<section id="list" hidden>
+  <button class="link back" data-home>‹ Back to the machine</button>
+  <div><h2>THIS WEEK</h2><p class="dim s">Tap a game for the full prediction. Green means the model disagrees with Vegas by 2 points or more.</p></div>
+  <div id="games"></div>
+</section>
+</main>
+<script>
+{
+/*SAMPLE*/const EMBED=null;/*END*/
+const $=i=>document.getElementById(i);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const CATS={pass_def:'Pass defense',run_def:'Run defense',run_off:'Run offense',pass_off:'Pass offense',primetime:'Primetime',point_diff:'Point differential',record:'Record',sor:'Strength of record',qb:'Quarterback'};
+let data=null,league='nfl',cur=null,busy=false,last={};
+
+// where the picks live: this repo's main branch, straight from GitHub
+function sources(){
+  const h=location.hostname.match(/^([^.]+)\.github\.io$/i),repo=location.pathname.split('/')[1];
+  const s=['picks.json?t='+Date.now()];
+  if(h&&repo)s.unshift(`https://raw.githubusercontent.com/${h[1]}/${repo}/HEAD/picks.json?t=`+Date.now());
+  return s;
+}
+function start(p){
+  if(p.kickoff_utc)return new Date(p.kickoff_utc);
+  // older files hold Eastern time only: find Eastern's offset on that date
+  const u=new Date(p.kickoff_et.replace(' ','T')+':00Z');
+  const e=new Date(u.toLocaleString('en-US',{timeZone:'America/New_York'})),z=new Date(u.toLocaleString('en-US',{timeZone:'UTC'}));
+  return new Date(+u+(z-e));
+}
+const when=p=>start(p).toLocaleString([],{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+const half=x=>(Math.round(Math.abs(x)*2)/2).toFixed(1);
+const sh=(p,s)=>{const n=p[s+'_short']||p[s];return n.length<=6?n:n.split(' ')[0].slice(0,6).toUpperCase()};
+const name=(p,t)=>t===p.home?sh(p,'home'):sh(p,'away');
+const fav=(p,m)=>Math.abs(m)<.25?'Even':(m>0?sh(p,'home'):sh(p,'away'))+' -'+half(m);
+const margin=p=>p.model_margin??(p.home_pts-p.away_pts);
+const total=p=>p.model_total??(p.home_pts+p.away_pts);
+const prob=p=>{const h=Math.round(p.home_win_prob*100);return p.winner_pick===p.home?h:100-h};
+const games=()=>(data?.picks||[]).filter(p=>p.league===league&&start(p)>new Date()).sort((a,b)=>start(a)-start(b));
+
+function put(id,t){const b=$(id).querySelector('.b');b.textContent=t;b.style.fontSize=(t.length>5?18:t.length>4?21:t.length>3?25:30)+'px'}
+function scoreHTML(p){const w=p.winner_pick;return `<div class="score">${['away','home'].map(s=>`<div><span class="dim s">${esc(sh(p,s))}</span><span class="b ${w===p[s]?'win':''}">${p[s+'_pts']}</span></div>`).join('')}</div>`}
+function land(p){
+  cur=p;last[league]=p.game_id;put('r0',sh(p,'away'));put('r2',sh(p,'home'));$('when').textContent=when(p);
+  $('quick').innerHTML=`<div class="row dim s"><b>Projected score</b><span>${league==='nfl'?'NFL':'College'}</span></div>${scoreHTML(p)}
+  <div class="tiles"><div class="tile"><span>Spread</span><b>${esc(fav(p,margin(p)))}</b></div><div class="tile"><span>Total</span><b>${half(total(p))}</b></div><div class="tile"><span>Win chance</span><b>${prob(p)}% ${esc(name(p,p.winner_pick))}</b></div></div>
+  <button class="cta" id="more">See the full breakdown</button>`;
+  $('quick').hidden=false;$('more').onclick=()=>detail(p,'home');
+}
+function idle(){
+  const g=games();$('quick').hidden=true;cur=null;
+  put('r0','?');put('r2','?');
+  $('when').textContent=!data?'Picks could not be loaded. Check your connection and reopen.':g.length?`${g.length} games loaded. Pull the lever.`:'No upcoming games right now. New picks come Tuesday and Saturday.';
+  $('lever').disabled=!g.length;$('toList').hidden=!g.length;
+}
+function pull(){
+  const g=games();if(busy||!g.length)return;
+  const pool=g.length>1?g.filter(p=>p.game_id!==last[league]):g,p=pool[Math.floor(Math.random()*pool.length)];
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(calm)return land(p);
+  busy=true;$('slot').classList.add('spin');$('quick').hidden=true;$('when').textContent='Spinning...';
+  $('r0').classList.add('go');$('r2').classList.add('go');
+  let n=0;const on=[1,1],t=setInterval(()=>{n++;if(on[0])put('r0',sh(g[n%g.length],'away'));if(on[1])put('r2',sh(g[(n*3+1)%g.length],'home'))},90);
+  setTimeout(()=>{on[0]=0;put('r0',sh(p,'away'));$('r0').classList.remove('go')},1000);
+  setTimeout(()=>{on[1]=0;clearInterval(t);$('r2').classList.remove('go');$('slot').classList.remove('spin');busy=false;land(p)},1700);
+}
+function view(v){for(const i of['home','detail','list'])$(i).hidden=i!==v;scrollTo(0,0)}
+function detail(p,from){
+  const h=Math.round(p.home_win_prob*100),L=p.home_favored_by,e=p.spread_edge_pts,sp=p.spread_pick;
+  const pts=sp===p.home?-L:L,line=sp?`${name(p,sp)} ${pts>0?'+':''}${pts===0?'even':pts.toFixed(1)}`:'';
+  const cats=p.cats?`<div class="card"><div class="row s dim"><span>‹ ${esc(sh(p,'away'))} edge</span><b>Nine categories</b><span>${esc(sh(p,'home'))} edge ›</span></div>${Object.keys(CATS).map(k=>{const z=p.cats[k]??0,w=Math.min(Math.abs(z),3)/3*50;return `<div class="cat"><span>${CATS[k]}</span><div class="track" role="img" aria-label="${z>0?esc(sh(p,'home'))+' edge':z<0?esc(sh(p,'away'))+' edge':'even'}"><i style="${z>=0?'left':'right'}:50%;width:${w}%;background:${z>=0?'var(--gold)':'var(--blue)'}"></i></div></div>`}).join('')}</div>`:'';
+  $('detail').innerHTML=`<div class="row"><button class="link back" id="bk">‹ ${from==='list'?'All games':'Spin again'}</button><span class="dim s">${esc(when(p))}</span></div>
+  <div class="card"><div class="row"><span>${esc(p.away)}</span><span class="dim">@</span><span style="text-align:right">${esc(p.home)}</span></div>${scoreHTML(p)}
+  <div class="row s dim"><span>${100-h}%</span><span>Win chance</span><span>${h}%</span></div><div class="bar" role="img" aria-label="${esc(p.home)} ${h} percent to win"><i style="width:${100-h}%"></i></div></div>
+  <div class="tiles two"><div class="card"><span class="dim s">Spread</span><b>Model ${esc(fav(p,margin(p)))}</b><span class="dim s">${L==null?'No Vegas line yet':'Vegas '+esc(fav(p,L))}</span></div><div class="card"><span class="dim s">Total</span><b>Model ${half(total(p))}</b><span class="dim s">${p.vegas_total?'Vegas '+half(p.vegas_total):'No Vegas total'}</span></div></div>
+  ${sp?`<div class="card ${e>=2?'lean':''}"><b>${e>=2?'':'Small '}lean: ${esc(line)}</b><span class="dim s">The Vegas-miss model thinks the line is off by ${e.toFixed(1)} points.${e<1?' That is close to a pass.':''}</span></div>`:''}
+  ${p.is_underdog_pick?`<div class="card"><b>Underdog pick: ${esc(p.winner_pick)}</b><span class="dim s">In past seasons, underdog picks like this won about 40% of the time.</span></div>`:''}${cats}`;
+  $('detail').querySelectorAll('.card b').forEach(b=>{if(b.textContent.startsWith('lean'))b.textContent='L'+b.textContent.slice(1)});
+  $('bk').onclick=()=>view(from);view('detail');
+}
+function list(){
+  const g=games();$('games').innerHTML=g.map((p,i)=>`<button class="game" data-i="${i}"><span><b>${esc(sh(p,'away'))} @ ${esc(sh(p,'home'))}</b><span class="dim s">${esc(when(p))}</span></span><span><b>${esc(name(p,p.winner_pick))} by ${Math.abs(margin(p)).toFixed(1)}</b><span class="tag ${p.spread_edge_pts>=2?'hot':''}">${p.spread_edge_pts==null?'No line yet':p.spread_edge_pts.toFixed(1)+' pt edge'}</span></span></button>`).join('');
+  $('games').querySelectorAll('button').forEach(b=>b.onclick=()=>detail(g[b.dataset.i],'list'));view('list');
+}
+function foot(){
+  if(!data)return;const r=data.live_record||{},x=['nfl','college'].map(l=>r[l]?.winners?.games?`${l==='nfl'?'NFL':'College'} winners ${r[l].winners.right}-${r[l].winners.games-r[l].winners.right}`:'').filter(Boolean);
+  const u=start({kickoff_et:data.updated_et}),old=(new Date()-u)/864e5>8;
+  $('foot').textContent=(x.length?'Live record: '+x.join(', ')+'. ':'')+`Picks updated ${u.toLocaleDateString([],{month:'short',day:'numeric'})}${old?' (out of date)':''}. For fun: the model has not beaten Vegas in testing.`;
+}
+function setLeague(l){if(busy)return;league=l;for(const i of['nfl','college'])$(i).setAttribute('aria-pressed',i===l);idle()}
+$('nfl').onclick=()=>setLeague('nfl');$('college').onclick=()=>setLeague('college');
+$('lever').onclick=pull;$('toList').onclick=list;
+document.querySelector('[data-home]').onclick=()=>view('home');
+(async()=>{
+  data=EMBED;
+  if(!data)for(const s of sources()){try{const r=await fetch(s,{cache:'no-store'});if(r.ok){data=await r.json();break}}catch(e){}}
+  if(data&&!games().length){league='college';if(!games().length)league='nfl'}
+  setLeague(league);foot();
+})();
+}
+</script>
+</body>
+</html>

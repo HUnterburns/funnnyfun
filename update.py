@@ -30,23 +30,27 @@ def upcoming_nfl():
                         home=m.TEAM_FIX.get(r.home_team, r.home_team),
                         away=m.TEAM_FIX.get(r.away_team, r.away_team),
                         neutral=str(r.location).lower() == "neutral",
-                        line=m.num(r.spread_line)))
+                        line=m.num(r.spread_line), total_line=m.num(r.total_line)))
     return out
 
 
 def upcoming_college_cfbd():
-    lines = {}
+    lines, totals = {}, {}
     for stype in ["regular", "postseason"]:
         for g in m.cfbd("/lines", {"year": m.CUR_SEASON, "seasonType": stype}) or []:
             books = sorted(g.get("lines") or [],
                            key=lambda b: str(b.get("provider")).lower() != "consensus")
             vals = [m.num(b.get("spread")) for b in books]
             vals = [v for v in vals if v == v]
+            tots = [v for v in (m.num(b.get("overUnder")) for b in books) if v == v]
+            if tots:
+                totals[str(g["id"])] = tots[0]
             if vals:
                 lines[str(g["id"])] = -vals[0]
     return [dict(league="college", game_id="cfb_" + g["id"], week=g["week"],
                  start=g["et"].tz_localize(None), home=g["home"], away=g["away"],
-                 neutral=bool(g["neutral"]), line=lines.get(g["id"], float("nan")))
+                 neutral=bool(g["neutral"]), line=lines.get(g["id"], float("nan")),
+                 total_line=totals.get(g["id"], float("nan")))
             for g in m.cfbd_games(m.CUR_SEASON) if not g["completed"]]
 
 
@@ -99,9 +103,15 @@ def make_pick(g):
     return {
         "league": g["league"], "game_id": g["game_id"], "week": g["week"],
         "kickoff_et": g["start"].strftime("%Y-%m-%d %H:%M"),
+        "kickoff_utc": g["start"].tz_localize("America/New_York").tz_convert("UTC").strftime("%Y-%m-%dT%H:%MZ"),
         "home": g["home"], "away": g["away"],
+        "home_short": m.CFBD_SHORT.get(g["home"]) or g["home"],
+        "away_short": m.CFBD_SHORT.get(g["away"]) or g["away"],
         "home_favored_by": g["line"] if has_line else None,
         "home_pts": hp, "away_pts": ap,
+        "model_margin": round(p["margin"], 1), "model_total": round(p["total"], 1),
+        "vegas_total": g.get("total_line"),
+        "cats": p["cats"],
         "home_win_prob": round(p["home_win_prob"], 3),
         "winner_pick": g["home"] if home_wins else g["away"],
         "is_underdog_pick": bool(has_line and p["margin"] * g["line"] < 0),
@@ -116,7 +126,7 @@ def update_history(picks, data):
     old = pd.read_csv(HISTORY) if os.path.exists(HISTORY) else pd.DataFrame()
     if len(old) and picks:
         old = old[~old["game_id"].isin([p["game_id"] for p in picks])]
-    new = pd.DataFrame(picks, columns=cols)
+    new = pd.DataFrame(picks, columns=[c for c in cols if c != "cats"])
     h = pd.concat([x for x in (old, new) if len(x)], ignore_index=True) if len(old) or len(new) else new
     if h.empty:
         return h
