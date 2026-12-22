@@ -55,7 +55,11 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .back{align-self:flex-start}
 .bar{height:10px;border-radius:99px;background:var(--gold);overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}
 .lean{background:#1A2A1E;border-color:#1FA35C}
-.cat{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:8px;font-size:13px}
+.cat{display:flex;flex-direction:column;gap:7px;padding-top:13px;border-top:1px solid #1D274F}
+.nums{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;text-align:center}.nums b{font-size:19px;line-height:1.1;font-variant-numeric:tabular-nums}.nums b:first-child{text-align:left}.nums b:last-child{text-align:right}
+.nums span{font-size:14px;font-weight:600;line-height:1.25}.nums small{display:block;font-size:13px;font-weight:400;color:var(--dim)}
+.rk{display:grid;grid-template-columns:54px minmax(0,1fr) 54px;align-items:center;gap:8px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}.rk>span{white-space:nowrap}.rk>span:last-child{text-align:right}
+.up{color:var(--green)}.dn{color:#FF7A7F}.up,.dn,.eq{font-style:normal;font-size:11px;margin:0 2px}.eq{color:var(--dim)}
 .track{position:relative;height:12px;background:var(--in);border-radius:6px}.track::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#8D96B3}
 .track i{position:absolute;top:0;bottom:0;border-radius:6px}
 .game{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;text-align:left;width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -96,16 +100,28 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 <script>
 {
 /*SAMPLE*/const EMBED=null;/*END*/
+const STATS=null;
 const $=i=>document.getElementById(i);
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const CATS={pass_def:'Pass defense',run_def:'Run defense',run_off:'Run offense',pass_off:'Pass offense',primetime:'Primetime',point_diff:'Point differential',record:'Record',sor:'Strength of record',qb:'Quarterback'};
+const UNIT={pass_def:'yards allowed per game',run_def:'yards allowed per game',run_off:'yards per game',pass_off:'yards per game',primetime:'night game record',point_diff:'points per game',record:'this season',sor:'rank only',qb:'passer rating'};
+const unit=(k,l)=>k==='qb'&&l==='college'?'yards per pass attempt':UNIT[k];
+// Real team numbers live in stats.json, built by team_stats.py:
+// {nfl|college: {teams: {name: {category: {v: text shown, r: rank, t: 1 rising, -1 falling, 0 steady}}}, through: date}}
+let stats=null;
+const team=(p,s)=>stats?.[p.league]?.teams?.[p[s]]||{};
+function rank(o){
+  if(!o?.r)return '<span></span>';
+  const t=o.t>0?['up','▲','trending up']:o.t<0?['dn','▼','trending down']:['eq','–','steady'];
+  return `<span aria-label="Ranked ${+o.r}, ${t[2]}">#${+o.r}<i class="${t[0]}" aria-hidden="true">${t[1]}</i></span>`;
+}
 let data=null,league='nfl',cur=null,busy=false,last={};
 
 // where the picks live: this repo's main branch, straight from GitHub
-function sources(){
+function sources(file='picks.json'){
   const h=location.hostname.match(/^([^.]+)\.github\.io$/i),repo=location.pathname.split('/')[1];
-  const s=['picks.json?t='+Date.now()];
-  if(h&&repo)s.unshift(`https://raw.githubusercontent.com/${h[1]}/${repo}/HEAD/picks.json?t=`+Date.now());
+  const s=[file+'?t='+Date.now()];
+  if(h&&repo)s.unshift(`https://raw.githubusercontent.com/${h[1]}/${repo}/HEAD/${file}?t=`+Date.now());
   return s;
 }
 function start(p){
@@ -155,7 +171,8 @@ function view(v){for(const i of['home','detail','list'])$(i).hidden=i!==v;scroll
 function detail(p,from){
   const h=Math.round(p.home_win_prob*100),L=p.home_favored_by,e=p.spread_edge_pts,sp=p.spread_pick;
   const pts=sp===p.home?-L:L,line=sp?`${name(p,sp)} ${pts>0?'+':''}${pts===0?'even':pts.toFixed(1)}`:'';
-  const cats=p.cats?`<div class="card"><div class="row s dim"><span>‹ ${esc(sh(p,'away'))} edge</span><b>Nine categories</b><span>${esc(sh(p,'home'))} edge ›</span></div>${Object.keys(CATS).map(k=>{const z=p.cats[k]??0,w=Math.min(Math.abs(z),3)/3*50;return `<div class="cat"><span>${CATS[k]}</span><div class="track" role="img" aria-label="${z>0?esc(sh(p,'home'))+' edge':z<0?esc(sh(p,'away'))+' edge':'even'}"><i style="${z>=0?'left':'right'}:50%;width:${w}%;background:${z>=0?'var(--gold)':'var(--blue)'}"></i></div></div>`}).join('')}</div>`:'';
+  const A=team(p,'away'),H=team(p,'home'),has=Object.keys(A).length||Object.keys(H).length,thru=stats?.[p.league]?.through;
+  const cats=p.cats||has?`<div class="card"><div class="row s dim"><span>‹ ${esc(sh(p,'away'))} edge</span><b>Nine categories</b><span>${esc(sh(p,'home'))} edge ›</span></div>${Object.keys(CATS).map(k=>{const z=p.cats?.[k]??0,w=Math.min(Math.abs(z),3)/3*50;const a=A[k],b=H[k];return `<div class="cat"><div class="nums"><b>${esc(a?.v)}</b><span>${CATS[k]}${a||b?`<small>${unit(k,p.league)}</small>`:''}</span><b>${esc(b?.v)}</b></div><div class="rk">${rank(a)}<div class="track" ${p.cats?'':'style="visibility:hidden"'} role="img" aria-label="${z>0?esc(sh(p,'home'))+' edge':z<0?esc(sh(p,'away'))+' edge':'even'}"><i style="${z>=0?'left':'right'}:50%;width:${w}%;background:${z>=0?'var(--gold)':'var(--blue)'}"></i></div>${rank(b)}</div></div>`}).join('')}${has?`<p class="dim s">Ranks are out of ${stats[p.league].count} teams. Arrows compare with three games ago.${thru?' Games through '+new Date(thru+'T12:00').toLocaleDateString([],{month:'short',day:'numeric'})+'.':''}${p.cats?'':' The edge bars for this game are not in this copy yet.'}</p>`:''}</div>`:'';
   $('detail').innerHTML=`<div class="row"><button class="link back" id="bk">‹ ${from==='list'?'All games':'Spin again'}</button><span class="dim s">${esc(when(p))}</span></div>
   <div class="card"><div class="row"><span>${esc(p.away)}</span><span class="dim">@</span><span style="text-align:right">${esc(p.home)}</span></div>${scoreHTML(p)}
   <div class="row s dim"><span>${100-h}%</span><span>Win chance</span><span>${h}%</span></div><div class="bar" role="img" aria-label="${esc(p.home)} ${h} percent to win"><i style="width:${100-h}%"></i></div></div>
@@ -179,8 +196,8 @@ $('nfl').onclick=()=>setLeague('nfl');$('college').onclick=()=>setLeague('colleg
 $('lever').onclick=pull;$('toList').onclick=list;
 document.querySelector('[data-home]').onclick=()=>view('home');
 (async()=>{
-  data=EMBED;
-  if(!data)for(const s of sources()){try{const r=await fetch(s,{cache:'no-store'});if(r.ok){data=await r.json();break}}catch(e){}}
+  const get=async f=>{for(const s of sources(f)){try{const r=await fetch(s,{cache:'no-store'});if(r.ok)return await r.json()}catch(e){}}return null};
+  [data,stats]=await Promise.all([EMBED||get('picks.json'),STATS||get('stats.json')]);
   if(data&&!games().length){league='college';if(!games().length)league='nfl'}
   setLeague(league);foot();
 })();
