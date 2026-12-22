@@ -7,6 +7,7 @@ Trend compares a team's rank now with the ranks when every team's last
 three games are left out.
 """
 import json
+from math import erf
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
@@ -93,10 +94,57 @@ def strength_of_record(d, pool, league):
         new = new["sum"] / (new["size"] + 1.0)
         r = {k: float(v) for k, v in (new - new[[k for k in new.index if k != "_other"]].mean()).items()}
     base = 0.0 if league == "nfl" else float(np.mean(sorted((r[t] for t in pool), reverse=True)[:25]))
-    from math import erf
     p = [(1 + erf((base - r[o] + s * hfa) / sd / 2 ** .5)) / 2 for o, s in zip(m.o, m.site)]
     won = (d.pf > d.pa) + .5 * (d.pf == d.pa)
     return (won - np.array(p)).groupby(d.team).sum()
+
+
+def add_starters(teams, season):
+    """NFL quarterback row: this week's starter, scored 0 to 100 (50 = average).
+
+    70% value per play (EPA) and 30% accuracy over expected (CPOE), counting
+    recent games most and pulling quarterbacks with few plays toward below average.
+    """
+    cols = ["player_id", "player_name", "season", "team", "game_id", "attempts", "sacks_suffered",
+            "passing_epa", "passing_cpoe", "carries", "rushing_epa"]
+    p = pd.concat([pd.read_csv(f"{NFL}/stats_player/stats_player_week_{y}.csv", usecols=cols, low_memory=False)
+                   for y in range(season - 3, season + 1)])
+    p = p[p.attempts.fillna(0) >= 1].copy()
+    g = pd.read_csv(f"{NFL}/schedules/games.csv", low_memory=False)
+    g = g[g.season >= season - 3].sort_values(["gameday", "gametime"])
+    p["date"] = pd.to_datetime(p.game_id.map(dict(zip(g.game_id, g.gameday))))
+    p = p[p.date.notna()]
+    p["n"] = p.attempts + p.sacks_suffered.fillna(0) + p.carries.fillna(0)
+    p["epa"] = p.passing_epa.fillna(0) + p.rushing_epa.fillna(0)
+    p["cn"] = p.attempts.where(p.passing_cpoe.notna(), 0)
+    p["cp"] = p.passing_cpoe.fillna(0) * p.cn
+    last = p[p.season == season - 1]
+    avg = last.epa.sum() / last.n.sum()
+
+    starter = {}
+    for x in g[g.season == season].itertuples():
+        for t, i, name in ((x.home_team, x.home_qb_id, x.home_qb_name), (x.away_team, x.away_qb_id, x.away_qb_name)):
+            if t in starter and starter[t][2]:
+                continue                       # next game's starter already found
+            if isinstance(i, str):
+                starter[t] = (i, name, pd.isna(x.home_score))
+
+    def score(i, day):
+        x = p[(p.player_id == i) & (p.date < day)]
+        w = .5 ** ((day - x.date).dt.days / 300)
+        epa = ((w * x.epa).sum() + (avg - .10) * 150) / ((w * x.n).sum() + 150)
+        acc = ((w * x.cp).sum() - 200) / ((w * x.cn).sum() + 100)
+        r = (epa - avg) / .12 * .7 + acc / 3 * .3
+        return (1 + erf((r + .1) / .65 / 2 ** .5)) / 2 * 100
+
+    today = pd.Timestamp(datetime.now(ET).date()) + pd.Timedelta(days=1)
+    now = pd.Series({t: score(s[0], today) for t, s in starter.items()})
+    old = pd.Series({t: score(s[0], today - pd.Timedelta(days=21)) for t, s in starter.items()})
+    a, b = now.rank(ascending=False, method="min"), old.rank(ascending=False, method="min")
+    for t, s in starter.items():
+        move, parts = b[t] - a[t], s[1].split()
+        teams[t]["qb"] = dict(v=f"{now[t]:.0f}", n=f"{parts[0][0]}. {' '.join(parts[1:])}", r=int(a[t]),
+                              t=0 if move == 0 else (1 if move > 0 else -1))
 
 
 def summarize(d, pool, league):
@@ -148,6 +196,11 @@ def main():
     for name, load in (("nfl", load_nfl), ("college", load_college)):
         d, pool = load(season)
         res[name] = dict(teams=build(d, pool, name), count=len(pool), through=d.date.max())
+        if name == "nfl":
+            try:
+                add_starters(res[name]["teams"], season)
+            except Exception as e:             # keep the team passer rating instead
+                print("starter scores unavailable:", repr(e)[:150])
         print(name, len(pool), "teams, games through", d.date.max())
     with open("stats.json", "w") as f:
         json.dump(res, f, separators=(",", ":"))
