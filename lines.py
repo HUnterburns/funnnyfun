@@ -1,6 +1,8 @@
 """Every half hour: opening and live betting lines, saved to lines.json for the app.
 
-  open   DraftKings opening line (from ESPN). Our spread picks are measured against this.
+  open   The week's opening line: DraftKings (from ESPN) on Tuesday morning, after the last
+         games finish, then frozen. Our spread picks are measured against this. (DraftKings'
+         own openers can be months old, so they are not used.)
   live   NFL: Kalshi's spread markets, the point where they sit at 50/50.
          College, or when Kalshi is too thin: DraftKings right now.
   total  DraftKings over/under right now.
@@ -46,6 +48,23 @@ def points(x):
         return None
 
 
+def week_start(kickoff_utc):
+    """Tuesday 5 AM Eastern of the football week (Tuesday to Monday) this game is in."""
+    k = datetime.fromisoformat(kickoff_utc.replace("Z", "+00:00")).astimezone(ET)
+    t = (k - timedelta(days=(k.weekday() - 1) % 7)).replace(hour=5, minute=0, second=0, microsecond=0)
+    return t if t <= k else t - timedelta(days=7)
+
+
+def set_openers(games, old, now):
+    """Keep an opener once it is set; otherwise the first DraftKings line from Tuesday on is it."""
+    for key, g in games.items():
+        was = old.get(key, {})
+        if was.get("open_set"):
+            g["open"], g["open_set"] = was["open"], was["open_set"]
+        elif g["live"] is not None and now >= week_start(g["kickoff_utc"]):
+            g["open"], g["open_set"] = g["live"], now.astimezone(ET).strftime("%Y-%m-%d")
+
+
 def espn_games(now):
     out = {}
     for lg, path, extra in [("nfl", "nfl", {}), ("college", "college-football", {"groups": 80})]:
@@ -64,7 +83,7 @@ def espn_games(now):
                     if live is None:
                         live = points(odds.get("spread"))
                     out[f"nfl_{a}_{h}" if lg == "nfl" else "cfb_" + str(ev["id"])] = {
-                        "kickoff_utc": ev["date"], "open": points((ps.get("open") or {}).get("line")),
+                        "kickoff_utc": ev["date"], "open": None, "open_set": None,
                         "live": live, "total": odds.get("overUnder"),
                         "src": "DraftKings" if live is not None else None}
                 except Exception as e:
@@ -127,16 +146,14 @@ def main():
     now = datetime.now(timezone.utc)
     old = json.load(open(FILE)) if os.path.exists(FILE) else {"games": {}}
     games = espn_games(now)
+    set_openers(games, old["games"], now)          # before Kalshi replaces the live number
     for key, line in (kalshi_lines(games) if any(k.startswith("nfl_") for k in games) else {}).items():
         dk = games[key]["live"]
         if line is not None and (dk is None or abs(line - dk) <= 4):   # far apart = a bad read
             games[key].update(live=line, src="Kalshi")
     for key, was in old["games"].items():
         kick = datetime.fromisoformat(was["kickoff_utc"].replace("Z", "+00:00"))
-        if key in games:
-            if was.get("open") is not None:               # an opening line never changes
-                games[key]["open"] = was["open"]
-        elif now - kick < timedelta(days=2):              # started or hiccup: keep the last numbers
+        if key not in games and now - kick < timedelta(days=2):              # started or hiccup: keep the last numbers
             games[key] = was
     print(len(games), "games,", sum(g["src"] == "Kalshi" for g in games.values()), "live from Kalshi,",
           sum(g["open"] is not None for g in games.values()), "with an opening line")
