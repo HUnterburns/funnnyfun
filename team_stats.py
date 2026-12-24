@@ -14,6 +14,8 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 
+import props
+
 NFL = "https://github.com/nflverse/nflverse-data/releases/download"
 CFB = "https://github.com/sportsdataverse/sportsdataverse-data/releases/download"
 ET = ZoneInfo("America/New_York")
@@ -202,6 +204,16 @@ def main():
             except Exception as e:             # keep the team passer rating instead
                 print("starter scores unavailable:", repr(e)[:150])
         print(name, len(pool), "teams, games through", d.date.max())
+    try:                                       # player picks for the parlay machine
+        try:
+            old = json.load(open("stats.json")).get("props") or json.load(open("props.json"))
+        except Exception:
+            old = {}
+        games = props.build(season, pd.Timestamp(today.date()))
+        res["props"] = dict(games=games, week=props.of_the_week(games, json.load(open("picks.json"))["picks"], old.get("week")))
+        print("player picks for", len(games), "games")
+    except Exception as e:
+        print("player picks unavailable:", repr(e)[:200])
     with open("stats.json", "w") as f:
         json.dump(res, f, separators=(",", ":"))
 

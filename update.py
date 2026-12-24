@@ -95,6 +95,11 @@ def make_pick(g):
         return None
     home_wins = p["margin"] >= 0
     miss = p["vegas_miss"]
+    # The spread pick is our projected margin against the Vegas line, so the
+    # pick always agrees with the numbers the app shows.
+    gap = round(p["margin"], 1) - g["line"] if has_line else None
+    if gap is not None and abs(gap) < .05:
+        gap = None
     hp, ap = round(p["home_pts"]), round(p["away_pts"])
     if home_wins and hp <= ap:            # rounding must not show a tie
         hp = ap + 1
@@ -115,9 +120,26 @@ def make_pick(g):
         "home_win_prob": round(p["home_win_prob"], 3),
         "winner_pick": g["home"] if home_wins else g["away"],
         "is_underdog_pick": bool(has_line and p["margin"] * g["line"] < 0),
-        "spread_pick": None if miss is None else (g["home"] if miss > 0 else g["away"]),
-        "spread_edge_pts": None if miss is None else round(abs(miss), 2),
+        "spread_pick": None if gap is None else (g["home"] if gap > 0 else g["away"]),
+        "spread_edge_pts": None if gap is None else round(abs(gap), 1),
+        "vegas_miss": None if miss is None else round(miss, 2),   # second model, kept for comparison only
     }
+
+
+def same_rule(h):
+    """Every saved pick, old or new, uses the same rule: projected margin against the line."""
+    line, m = (pd.to_numeric(h[c], errors="coerce") for c in ("home_favored_by", "model_margin"))
+    if "vegas_miss" not in h:
+        h["vegas_miss"] = np.nan
+    # rows from before Dec 23, 2026 hold the second model's pick: move it to its own column
+    old = h["vegas_miss"].isna() & h["spread_pick"].notna()
+    edge = pd.to_numeric(h["spread_edge_pts"], errors="coerce")
+    h.loc[old, "vegas_miss"] = edge.where(h["spread_pick"] == h["home"], -edge)[old]
+    gap = (m - line).round(1)
+    side = h["home"].where(gap > 0, h["away"]).astype(object)
+    h["spread_pick"] = side.where(gap.abs() >= .05, None)
+    h["spread_edge_pts"] = gap.abs()
+    return h
 
 
 def update_history(picks, data):
@@ -130,6 +152,7 @@ def update_history(picks, data):
     h = pd.concat([x for x in (old, new) if len(x)], ignore_index=True) if len(old) or len(new) else new
     if h.empty:
         return h
+    h = same_rule(h)
     margin = (data[data["home_away"] == "home"].drop_duplicates("game_id")
               .set_index("game_id")["margin"])
     h["final_margin"] = h["game_id"].map(margin)
