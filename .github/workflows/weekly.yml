@@ -3,6 +3,7 @@ name: Update picks
 on:
   schedule:
     - cron: "17 11 * * *"   # every morning: injuries, quarterbacks out, results
+    - cron: "17 22 * * 0"   # Sunday evening: Saturday's college results against the new college openers
   push:                     # and whenever the model itself changes
     branches: [main]
     paths: [football_model.py, update.py, .github/workflows/weekly.yml]

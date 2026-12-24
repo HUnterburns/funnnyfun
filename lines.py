@@ -1,10 +1,11 @@
 """Every half hour: opening and live betting lines, saved to lines.json for the app.
 
-  open   The week's opening line: DraftKings (from ESPN) on Tuesday morning, after the last
-         games finish, then frozen. Our spread picks are measured against this. (DraftKings'
+  open   The week's opening line: DraftKings (from ESPN), then frozen. NFL: Tuesday morning,
+         after the last games finish. College: from Sunday noon, when next week's lines come out. Our spread picks are measured against this. (DraftKings'
          own openers can be months old, so they are not used.)
   live   NFL: Kalshi's spread markets, the point where they sit at 50/50.
          College, or when Kalshi is too thin: DraftKings right now.
+  dk     DraftKings right now. The last one before kickoff is the closing line.
   total  DraftKings over/under right now.
 
 Lines are points the HOME team is favored by (home -3.5 -> 3.5), like the rest of the project.
@@ -55,13 +56,19 @@ def week_start(kickoff_utc):
     return t if t <= k else t - timedelta(days=7)
 
 
+def opener_time(key, kickoff_utc):
+    """When this game's opener may be set. College lines come out the Sunday before."""
+    t = week_start(kickoff_utc)
+    return t if key.startswith("nfl_") else (t - timedelta(days=2)).replace(hour=12)
+
+
 def set_openers(games, old, now):
-    """Keep an opener once it is set; otherwise the first DraftKings line from Tuesday on is it."""
+    """Keep an opener once it is set; otherwise the first DraftKings line from opener_time on is it."""
     for key, g in games.items():
         was = old.get(key, {})
         if was.get("open_set"):
             g["open"], g["open_set"] = was["open"], was["open_set"]
-        elif g["live"] is not None and now >= week_start(g["kickoff_utc"]):
+        elif g["live"] is not None and now >= opener_time(key, g["kickoff_utc"]):
             g["open"], g["open_set"] = g["live"], now.astimezone(ET).strftime("%Y-%m-%d")
 
 
@@ -84,7 +91,7 @@ def espn_games(now):
                         live = points(odds.get("spread"))
                     out[f"nfl_{a}_{h}" if lg == "nfl" else "cfb_" + str(ev["id"])] = {
                         "kickoff_utc": ev["date"], "open": None, "open_set": None,
-                        "live": live, "total": odds.get("overUnder"),
+                        "live": live, "dk": live, "total": odds.get("overUnder"),
                         "src": "DraftKings" if live is not None else None}
                 except Exception as e:
                     print("skipped", ev.get("id"), repr(e)[:100])

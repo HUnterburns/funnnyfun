@@ -10,8 +10,10 @@ import json, math, os
 os.environ.setdefault("FOOTBALL_DATA_DIR", "data")
 os.environ.setdefault("REFRESH_LATEST", "1")
 import datetime
-if datetime.datetime.now(datetime.timezone.utc).weekday() not in (1, 5):
-    # the free college key allows 1,000 calls a month: college results refresh Tuesday and Saturday
+_u = datetime.datetime.now(datetime.timezone.utc)
+if not (_u.weekday() in (1, 5) or (_u.weekday() == 6 and _u.hour >= 20) or (_u.weekday() == 0 and _u.hour < 6)):
+    # the free college key allows 1,000 calls a month, so college results refresh on
+    # Sunday evening (to bet the new openers), Tuesday and Saturday
     os.environ.setdefault("SKIP_REFRESH", "college")
 
 import numpy as np
@@ -89,13 +91,47 @@ def upcoming_college():
     return out
 
 
-def opening_lines():
-    """DraftKings opening lines, saved by lines.py."""
+def saved_lines():
+    """Everything lines.py saved, by game."""
     try:
         with open("lines.json") as f:
-            return {k: v["open"] for k, v in json.load(f)["games"].items() if v.get("open") is not None}
+            return json.load(f)["games"]
     except (OSError, ValueError, KeyError):
         return {}
+
+
+def opening_lines():
+    """DraftKings opening lines, saved by lines.py."""
+    return {k: v["open"] for k, v in saved_lines().items() if v.get("open") is not None}
+
+
+def closing_line_value(h, before):
+    """Did the line move toward the pick we had when it opened?
+
+    open_pick   our side when the opener came out, then frozen (only if we had a pick
+                within a day of the opener: later picks would already know the move)
+    close_line  the last DraftKings line before kickoff
+    beat_close  1 the line moved our way, 0 it moved against us, blank if it never moved
+    """
+    for c in ("open_pick", "close_line", "beat_close"):
+        if c not in h:
+            h[c] = np.nan
+        h[c] = h[c].astype(object)
+    lines = saved_lines()
+    for i, r in h.iterrows():
+        g = lines.get(f"nfl_{r['away']}_{r['home']}" if r["league"] == "nfl" else r["game_id"], {})
+        kicked = pd.Timestamp(r["kickoff_et"]) <= NOW
+        if isinstance(before.get(r["game_id"]), str):
+            h.at[i, "open_pick"] = before[r["game_id"]]
+        elif not kicked and g.get("open_set") and isinstance(r["spread_pick"], str) and pd.notna(r["open_line"]) \
+                and (NOW.normalize() - pd.Timestamp(g["open_set"])).days <= 1:
+            h.at[i, "open_pick"] = r["spread_pick"]
+        if kicked and pd.isna(h.at[i, "close_line"]) and g.get("dk") is not None:
+            h.at[i, "close_line"] = g["dk"]
+        pick, close, opened = h.at[i, "open_pick"], h.at[i, "close_line"], r["open_line"]
+        if isinstance(pick, str) and pd.notna(close) and pd.notna(opened) and float(close) != float(opened):
+            h.at[i, "beat_close"] = float((float(close) > float(opened)) == (pick == r["home"]))
+    return h
 
 
 def make_pick(g, opens={}):
@@ -167,13 +203,14 @@ def update_history(picks, data):
     """Picks can change until kickoff, then they are locked and graded."""
     cols = list(picks[0]) if picks else []
     old = pd.read_csv(HISTORY) if os.path.exists(HISTORY) else pd.DataFrame()
+    before = dict(zip(old["game_id"], old["open_pick"])) if "open_pick" in old else {}
     if len(old) and picks:
         old = old[~old["game_id"].isin([p["game_id"] for p in picks])]
     new = pd.DataFrame(picks, columns=[c for c in cols if c not in ("cats", "home_qb_out", "away_qb_out", "qb_out_pts")])
     h = pd.concat([x for x in (old, new) if len(x)], ignore_index=True) if len(old) or len(new) else new
     if h.empty:
         return h
-    h = same_rule(h)
+    h = closing_line_value(same_rule(h), before)
     margin = (data[data["home_away"] == "home"].drop_duplicates("game_id")
               .set_index("game_id")["margin"])
     h["final_margin"] = h["game_id"].map(margin)
@@ -197,8 +234,8 @@ def live_record(h):
         dogs = x[x["is_underdog_pick"].astype(str) == "True"]
         out[lg] = {}
         for name, s in [("winners", x["winner_right"]), ("spread", x["spread_right"]),
-                        ("underdogs", dogs["winner_right"])]:
-            s = s.dropna()
+                        ("underdogs", dogs["winner_right"]), ("beat_close", x["beat_close"])]:
+            s = pd.to_numeric(s, errors="coerce").dropna()
             out[lg][name] = {"right": int(s.sum()), "games": len(s)}
     return out
 

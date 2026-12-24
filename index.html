@@ -140,7 +140,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 </section>
 <section id="score" hidden>
   <button class="link back" data-home>‹ Back to the machine</button>
-  <div><h2>SCOREBOARD</h2><p class="dim s">Every pick the model has made, right or wrong. The spread pick is the side our line likes better than Vegas does. Newer picks are graded against the opener, the line on Tuesday morning. NFL results are graded every morning, college on Tuesday and Saturday.</p></div>
+  <div><h2>SCOREBOARD</h2><p class="dim s">Every pick the model has made, right or wrong. The spread pick is the side our line likes better than Vegas does. Newer picks are graded against the opener, the line on Tuesday morning for the NFL and Sunday for college. NFL results are graded every morning, college a few times a week.</p></div>
   <div class="tabs" role="group" aria-label="Scoreboard league"><button id="bnfl" aria-pressed="true">NFL</button><button id="bcollege" aria-pressed="false">College</button></div>
   <div id="board"></div>
 </section>
@@ -556,7 +556,7 @@ function parseCSV(t){
     else if(x==='\n'){row.push(c);rows.push(row);row=[];c=''}
     else if(x!=='\r')c+=x}
   if(c||row.length){row.push(c);rows.push(row)}
-  const k=rows.shift()||[],num=['home_favored_by','open_line','model_margin','final_margin','winner_right','spread_right','spread_edge_pts'];
+  const k=rows.shift()||[],num=['close_line','beat_close','home_favored_by','open_line','model_margin','final_margin','winner_right','spread_right','spread_edge_pts'];
   return rows.filter(r=>r.length===k.length).map(r=>Object.fromEntries(k.map((n,i)=>[n,num.includes(n)?(r[i]===''?null:+r[i]):r[i]])));
 }
 // ---- parlay machine: player picks come from props.py, saved in stats.json ----
@@ -704,7 +704,7 @@ function board(l){
   const rec=(x,k)=>{const v=x.map(p=>p[k]).filter(z=>z!=null),w=v.filter(z=>z===1).length;return v.length?`${w}-${v.length-w}`:'0-0'};
   const mark=v=>v==null?'':v===1?' <span class="ok">✓ hit</span>':' <span class="no">✗ missed</span>';
   const fin=p=>p.final_margin==null?'Not graded yet':p.final_margin===0?'Tie':`${name(p,p.final_margin>0?p.home:p.away)} won by ${Math.abs(p.final_margin)}`;
-  $('board').innerHTML=`<div class="tiles"><div class="tile"><span>Winners</span><b>${rec(done,'winner_right')}</b></div><div class="tile"><span>Vs. spread</span><b>${rec(done,'spread_right')}</b></div><div class="tile"><span>Underdogs</span><b>${rec(done.filter(p=>p.is_underdog_pick==='True'),'winner_right')}</b></div></div>`+
+  $('board').innerHTML=`<div class="tiles"><div class="tile"><span>Winners</span><b>${rec(done,'winner_right')}</b></div><div class="tile"><span>Vs. spread</span><b>${rec(done,'spread_right')}</b></div><div class="tile"><span>Underdogs</span><b>${rec(done.filter(p=>p.is_underdog_pick==='True'),'winner_right')}</b></div></div>${done.some(p=>p.beat_close!=null)?`<div class="card" style="gap:5px"><div class="row"><b>Beat the closing line</b><b>${rec(done,'beat_close')}</b></div><span class="dim s">How often the line moved toward our pick between the opener and kickoff. Above half means we are spotting something before Vegas adjusts.</span></div>`:''}`+
   (all.length?all.map(p=>{const ln=lean(p),push=p.final_margin!=null&&ln&&p.spread_right==null;return `<div class="card" style="gap:5px"><div class="row"><b>${esc(sh(p,'away'))} @ ${esc(sh(p,'home'))}</b><b class="${p.final_margin==null?'dim':''}">${esc(fin(p))}</b></div><span class="dim s">${esc(when(p))}</span><span class="s">To win: ${esc(name(p,p.winner_pick))}${mark(p.winner_right)}</span>${ln?`<span class="dim s">Our line ${esc(fav(p,p.model_margin))}, ${p.open_line==null?'Vegas':'opener'} ${esc(fav(p,p.home_favored_by))}</span><span class="s">Spread pick: ${esc(ln)}${push?' <span class="dim">push</span>':mark(p.spread_right)}</span>`:''}</div>`}).join(''):'<p class="dim s">No games have kicked off yet.</p>');
 }
 function foot(){
