@@ -1,4 +1,4 @@
-"""Weekly run: refresh data, retrain, write picks.json for the app.
+"""Daily run: refresh data, retrain, write picks.json for the app.
 
 Files it writes
   data/*.csv         one file per league per season (saved between runs)
@@ -9,6 +9,10 @@ import json, math, os
 
 os.environ.setdefault("FOOTBALL_DATA_DIR", "data")
 os.environ.setdefault("REFRESH_LATEST", "1")
+import datetime
+if datetime.datetime.now(datetime.timezone.utc).weekday() not in (1, 5):
+    # the free college key allows 1,000 calls a month: college results refresh Tuesday and Saturday
+    os.environ.setdefault("SKIP_REFRESH", "college")
 
 import numpy as np
 import pandas as pd
@@ -85,8 +89,18 @@ def upcoming_college():
     return out
 
 
-def make_pick(g):
+def opening_lines():
+    """DraftKings opening lines, saved by lines.py."""
+    try:
+        with open("lines.json") as f:
+            return {k: v["open"] for k, v in json.load(f)["games"].items() if v.get("open") is not None}
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
+def make_pick(g, opens={}):
     has_line = g["line"] == g["line"]
+    opened = opens.get(f"nfl_{g['away']}_{g['home']}" if g["league"] == "nfl" else g["game_id"])
     p = m.predict_matchup(g["home"], g["away"], g["league"], neutral=g["neutral"],
                           primetime=g["start"].hour >= 19,
                           line=g["line"] if has_line else None,
@@ -95,9 +109,10 @@ def make_pick(g):
         return None
     home_wins = p["margin"] >= 0
     miss = p["vegas_miss"]
-    # The spread pick is our projected margin against the Vegas line, so the
-    # pick always agrees with the numbers the app shows.
-    gap = round(p["margin"], 1) - g["line"] if has_line else None
+    # The spread pick is our projected margin against the OPENING line (or the
+    # current line when we have no opener), the same rule the app uses.
+    ref = opened if opened is not None else g["line"] if has_line else None
+    gap = round(p["margin"], 1) - ref if ref is not None else None
     if gap is not None and abs(gap) < .05:
         gap = None
     hp, ap = round(p["home_pts"]), round(p["away_pts"])
@@ -112,7 +127,7 @@ def make_pick(g):
         "home": g["home"], "away": g["away"],
         "home_short": m.CFBD_SHORT.get(g["home"]) or g["home"],
         "away_short": m.CFBD_SHORT.get(g["away"]) or g["away"],
-        "home_favored_by": g["line"] if has_line else None,
+        "home_favored_by": g["line"] if has_line else None, "open_line": opened,
         "home_pts": hp, "away_pts": ap,
         "model_margin": round(p["margin"], 1), "model_total": round(p["total"], 1),
         "vegas_total": g.get("total_line"),
@@ -129,7 +144,8 @@ def make_pick(g):
 
 
 def same_rule(h):
-    """Every saved pick, old or new, uses the same rule: projected margin against the line."""
+    """Every saved pick, old or new, uses the same rule: projected margin against the opening line
+    (the last line we saved when there is no opener)."""
     line, m = (pd.to_numeric(h[c], errors="coerce") for c in ("home_favored_by", "model_margin"))
     if "vegas_miss" not in h:
         h["vegas_miss"] = np.nan
@@ -137,6 +153,9 @@ def same_rule(h):
     old = h["vegas_miss"].isna() & h["spread_pick"].notna()
     edge = pd.to_numeric(h["spread_edge_pts"], errors="coerce")
     h.loc[old, "vegas_miss"] = edge.where(h["spread_pick"] == h["home"], -edge)[old]
+    if "open_line" not in h:
+        h["open_line"] = np.nan
+    line = pd.to_numeric(h["open_line"], errors="coerce").fillna(line)
     gap = (m - line).round(1)
     side = h["home"].where(gap > 0, h["away"]).astype(object)
     h["spread_pick"] = side.where(gap.abs() >= .05, None)
@@ -158,7 +177,8 @@ def update_history(picks, data):
     margin = (data[data["home_away"] == "home"].drop_duplicates("game_id")
               .set_index("game_id")["margin"])
     h["final_margin"] = h["game_id"].map(margin)
-    f, line = h["final_margin"], pd.to_numeric(h["home_favored_by"], errors="coerce")
+    f, line = h["final_margin"], pd.to_numeric(h["open_line"], errors="coerce").fillna(
+        pd.to_numeric(h["home_favored_by"], errors="coerce"))
     won = (h["winner_pick"] == h["home"]) == (f > 0)
     h["winner_right"] = won.astype(float).where(f.notna() & (f != 0))
     cover = (h["spread_pick"] == h["home"]) == (f > line)
@@ -204,10 +224,10 @@ def main():
     games = upcoming_nfl() + (upcoming_college() if "college" in m.LIVE_PARAMS else [])
     end = NOW + pd.Timedelta(days=DAYS_AHEAD)
     games = [g for g in games if NOW < g["start"] <= end and g["league"] in m.LIVE_PARAMS]
-    picks = []
+    picks, opens = [], opening_lines()
     for g in sorted(games, key=lambda g: g["start"]):
         try:
-            p = make_pick(g)
+            p = make_pick(g, opens)
             if p:
                 picks.append(p)
         except Exception as e:

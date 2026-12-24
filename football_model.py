@@ -868,6 +868,11 @@ def use_drive():
         print("Google Drive not available, keeping data in Colab:", str(e)[:80])
 
 
+def refresh(league):
+    """Re-download this league's newest season? SKIP_REFRESH="college" saves the college key's calls."""
+    return REFRESH_LATEST and league not in os.environ.get("SKIP_REFRESH", "").split(",")
+
+
 def get_data():
     use_drive()
     pd.DataFrame(columns=TEMPLATE_COLUMNS).to_csv(TEMPLATE_FILE, index=False)
@@ -886,7 +891,7 @@ def get_data():
         for season in seasons:
             tag = "college_cfbd" if league == "college" and CFBD_API_KEY else league
             path = f"{DATA_DIR}/{tag}_{season}.csv"
-            if os.path.exists(path) and not (REFRESH_LATEST and season == latest):
+            if os.path.exists(path) and not (refresh(league) and season == latest):
                 cached = pd.read_csv(path)
                 need = "epa_play" if league == "college" else "inj_score"
                 stale = league == "nfl" and (cached["team"].isin(TEAM_FIX).any() or (
@@ -900,7 +905,7 @@ def get_data():
                     parts.append(cached)
                     continue
                 print(f"  {path} is from an older version - downloading again")
-            if league == "nfl" and seed is not None and not (REFRESH_LATEST and season == latest):
+            if league == "nfl" and seed is not None and not (refresh(league) and season == latest):
                 part = seed[seed["season"] == season]
                 if len(part):
                     part = part.reindex(columns=TEMPLATE_COLUMNS)

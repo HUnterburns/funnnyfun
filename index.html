@@ -140,7 +140,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 </section>
 <section id="score" hidden>
   <button class="link back" data-home>‹ Back to the machine</button>
-  <div><h2>SCOREBOARD</h2><p class="dim s">Every pick the model has made, right or wrong. The spread pick is the side our line likes better than Vegas does. Results are graded Tuesday and Saturday mornings.</p></div>
+  <div><h2>SCOREBOARD</h2><p class="dim s">Every pick the model has made, right or wrong. The spread pick is the side our line likes better than Vegas does. Newer picks are graded against the opening line. NFL results are graded every morning, college on Tuesday and Saturday.</p></div>
   <div class="tabs" role="group" aria-label="Scoreboard league"><button id="bnfl" aria-pressed="true">NFL</button><button id="bcollege" aria-pressed="false">College</button></div>
   <div id="board"></div>
 </section>
@@ -436,18 +436,36 @@ const total=p=>p.model_total??(p.home_pts+p.away_pts);
 const prob=p=>{const h=Math.round(p.home_win_prob*100);return p.winner_pick===p.home?h:100-h};
 const games=()=>(data?.picks||[]).filter(p=>p.league===league&&start(p)>new Date()).sort((a,b)=>start(a)-start(b));
 
-// One rule for every game: our projected margin against the Vegas line.
-// We project KC by 5.4 and Vegas says KC by 10.5, so the pick is the other side, +10.5.
+// One rule for every game: our projected margin against the line Vegas OPENED at.
+// We project KC by 5.4 and Vegas opened KC by 10.5, so the pick is the other side, +10.5.
+// The live line moves all week next to it and never changes the pick.
+// From here on home_favored_by is the opening line; now_line is where it is now.
 function against(p){
-  const L=p.home_favored_by,m=p.model_margin;
+  const now_line=p.now_line??p.home_favored_by,L=p.open_line??p.home_favored_by,m=p.model_margin;
+  p={...p,now_line,home_favored_by:L};
   if(L==null||m==null)return{...p,spread_pick:null,spread_edge_pts:null,spread_right:null};
   const d=m-L,f=p.final_margin,side=Math.abs(d)<.05?null:d>0?p.home:p.away;
   return{...p,spread_pick:side,spread_edge_pts:side?Math.abs(d):0,spread_right:f==null||f===L||!side?null:+((f>L)===(d>0))};
+}
+// lines.json, refreshed about every half hour by lines.py
+let live=null;
+const lineKey=p=>p.league==='nfl'?`nfl_${p.away}_${p.home}`:p.game_id;
+function withLines(p){
+  const g=live?.games?.[lineKey(p)];if(!g)return against(p);
+  const fresh=new Date()-new Date(live.updated_utc)<6*36e5,now=fresh&&g.live!=null?g.live:p.home_favored_by;
+  return against({...p,open_line:g.open??p.open_line,now_line:now,live_src:fresh&&g.live!=null?g.src:null,vegas_total:fresh&&g.total||p.vegas_total,
+    is_underdog_pick:now!=null&&p.model_margin!=null?p.model_margin*now<0:p.is_underdog_pick});
 }
 // the spread pick with its line, like "CAR -3.0"
 function lean(p){
   const L=p.home_favored_by,sp=p.spread_pick;if(!sp||L==null)return '';
   const pts=sp===p.home?-L:L;return `${name(p,sp)} ${pts>0?'+':''}${pts===0?'even':pts.toFixed(1)}`;
+}
+// the line has moved past our number, so the opening pick is no longer the side we would take
+function flip(p){
+  if(p.open_line==null||p.now_line==null)return '';
+  const q=against({...p,open_line:null,home_favored_by:p.now_line});
+  return q.spread_pick&&q.spread_pick!==p.spread_pick?`<span class="s no">The line has moved past our number. At the live line we would lean ${esc(lean(q))} instead.</span>`:'';
 }
 // three biggest disagreements with Vegas among this league's games still to play
 const top3=()=>games().filter(p=>p.spread_pick&&p.spread_edge_pts!=null).sort((a,b)=>b.spread_edge_pts-a.spread_edge_pts).slice(0,3);
@@ -493,7 +511,7 @@ function land(p){
 function idle(){
   const g=games();$('quick').hidden=true;cur=null;
   put('r0','?');put('r2','?');
-  $('when').textContent=!data?'Picks could not be loaded. Check your connection and reopen.':g.length?`${g.length} games loaded. Pull the lever.`:'No upcoming games right now. New picks come Tuesday and Saturday.';
+  $('when').textContent=!data?'Picks could not be loaded. Check your connection and reopen.':g.length?`${g.length} games loaded. Pull the lever.`:'No upcoming games right now. New picks come every morning.';
   $('lever').disabled=!g.length;$('toList').hidden=!g.length;$('toBoard').hidden=!hist;$('toParlay').hidden=!stats?.props;
 }
 function pull(){
@@ -518,8 +536,8 @@ function detail(p,from){
   <div class="card">${ART(p.away)||ART(p.home)?`<div class="duo">${['away','home'].map(x=>`<div class="${p[x]==='Kansas State Wildcats'?'royal':''}" style='background-image:radial-gradient(60% 60% at 50% 50%,#000B 20%,#0002),${ART(p[x])||'linear-gradient(#26346B,#16204A)'}'><span class="b">${esc(sh(p,x))}</span></div>`).join('')}</div>${p.league==='college'?`<div class="row s dim"><span>${esc(p.away)}</span><span style="text-align:right">${esc(p.home)}</span></div>`:''}`:`<div class="row"><span>${esc(p.away)}</span><span class="dim">@</span><span style="text-align:right">${esc(p.home)}</span></div>`}${scoreHTML(p)}
   <div class="row s dim"><span>${100-h}%</span><span>Win chance</span><span>${h}%</span></div><div class="bar" role="img" aria-label="${esc(p.home)} ${h} percent to win"><i style="width:${100-h}%"></i></div></div>
   ${qbTag(p)?`<div class="card"><b class="no">${qbTag(p)}</b><span class="dim s">${qbWhy(p)}</span></div>`:''}
-  <div class="tiles two"><div class="card"><span class="dim s">Spread</span><div><span class="s">Raw stats projection</span><br><b>${esc(fav(p,margin(p)))}</b></div><span class="dim s">${L==null?'No Vegas line yet':'Vegas '+esc(fav(p,L))}</span></div><div class="card"><span class="dim s">Total</span><div><span class="s">Raw stats projection</span><br><b>${half(total(p))}</b></div><span class="dim s">${p.vegas_total?'Vegas '+half(p.vegas_total):'No Vegas total'}</span></div></div>
-  ${sp?`<div class="card ${tr?'lean':''}"><b>${tr?`Top 3 disagreement (#${tr}): `:'Small lean: '}${esc(line)}</b><span class="dim s">We project ${esc(fav(p,margin(p)))} and Vegas says ${esc(fav(p,L))}, a gap of ${e.toFixed(1)} points.${better(p)}${tr&&e<2?' Still a small one.':''}</span></div>`:''}
+  <div class="tiles two"><div class="card"><span class="dim s">Spread</span><div><span class="s">Raw stats projection</span><br><b>${esc(fav(p,margin(p)))}</b></div>${L==null?'<span class="dim s">No Vegas line yet</span>':`<div><span class="dim s">${p.open_line==null?'Vegas line':'Opened at'}</span><br><b>${esc(fav(p,L))}</b></div>${p.open_line==null||p.now_line==null?'':`<div><span class="dim s">${p.live_src?'Live now':'Latest line'}</span><br><b>${esc(fav(p,p.now_line))}</b></div>`}`}</div><div class="card"><span class="dim s">Total</span><div><span class="s">Raw stats projection</span><br><b>${half(total(p))}</b></div><span class="dim s">${p.vegas_total?'Vegas '+half(p.vegas_total):'No Vegas total'}</span></div></div>
+  ${sp?`<div class="card ${tr?'lean':''}"><b>${tr?`Top 3 disagreement (#${tr}): `:'Small lean: '}${esc(line)}</b><span class="dim s">We project ${esc(fav(p,margin(p)))} and Vegas ${p.open_line==null?'says':'opened at'} ${esc(fav(p,L))}, a gap of ${e.toFixed(1)} points.${better(p)}${tr&&e<2?' Still a small one.':''}</span>${flip(p)}</div>`:''}
   ${p.is_underdog_pick?`<div class="card"><b>Underdog pick: ${esc(p.winner_pick)}</b><span class="dim s">In past seasons, underdog picks like this won about 40% of the time.</span></div>`:''}${cats}`;
   $('bk').onclick=()=>view(from);view('detail');
 }
@@ -538,7 +556,7 @@ function parseCSV(t){
     else if(x==='\n'){row.push(c);rows.push(row);row=[];c=''}
     else if(x!=='\r')c+=x}
   if(c||row.length){row.push(c);rows.push(row)}
-  const k=rows.shift()||[],num=['home_favored_by','model_margin','final_margin','winner_right','spread_right','spread_edge_pts'];
+  const k=rows.shift()||[],num=['home_favored_by','open_line','model_margin','final_margin','winner_right','spread_right','spread_edge_pts'];
   return rows.filter(r=>r.length===k.length).map(r=>Object.fromEntries(k.map((n,i)=>[n,num.includes(n)?(r[i]===''?null:+r[i]):r[i]])));
 }
 // ---- parlay machine: player picks come from props.py, saved in stats.json ----
@@ -554,7 +572,9 @@ function pgames(){
     const v=P[p.game_id],L=[],vt=+p.vegas_total,gap=total(p)-vt;
     if(!p.is_underdog_pick)L.push(leg({k:'win',n:p.winner_pick,t:p.winner_pick,l:0,p:Math.max(p.home_win_prob,1-p.home_win_prob)}));
     // spreads and totals count as coin flips: that is how they have tested against Vegas
-    if(p.spread_pick&&p.spread_edge_pts>=1)L.push(leg({k:'spread',n:lean(p),t:p.spread_pick,l:0,p:.5,e:p.spread_edge_pts}));
+    // a parlay has to use the line you can get now, not the opener
+    const q=against({...p,open_line:null,home_favored_by:p.now_line});
+    if(q.spread_pick&&q.spread_edge_pts>=1)L.push(leg({k:'spread',n:lean(q),t:q.spread_pick,l:0,p:.5,e:q.spread_edge_pts}));
     if(vt&&Math.abs(gap)>=2)L.push(leg({k:gap>0?'over':'under',n:'',t:'',l:vt,p:.5,e:Math.abs(gap)}));
     const yd=v.filter(x=>x.k!=='td');
     L.push(...v.filter(x=>x.k==='td'&&x.p>=.33).map(leg),...(yd.some(x=>x.k!=='pass'&&x.l>=40)?yd.filter(x=>x.k==='pass'||x.l>=40):yd).map(leg));
@@ -642,7 +662,7 @@ function label(x,k){
 function why(x){
   if(x.k==='spread'||isOU(x)){
     const p=(data?.picks||[]).find(p=>p.game_id===x.g);if(!p)return '';
-    const sp=x.k==='spread',us=sp?fav(p,margin(p)):half(total(p)),v=sp?fav(p,p.home_favored_by):x.l;
+    const sp=x.k==='spread',us=sp?fav(p,margin(p)):half(total(p)),v=sp?fav(p,p.now_line):x.l;
     return `<div class="card"><b>Why ${esc(say(x))}</b><div class="tiles two"><div class="tile"><span>We project</span><b>${esc(us)}</b></div><div class="tile"><span>Vegas says</span><b>${esc(v)}</b></div></div><p class="dim s">A gap of ${x.e.toFixed(1)} points. We count ${sp?'spreads':'totals'} as 50%, because the model has not beaten Vegas on them in testing.</p></div>`;
   }
   if(x.k==='win'){
@@ -685,7 +705,7 @@ function board(l){
   const mark=v=>v==null?'':v===1?' <span class="ok">✓ hit</span>':' <span class="no">✗ missed</span>';
   const fin=p=>p.final_margin==null?'Not graded yet':p.final_margin===0?'Tie':`${name(p,p.final_margin>0?p.home:p.away)} won by ${Math.abs(p.final_margin)}`;
   $('board').innerHTML=`<div class="tiles"><div class="tile"><span>Winners</span><b>${rec(done,'winner_right')}</b></div><div class="tile"><span>Vs. spread</span><b>${rec(done,'spread_right')}</b></div><div class="tile"><span>Underdogs</span><b>${rec(done.filter(p=>p.is_underdog_pick==='True'),'winner_right')}</b></div></div>`+
-  (all.length?all.map(p=>{const ln=lean(p),push=p.final_margin!=null&&ln&&p.spread_right==null;return `<div class="card" style="gap:5px"><div class="row"><b>${esc(sh(p,'away'))} @ ${esc(sh(p,'home'))}</b><b class="${p.final_margin==null?'dim':''}">${esc(fin(p))}</b></div><span class="dim s">${esc(when(p))}</span><span class="s">To win: ${esc(name(p,p.winner_pick))}${mark(p.winner_right)}</span>${ln?`<span class="dim s">Our line ${esc(fav(p,p.model_margin))}, Vegas ${esc(fav(p,p.home_favored_by))}</span><span class="s">Spread pick: ${esc(ln)}${push?' <span class="dim">push</span>':mark(p.spread_right)}</span>`:''}</div>`}).join(''):'<p class="dim s">No games have kicked off yet.</p>');
+  (all.length?all.map(p=>{const ln=lean(p),push=p.final_margin!=null&&ln&&p.spread_right==null;return `<div class="card" style="gap:5px"><div class="row"><b>${esc(sh(p,'away'))} @ ${esc(sh(p,'home'))}</b><b class="${p.final_margin==null?'dim':''}">${esc(fin(p))}</b></div><span class="dim s">${esc(when(p))}</span><span class="s">To win: ${esc(name(p,p.winner_pick))}${mark(p.winner_right)}</span>${ln?`<span class="dim s">Our line ${esc(fav(p,p.model_margin))}, Vegas ${p.open_line==null?'':'opened '}${esc(fav(p,p.home_favored_by))}</span><span class="s">Spread pick: ${esc(ln)}${push?' <span class="dim">push</span>':mark(p.spread_right)}</span>`:''}</div>`}).join(''):'<p class="dim s">No games have kicked off yet.</p>');
 }
 function foot(){
   if(!data)return;const r=data.live_record||{},x=['nfl','college'].map(l=>r[l]?.winners?.games?`${l==='nfl'?'NFL':'College'} winners ${r[l].winners.right}-${r[l].winners.games-r[l].winners.right}`:'').filter(Boolean);
@@ -700,8 +720,8 @@ $('toBoard').onclick=()=>{board(league);view('score')};$('bnfl').onclick=()=>boa
 document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>view('home'));
 (async()=>{
   const get=async(f,as='json')=>{for(const s of sources(f)){try{const r=await fetch(s,{cache:'no-store'});if(r.ok)return await r[as]()}catch(e){}}return null};
-  let csv;[data,stats,csv]=await Promise.all([EMBED||get('picks.json'),STATS||get('stats.json'),HIST||get('pick_history.csv','text')]);
-  hist=csv?parseCSV(csv).map(against):null;if(data)data.picks=data.picks.map(against);
+  let csv;[data,stats,csv,live]=await Promise.all([EMBED||get('picks.json'),STATS||get('stats.json'),HIST||get('pick_history.csv','text'),EMBED?null:get('lines.json')]);
+  hist=csv?parseCSV(csv).map(against):null;if(data)data.picks=data.picks.map(withLines);
   if(data&&!games().length){league='college';if(!games().length)league='nfl'}
   // starter copy of the player picks, used only until the morning run adds them to stats.json
   if(stats&&!stats.props){const s=await get('props.json');if(s?.week?.legs.some(x=>new Date(x.at)>new Date()))stats.props=s}

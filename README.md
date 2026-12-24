@@ -1,10 +1,13 @@
 # Football picks
 
-Runs by itself every Tuesday and Saturday morning, retrains the model and saves:
+Runs by itself every morning, retrains the model and saves:
 
 - `picks.json` - picks for the next 8 days (the app reads this)
 - `pick_history.csv` - every pick, locked at kickoff, then graded
-- `data/` - saved game stats
+- `data/` - saved game stats (college refreshes Tuesday and Saturday, to stay inside the free key)
+
+About every half hour `lines.py` saves `lines.json`: DraftKings opening lines, live lines from
+Kalshi (NFL) or DraftKings (college). Spread picks are measured against the opening line.
 
 ## Setup
 1. Make a new **public** repository on github.com.
