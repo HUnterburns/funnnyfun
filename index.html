@@ -67,7 +67,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .tag{font-size:13px;font-weight:600;color:var(--dim)}.tag.hot{color:var(--green)}
 .game.top{border-color:#1FA35C;background:#1A2A1E}.sub{font-size:13px;font-weight:700;color:var(--green);margin-top:6px}.sub+.game~.sub{color:var(--dim)}
 .ok{color:var(--green)}.no{color:#FF7A7F}.links{display:flex;justify-content:center;gap:0 24px;flex-wrap:wrap}
-#pslot .reels{grid-template-columns:repeat(3,minmax(0,1fr))}#pslot .reel{padding:0 4px}#pslot .reel .sm{font-size:12px;font-weight:700;color:#1B7A47;text-align:center;line-height:1.2}
+#pslot .reels{grid-template-columns:repeat(3,minmax(0,1fr))}#pslot .reel{padding:0 4px}#pslot .reel[hidden]{display:none}#pslot .reels[data-n="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}#pslot .reels[data-n="5"]{grid-template-columns:repeat(6,minmax(0,1fr))}#pslot .reels[data-n="5"] .reel{grid-column:span 2}#pslot .reels[data-n="5"] #p3,#pslot .reels[data-n="5"] #p4{grid-column:span 3}#mix,#same,#count button{padding:0 18px}#pslot .reel .sm{font-size:12px;font-weight:700;color:#1B7A47;text-align:center;line-height:1.2}
 .why{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center;gap:8px;font-size:14px;font-weight:600}
 .leg{display:flex;justify-content:space-between;gap:10px;padding-top:11px;border-top:1px solid #1D274F}.leg span{display:block}.leg>b{color:var(--gold);flex:none}
 #board .row b:first-child,.game b{display:inline-block}
@@ -116,8 +116,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 </section>
 <section id="parlay" hidden>
   <button class="link back" data-home>‹ Back to the machine</button>
-  <div><h2>PARLAY MACHINE</h2><p class="dim s">Three picks that fit together: winners, spreads, totals, touchdowns and yardage. NFL only.</p></div>
-  <div class="tabs" role="group" aria-label="Parlay type"><button id="mix" aria-pressed="true">Three games</button><button id="same" aria-pressed="false">One game</button></div>
+  <div><h2>PARLAY MACHINE</h2><p class="dim s">Picks that fit together: winners, spreads, totals, touchdowns and yardage. NFL only.</p></div>
+  <div class="tabs" role="group" aria-label="Parlay type"><button id="mix" aria-pressed="true">Different games</button><button id="same" aria-pressed="false">One game</button></div>
+  <div class="tabs" role="group" aria-label="Number of picks" id="count"><button data-n="3" aria-pressed="true">3 picks</button><button data-n="4" aria-pressed="false">4 picks</button><button data-n="5" aria-pressed="false">5 picks</button></div>
   <div class="slot" id="pslot">
     <div class="box">
       <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -125,6 +126,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
         <div class="reel" id="p0"><small>Pick 1</small><span class="b"></span><span class="sm"></span></div>
         <div class="reel" id="p1"><small>Pick 2</small><span class="b"></span><span class="sm"></span></div>
         <div class="reel" id="p2"><small>Pick 3</small><span class="b"></span><span class="sm"></span></div>
+        <div class="reel" hidden id="p3"><small>Pick 4</small><span class="b"></span><span class="sm"></span></div>
+        <div class="reel" hidden id="p4"><small>Pick 5</small><span class="b"></span><span class="sm"></span></div>
       </div>
       <p class="s" id="pmsg" style="color:#FFE08A"></p>
     </div>
@@ -529,7 +532,7 @@ function parseCSV(t){
   return rows.filter(r=>r.length===k.length).map(r=>Object.fromEntries(k.map((n,i)=>[n,num.includes(n)?(r[i]===''?null:+r[i]):r[i]])));
 }
 // ---- parlay machine: player picks come from props.py, saved in stats.json ----
-let pmode='mix',pbusy=false,plast='';
+let pmode='mix',pn=3,pbusy=false,plast='';
 const VERB={rec:'receiving yards',rush:'rushing yards',pass:'passing yards'},SHORT={rec:'rec yds',rush:'rush yds',pass:'pass yds'};
 const surname=n=>{const w=n.replace(/ (Jr\.|Sr\.|II|III|IV|V)$/,'').split(' ');return w.slice(1).join(' ')||n};
 const any=a=>a[Math.floor(Math.random()*a.length)];
@@ -545,7 +548,7 @@ function pgames(){
     if(vt&&Math.abs(gap)>=2)L.push(leg({k:gap>0?'over':'under',n:'',t:'',l:vt,p:.5,e:Math.abs(gap)}));
     const yd=v.filter(x=>x.k!=='td');
     L.push(...v.filter(x=>x.k==='td'&&x.p>=.33).map(leg),...(yd.some(x=>x.k!=='pass'&&x.l>=40)?yd.filter(x=>x.k==='pass'||x.l>=40):yd).map(leg));
-    return{L,teams:[p.away,p.home]};
+    return{L,more:yd.map(leg),teams:[p.away,p.home]};
   }).filter(g=>g.L.length);
 }
 const YD=['rec','rush','pass'],clamp=x=>Math.max(0,Math.min(1,x));
@@ -566,8 +569,8 @@ function pair(a,b){
 }
 function rate(L){
   let s=L.reduce((a,x)=>a+strength(x),0);
-  for(let i=0;i<3;i++)for(let j=i+1;j<3;j++)if(L[i].g===L[j].g){const v=pair(L[i],L[j]);if(v==null)return null;s+=v}
-  return L.some(x=>x.k==='under')&&L.filter(x=>x.k==='td').length>1?null:s;
+  for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++)if(L[i].g===L[j].g){const v=pair(L[i],L[j]);if(v==null)return null;s+=v}
+  return L.some(u=>u.k==='under'&&L.filter(x=>x.k==='td'&&x.g===u.g).length>1)?null:s;
 }
 const ORDER=['win','spread','over','under','pass','rush','rec','td'];
 // best few of each mix of legs, then one of the strongest mixes, so spins vary but stay sensible
@@ -583,6 +586,15 @@ function choose(all){
   if(u.length&&!top.some(v=>v[0].L.some(y=>y.k==='under')))top.push(u);
   return top.length?any(any(top)).L:null;
 }
+const sorted=L=>[...L].sort((a,b)=>ORDER.indexOf(a.k)-ORDER.indexOf(b.k));
+// add picks to a good three until there are pn, each time one of the best three that fit; repeats of a kind cost a little
+function grow(L,pool){
+  while(L&&L.length<pn){
+    const o=pool(L).map(x=>({x,s:rate([...L,x])})).filter(o=>o.s!=null).map(o=>({x:o.x,s:o.s-.2*L.filter(y=>y.k===o.x.k).length})).sort((a,b)=>b.s-a.s).slice(0,3);
+    L=o.length?[...L,any(o).x]:null;
+  }
+  return L&&sorted(L);
+}
 function build(){
   const G=pgames();
   if(pmode==='same'){                        // always at least one leg from each team
@@ -590,13 +602,18 @@ function build(){
       for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++)for(let k=j+1;k<L.length;k++){
         const c=[L[i],L[j],L[k]];if(teams.every(t=>c.some(x=>x.t===t)))all.push(c)}
       return all}).filter(a=>a.some(c=>rate(c)!=null));
-    return o.length?choose(any(o)):null;
+    for(let t=0;o.length&&t<25;t++){
+      const L=choose(any(o)),g=G.find(g=>g.L.includes(L[0]));
+      const P=grow(L,()=>g.L)||grow(L,()=>[...g.L,...g.more]);if(P)return P;
+    }
+    return null;
   }
-  const H=G.map(g=>g.L.filter(x=>x.k!=='win'||x.p>=.55)).filter(l=>l.length).sort(()=>Math.random()-.5).slice(0,3);
-  if(H.length<3)return null;
+  const A=G.map(g=>g.L.filter(x=>x.k!=='win'||x.p>=.55)).filter(l=>l.length).sort(()=>Math.random()-.5),H=A.slice(0,3);
+  if(A.length<pn)return null;
   const all=H[0].flatMap(a=>H[1].flatMap(b=>H[2].map(c=>[a,b,c])));
   const mixed=all.filter(c=>new Set(c.map(x=>x.k)).size===3);
-  return choose(mixed.length?mixed:all);
+  // every pick from its own game
+  return grow(choose(mixed.length?mixed:all),L=>any(A.filter(l=>!L.some(x=>x.g===l[0].g))));
 }
 const KIND={win:'Winner',spread:'Spread',over:'Total',under:'Total',td:'Touchdown',rec:'Receiving',rush:'Rushing',pass:'Passing'},OU=x=>x.k==='over'?'Over':'Under',isOU=x=>x.k==='over'||x.k==='under';
 const face=x=>x.k==='win'?[x.t,'to win']:x.k==='spread'?[x.t,x.n.replace(/^\S+ /,'')]:isOU(x)?[OU(x),x.l+' points']:[surname(x.n),x.k==='td'?'TD':x.l+'+ '+SHORT[x.k]];
@@ -626,7 +643,9 @@ function why(x){
   return `<div class="card"><b>Why ${esc(say(x))}</b><div class="row s dim"><span>‹ Hurts the pick</span><span>Helps the pick ›</span></div>${x.c.map(([k,v,rk,of,z])=>{const [a,b]=label(x,k);
     return `<div class="cat"><div class="row"><span style="font-weight:600;font-size:14px">${esc(a)}<small class="dim" style="display:block;font-size:13px;font-weight:400">${esc(b)}</small></span><b style="font-size:19px;flex:none">${esc(v)}</b></div><div class="why"><span>${rk?`#${rk}<small class="dim"> of ${of}</small>`:''}</span><div class="track" role="img" aria-label="${z>0?'helps':z<0?'hurts':'neutral for'} the pick"><i style="${z>=0?'left':'right'}:50%;width:${Math.abs(z)*50}%;background:${z>=0?'var(--gold)':'var(--blue)'}"></i></div></div></div>`}).join('')}<p class="dim s">Player ranks are against this week's players at his position. A #1 matchup is the easiest defense, #1 team scoring is the most points expected.</p></div>`;
 }
+function reels(n){$('pslot').querySelector('.reels').dataset.n=n;for(const i of[3,4])$('p'+i).hidden=i>=n}
 function pland(L,title){
+  reels(L.length);
   $('why').innerHTML=L.map(why).join('');
   L.forEach((x,i)=>pput(i,x));const c=L.reduce((a,x)=>a*x.p,1);
   $('pmsg').textContent=title;
@@ -636,16 +655,17 @@ function pland(L,title){
 }
 function ppull(){
   if(pbusy)return;let L=null;for(let i=0;i<6;i++){L=build();if(L&&L.map(say).join()!==plast)break}
-  if(!L){$('pmsg').textContent=pmode==='mix'?'Not enough games left this week. Try One game.':'No games left to build from this week.';$('pcard').hidden=true;$('why').innerHTML='';for(const i of[0,1,2]){paint($('p'+i),'');$('p'+i).querySelector('.b').textContent='?';$('p'+i).querySelector('.sm').textContent=''}return}
-  plast=L.map(say).join();const title=pmode==='same'?'One-game parlay':'Three-game parlay';
+  if(!L){$('pmsg').textContent=pmode==='mix'?'Not enough games left this week. Try fewer picks or One game.':'Not enough picks left this week. Try fewer picks.';$('pcard').hidden=true;$('why').innerHTML='';reels(pn);for(let i=0;i<pn;i++){paint($('p'+i),'');$('p'+i).querySelector('.b').textContent='?';$('p'+i).querySelector('.sm').textContent=''}return}
+  plast=L.map(say).join();const title=`${pn}-pick parlay, ${pmode==='same'?'one game':pn+' games'}`;
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return pland(L,title);
   pbusy=true;$('pslot').classList.add('spin');$('pcard').hidden=true;$('why').innerHTML='';$('pmsg').textContent='Spinning...';
-  const G=pgames(),legs=G.flatMap(g=>g.L),pool=[legs,legs,legs],on=[1,1,1];
+  const G=pgames(),legs=G.flatMap(g=>g.L),on=L.map(()=>1);reels(pn);
   for(const i of on.keys())$('p'+i).classList.add('go');
-  const t=setInterval(()=>on.forEach((v,i)=>{if(v&&pool[i].length)pput(i,any(pool[i]))}),90);
-  [900,1500,2200].forEach((ms,i)=>setTimeout(()=>{on[i]=0;$('p'+i).classList.remove('go');pput(i,L[i]);if(i===2){clearInterval(t);$('pslot').classList.remove('spin');pbusy=false;pland(L,title)}},ms));
+  const t=setInterval(()=>on.forEach((v,i)=>{if(v&&legs.length)pput(i,any(legs))}),90);
+  L.forEach((_,i)=>setTimeout(()=>{on[i]=0;$('p'+i).classList.remove('go');pput(i,L[i]);if(i===L.length-1){clearInterval(t);$('pslot').classList.remove('spin');pbusy=false;pland(L,title)}},900+i*600));
 }
-function weekly(){const w=stats?.props?.week;if(pbusy)return;if(w)pland(w.legs,'Parlay of the week');else ppull()}
+function weekly(){const w=stats?.props?.week;if(pbusy)return;if(w){pn=3;for(const b of $('count').children)b.setAttribute('aria-pressed',b.dataset.n==='3')}if(w)pland(w.legs,'Parlay of the week');else ppull()}
+function picks(n){if(pbusy)return;pn=n;for(const b of $('count').children)b.setAttribute('aria-pressed',+b.dataset.n===n);ppull()}
 function mode(m){if(pbusy)return;pmode=m;$('mix').setAttribute('aria-pressed',m==='mix');$('same').setAttribute('aria-pressed',m==='same');ppull()}
 let hist=null,bl='nfl';
 function board(l){
@@ -665,7 +685,7 @@ function foot(){
 function setLeague(l){if(busy)return;league=l;for(const i of['nfl','college'])$(i).setAttribute('aria-pressed',i===l);idle()}
 $('nfl').onclick=()=>setLeague('nfl');$('college').onclick=()=>setLeague('college');
 $('lever').onclick=pull;$('toList').onclick=list;
-$('toParlay').onclick=()=>{view('parlay');weekly()};$('plever').onclick=ppull;$('potw').onclick=weekly;$('potw').hidden=false;$('mix').onclick=()=>mode('mix');$('same').onclick=()=>mode('same');
+$('toParlay').onclick=()=>{view('parlay');weekly()};$('plever').onclick=ppull;$('potw').onclick=weekly;$('potw').hidden=false;for(const b of $('count').children)b.onclick=()=>picks(+b.dataset.n);$('mix').onclick=()=>mode('mix');$('same').onclick=()=>mode('same');
 $('toBoard').onclick=()=>{board(league);view('score')};$('bnfl').onclick=()=>board('nfl');$('bcollege').onclick=()=>board('college');
 document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>view('home'));
 (async()=>{
