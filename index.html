@@ -337,6 +337,72 @@ const ART=(()=>{
     'Utah Utes':()=>M.arch('#FFC9A3','#CC0000','#6B0000','#FFFFFF'),'West Virginia Mountaineers':()=>M.ridges('#EAAA00',['#5B7FB0','#2F5A93','#0F3A73','#002855','#00162F'],'#FFF1BF'),
     'Oregon State Beavers':()=>M.logs(['#DC4405','#F0793F','#A83200'],'#140A05'),'Washington State Cougars':()=>M.ridges('#D9DDE1',['#B7BDC4','#A60F2D','#7B0A20','#8A9299','#4A0613'])
   });
+  // ---- the other 68 teams ----
+  Object.assign(M,{
+    jets:(b,t,c)=>bg(b)+N(5,i=>{const x=14+i*24,y=[70,46,24,46,70][i];return L(`M${x} ${y+8}V140`,t,7,'opacity=".55"')+L(`M${x} ${y+8}V140`,'#fff',2)+P(`M${x} ${y-16}L${x+3.5} ${y-3}L${x+11} ${y+6}H${x-11}L${x-3.5} ${y-3}Z`,c)}),
+    tire:(b,t,c)=>bg(b)+[24,96].map((x,k)=>N(11,i=>P(`M${x-18} ${i*14-8}l18 9l18 -9v8l-18 9l-18 -9Z`,i%4?t:c))).join('')+R(57,0,6,H,c),
+    camo:(b,cs)=>{const r=rnd(41);return bg(b)+N(26,i=>{const x=r()*W,y=r()*H,w=12+r()*14;return P(`M${x-w} ${y}q${w*.4} -12 ${w} -7t${w} 4q4 10 -${w*.7} 11t-${w} 3q-12 -2 -${w*.3} -11Z`,cs[i%cs.length])})},
+    anchors:(b,cs)=>bg(b)+grid(42,44,(x,y,i,j)=>{const c=cs[(i+j)%cs.length];return G(x+2,y+4,(i+j)%2?10:-10,L('M0 -9V15M-8 -4H8M-13 5Q-11 16 0 16T13 5',c,4,'stroke-linecap="round"')+C(0,-13,4,'none',`stroke="${c}" stroke-width="3"`))}),
+    falls:(b,w,m)=>bg(b)+P('M-5 30H125V46H-5Z',m)+N(16,i=>L(`M${i*8} 40Q${i*8+(i%2?2:-2)} 80 ${i*8} 116`,i%3?w:m,5.5))+N(14,i=>C(i*10-4,118+(i%3)*4,11,'#fff',`opacity="${.65+(i%3)*.15}"`))+P('M-5 0H125V30H-5Z',b),
+    bolts:(b,cs)=>bg(b)+grid(40,42,(x,y,i,j)=>G(x+8,y,12,P('M4 -20L-11 4H-2L-6 22L11 -5H2L8 -20Z',cs[(i+j)%cs.length]),1.15)),
+    grapes:(b,cs,l)=>bg(b)+[[28,26],[88,16],[60,70],[14,98],[104,88]].map(q=>G(q[0],q[1],0,[[-10,0],[0,0],[10,0],[-5,9],[5,9],[-10,18],[10,18],[0,18],[-5,27],[5,27],[0,36]].map((c,i)=>C(c[0],c[1],6.2,cs[i%cs.length])+C(c[0]-2,c[1]-2,1.4,'#ffffff99')).join('')+P('M0 -5Q14 -20 22 -8Q12 0 0 -5Z',l)+L('M0 -4V-13',l,3))).join(''),
+    balloons:(sky,cs,land)=>bg(sky)+P('M-5 108Q30 92 62 106T125 100V140H-5Z',land)+[[34,38,1.15],[90,30,.8],[80,80,.95],[20,88,.6]].map((q,k)=>G(q[0],q[1],0,C(0,0,22,cs[0])+P('M-20 9L-5 30H5L20 9Z',cs[0])+`<ellipse rx="12" ry="22" fill="${cs[1]}"/><ellipse rx="4.500" ry="22" fill="${cs[(k%2)*2]}"/>`+P('M-11 9L-4 30H4L11 9Z',cs[1])+R(-5,34,10,8,'#5A3416'),q[2])).join(''),
+    peppers:(b,cs,l)=>bg(b)+grid(34,40,(x,y,i,j)=>G(x+3,y+4,(i*37+j*61)%70-35,P('M-6 -11Q0 -16 7 -10Q10 6 -5 20Q0 4 -6 -11Z',cs[(i+j)%cs.length])+L('M0 -12Q0 -18 5 -19',l,3,'stroke-linecap="round"'))),
+    snow:(b,h1,h2)=>{const r=rnd(17);return bg(b)+N(44,()=>C(r()*W,r()*104,1+r()*2.4,'#fff','opacity=".9"'))+P('M0 92Q30 76 62 94T120 86V132H0Z',h1)+P('M0 108Q34 94 66 110T120 104V132H0Z',h2)},
+    skyline:(sky,sun,cs,win)=>bg(sky)+C(38,42,20,sun)+N(10,i=>{const h=[58,84,48,100,70,112,62,90,52,76][i];return R(i*12,H-h,12.5,h,cs[i%cs.length])+N(Math.floor(h/12)-1,j=>(i*3+j*5)%4?R(i*12+3.5,H-h+6+j*12,5,5,win):'')}),
+    sails:(sky,a,c,sea)=>bg(sky)+[[38,72,1.25],[90,80,.95]].map(t=>G(t[0],t[1],0,P('M0 -46V16H-26Q-8 -10 0 -46Z',a)+P('M4 -38Q26 -12 24 16H4Z',c)+P('M-28 20H28L20 32H-20Z',a),t[2])).join('')+N(3,j=>P(`M-20 ${108+j*10}`+N(8,()=>'q10 -8 20 0')+'V140H-20Z',sea[j%sea.length])),
+    circuit:(b,c,d)=>bg(b)+R(40,44,40,40,c,'rx="4"')+R(48,52,24,24,b,'rx="2"')+N(4,i=>{const p=49+i*10-4;return L(`M${p} 44V${28-i*5}H${p+(i-1.5)*22}V-5M${p} 84V${100+i*5}H${p+(1.5-i)*-22}V140M40 ${p+4}H${24-i*3}V${p+4+(i-1.5)*20}H-5M80 ${p+4}H${96+i*3}V${p+4+(i-1.5)*20}H125`,i%2?c:d,2.4)+C(p,28-i*5,3,d)+C(p,100+i*5,3,d)}),
+    notes:(b,cs)=>bg(b)+N(3,k=>N(4,i=>L(`M-5 ${k*46+i*8+4}Q60 ${k*46+i*8-10} 125 ${k*46+i*8+6}`,cs[1],1.3,'opacity=".6"')))+[[20,30,1],[62,22,0],[100,34,1],[34,78,0],[82,72,1],[16,122,1],[62,116,1],[106,112,0]].map(q=>G(q[0],q[1],0,`<ellipse rx="6.500" ry="5" transform="rotate(-20)" fill="${cs[0]}"/>`+L('M5.500 -1V-25',cs[0],2.6)+(q[2]?L('M5.500 -24Q15 -18 13 -8',cs[0],3.4):`<ellipse cx="18" cy="-3" rx="6.500" ry="5" fill="${cs[0]}"/>`+L('M23.500 -4V-28L5.500 -25',cs[0],3.4)),.95)).join(''),
+    beads:(b,cs)=>bg(b)+N(6,j=>N(13,i=>{const x=i*10,y=j*26-14+22*Math.sin(i/12*Math.PI);return C(x,y,4.8,cs[j%cs.length])+C(x-1.4,y-1.5,1.3,'#ffffffaa')})),
+    molten:(b,cs)=>{const r=rnd(29);return bg(b)+P('M70 -5H125V20Q100 34 82 22Z','#3A3F42')+P('M78 18Q66 40 68 100H54Q54 34 70 12Z',cs[0])+P('M74 20Q64 44 64 100H59Q58 40 71 16Z',cs[1])+N(60,()=>{const a=Math.PI+r()*Math.PI,d=12+r()*62;return L(`M${61+d*Math.cos(a)} ${106+d*Math.sin(a)}l${5*Math.cos(a)} ${5*Math.sin(a)}`,cs[r()>.5?0:1],2)})+P('M-5 104Q60 88 125 104V140H-5Z',cs[0])+P('M-5 114Q60 100 125 114V140H-5Z',cs[1])},
+    dice:(b,a,w)=>bg(b)+[[30,34,-14,5],[90,54,16,3],[36,100,10,6],[104,114,-20,4]].map(q=>G(q[0],q[1],q[2],R(-21,-21,42,42,a,'rx="8"')+[[-10,-10],[10,10],[10,-10],[-10,10],[-10,0],[10,0],[0,0]].filter((_,i)=>({3:[0,1,6],4:[0,1,2,3],5:[0,1,2,3,6],6:[0,1,2,3,4,5]})[q[3]].includes(i)).map(c=>C(c[0],c[1],4,w)).join(''))).join(''),
+    gears:(b,cs)=>bg(b)+[[34,36,26],[90,74,30],[24,108,20],[104,14,16]].map((g,k)=>G(g[0],g[1],k*11,N(10,i=>G(0,0,i*36,R(-4,-g[2]-5,8,10,cs[k%cs.length])))+C(0,0,g[2],cs[k%cs.length])+C(0,0,g[2]*.62,b)+C(0,0,g[2]*.34,cs[(k+1)%cs.length]))).join(''),
+    leaves:(b,cs)=>bg(b)+grid(36,32,(x,y,i,j)=>G(x,y,(i*53+j*97)%360,P('M0 -15Q15 -4 0 16Q-15 -4 0 -15Z',cs[(i+j*2)%cs.length])+L('M0 -11V20M0 0l5 -5M0 0l-5 -5M0 7l5 -5M0 7l-5 -5',b,1.4))),
+    shoes:(b,cs)=>bg(b)+grid(42,40,(x,y,i,j)=>G(x+4,y+4,(i*24+j*70)%90-45,L('M-7 12C-16 -2 -12 -14 0 -14S16 -2 7 12',cs[(i+j)%cs.length],6.5)+[[-10.5,1],[-6.500,-10],[6.500,-10],[10.500,1]].map(q=>C(q[0],q[1],1.3,b)).join(''))),
+    quilt:(b,cs)=>bg(b)+grid(40,44,(x,y,i,j)=>G(x+20,y+22,0,N(8,k=>G(0,0,k*45,P('M0 0L7 -9L0 -19L-7 -9Z',cs[k%2]))))+L(`M${x} ${y}h40v44h-40Z`,cs[2],1.6,'stroke-dasharray="4 3"'),0)
+  });
+  Object.assign(T,{
+    'Air Force Falcons':()=>M.jets('#003594','#8AB4E8','#E6EBF0'),'Akron Zips':()=>M.tire('#041E42','#2F4C78','#A89968'),
+    'App State Mountaineers':()=>M.peaks('#FFCC00','#3A3A3A','#111111','#FFFFFF','#FFF2B8'),'Arkansas State Red Wolves':()=>M.wheat('#160406','#E0243F','#8E0B20'),
+    'Army Black Knights':()=>M.camo('#2B2A22',['#6E6547','#B2A06B','#12110D']),'Ball State Cardinals':()=>M.feather('#1A0406',['#BA0C2F','#7C0820','#E4E4E4'],'#F4DADD'),
+    'Boise State Broncos':()=>M.trees('#0033A0',['#D64309','#FF7A33','#001A5C'],'#FFFFFF'),'Bowling Green Falcons':()=>M.wheat('#4F2C1D','#FE5000','#B8430C'),
+    'Buffalo Bulls':()=>M.falls('#002F6C','#A9CDF5','#005BBB'),'Central Michigan Chippewas':()=>M.trees('#FFC82E',['#6A0032','#3E001D','#8F1F4F']),
+    'Charlotte 49ers':()=>M.gems('#003A2B',['#B9975B','#E6CF9C','#8C6D35']),'Coastal Carolina Chanticleers':()=>M.palms('#006F71','#D9BE82','#022A2B'),
+    'Colorado State Rams':()=>M.peaks('#C8C372','#1E4D2B','#0E2C18','#FFFFFF','#F7F3C8'),'Delaware Blue Hens':()=>M.feather('#002A5C',['#00539F','#FFD200','#2C7FCC'],'#EAF3FF'),
+    'East Carolina Pirates':()=>M.sails('#FDC82F','#592A8A','#FFFFFF',['#7C4DB3','#592A8A','#35145C']),'Eastern Michigan Eagles':()=>M.gears('#06291A',['#046A38','#DDE8E1','#3C9A67']),
+    'Florida Atlantic Owls':()=>M.wave('#003366',['#CC0000','#1C5AA0','#F1F4F8','#003366']),'Florida International Panthers':()=>M.palms('#0E2E63','#C5960C','#030B18'),
+    'Fresno State Bulldogs':()=>M.grapes('#0A1F47',['#DB0032','#A60028'],'#7FA0DD'),'Georgia Southern Eagles':()=>M.trees('#A28D5B',['#011E41','#1B4173','#000D1E'],'#F2E7C6'),
+    'Georgia State Panthers':()=>M.skyline('#A9C6F5','#FFFFFF',['#0039A6','#00226B'],'#CC0000'),"Hawai'i Rainbow Warriors":()=>M.flower('#024731','#F4C430',['#FFFFFF','#8FCBAE'],5),
+    'Jacksonville State Gamecocks':()=>M.ridges('#E9E4E4',['#F08A8A','#E04848','#CC0000','#8A0000','#3D0000'],'#FFFFFF'),'James Madison Dukes':()=>M.cols('#450084','#E4D5A8','#2A0052'),
+    'Kennesaw State Owls':()=>M.quilt('#0B1315',['#FDBB30','#C5C9CB','#5B6367']),'Kent State Golden Flashes':()=>M.bolts('#002664',['#EAAB00','#FFE08A']),
+    'Liberty Flames':()=>M.bells('#0A254E',['#C41230','#FFFFFF']),"Louisiana Ragin' Cajuns":()=>M.peppers('#F6F1EA',['#CE181E','#9C0F15'],'#0A0203'),
+    'Louisiana Tech Bulldogs':()=>M.gears('#002F8B',['#E31B23','#FFFFFF','#7EA4F0']),'Marshall Thundering Herd':()=>M.ridges('#E7F5EA',['#7BD69A','#2FBF62','#00B140','#04702C','#02331A'],'#FFFFFF'),
+    'Massachusetts Minutemen':()=>M.quilt('#6E0F1E',['#FFFFFF','#D9A0A8','#E3B8BE']),'Memphis Tigers':()=>M.notes('#003087',['#D3D9E2','#8FB0F0']),
+    'Miami (OH) RedHawks':()=>M.leaves('#2A0509',['#C3142D','#EFDBB2','#7E0D1D']),'Middle Tennessee Blue Raiders':()=>M.shoes('#0066CC',['#FFFFFF','#0A2A55']),
+    'Missouri State Bears':()=>M.stone('#24040A',['#5E0009','#8E2A36','#E9E2E0','#B07078']),'Navy Midshipmen':()=>M.anchors('#00205B',['#C5B783','#FFFFFF']),
+    'Nevada Wolf Pack':()=>M.gems('#041E42',['#A2AAAD','#E3E7EA','#6D7F96']),'New Mexico Lobos':()=>M.balloons('#CFE3EA',['#BA0C2F','#FFFFFF','#A7A8AA'],'#8A3B2E'),
+    'New Mexico State Aggies':()=>M.peppers('#F3E3CC',['#8C0B42','#C22C5E'],'#2F5B34'),'North Dakota State Bison':()=>M.wheat('#0A5640','#FFC72C','#D49A00'),
+    'North Texas Mean Green':()=>M.notes('#00632D',['#FFFFFF','#8FE0AE']),'Northern Illinois Huskies':()=>M.snow('#141414','#C8102E','#F1F1F1'),
+    'Ohio Bobcats':()=>M.brick('#00281A',['#00694E','#0B8A68','#CDA077','#004D39']),'Old Dominion Monarchs':()=>M.sails('#A1D2F1','#003057','#FFFFFF',['#7C878E','#00507F','#003057']),
+    'Rice Owls':()=>{const r=rnd(13);return bg('#00205B')+N(26,()=>C(r()*W,r()*80,.6+r()*1.2,'#fff'))+C(60,52,47,'#C1C6C8','opacity=".25"')+C(60,52,40,'#E9EDF0')+
+      P('M31 20Q40 24 60 24Q80 24 89 20Q88 34 90 52Q94 92 76 112H44Q26 92 30 52Q32 34 31 20Z','#0A1738')+
+      N(4,j=>N(5-(j>2?1:0),i=>P(`M${40+i*9+(j>2?4.5:0)} ${70+j*10}q4.500 9 9 0Z`,j%2?'#C1C6C8':'#7F92B8')))+
+      P('M30 56Q24 88 42 110Q38 82 38 62ZM90 56Q96 88 78 110Q82 82 82 62Z','#2E5AA8')+
+      C(46,42,14,'#C1C6C8')+C(74,42,14,'#C1C6C8')+C(46,42,9.500,'#fff')+C(74,42,9.500,'#fff')+C(47,42,5.500,'#00205B')+C(73,42,5.500,'#00205B')+C(49,40,1.800,'#fff')+C(75,40,1.800,'#fff')+
+      P('M60 46L65 53L60 62L55 53Z','#E0A93B')+L('M-5 116Q40 108 125 114','#4A3524',8)+L('M96 112Q108 104 118 92','#4A3524',4,'stroke-linecap="round"')+
+      N(6,i=>L(`M${[45,50,55,65,70,75][i]} 108v7`,'#E0A93B',3.2,'stroke-linecap="round"'))},'Sacramento State Hornets':()=>M.comb('#02291C',['#043927','#C4B581','#0F6A4A','#E5DBB4']),
+    'Sam Houston Bearkats':()=>M.trees('#FFE4CF',['#F56423','#1A1A1A','#B8420E'],'#FFFFFF'),'San Diego State Aztecs':()=>M.palms('#A6192E','#F2D3B0','#0A0A0A'),
+    'San José State Spartans':()=>M.circuit('#0055A2','#E5A823','#FFFFFF'),'South Alabama Jaguars':()=>M.beads('#00205B',['#BF0D3E','#FFFFFF','#5E8BE0']),
+    'South Florida Bulls':()=>M.palms('#006747','#EDE0A6','#01281C'),'Southern Miss Golden Eagles':()=>M.flower('#111111','#FFAB00',['#FFF8E4','#FFD98A'],7),
+    'Temple Owls':()=>M.skyline('#EAD6D9','#FFFFFF',['#9D2235','#5E0F1E'],'#F6E3B0'),'Texas State Bobcats':()=>M.wave('#501214',['#B29A6E','#7A2A2D','#501214','#8D734A']),
+    'Toledo Rockets':()=>M.glass('#0B1D4A',['#15397F','#FFCE00','#5C8AE6','#FFFFFF']),'Troy Trojans':()=>M.cols('#8A2432','#DADDDF','#4A0E19'),
+    'Tulane Green Wave':()=>M.wave('#00432F',['#7CC4F0','#006747','#FFFFFF','#0B8A60']),'Tulsa Golden Hurricane':()=>M.derrick('#002D72','#D6B77B','#0A0F1C'),
+    'UAB Blazers':()=>M.molten('#0E2A1E',['#F4C300','#FFF0A8']),'UConn Huskies':()=>M.snow('#000E2F','#5B7DBE','#F4F7FC'),
+    'UL Monroe Warhawks':()=>M.trees('#FDB913',['#840029','#4D0018','#A8325A'],'#FFF0C2'),'UNLV Rebels':()=>M.dice('#1A1A1A','#CF0A2C','#FFFFFF'),
+    'UTEP Miners':()=>M.ridges('#CFE0F2',['#FFB066','#FF8200','#C95F00','#1C3F73','#041E42'],'#FFFFFF'),'UTSA Roadrunners':()=>M.cactus('#F15A22','#FFD9A8','#0C2340','#0C2340'),
+    'Utah State Aggies':()=>M.peaks('#A9C3DD','#00263A','#0B4068','#FFFFFF','#FFFFFF'),'Western Kentucky Hilltoppers':()=>M.fence('#F4D6DA',['#C60C30','#8E0820','#E2405C'],'#FFFFFF'),
+    'Western Michigan Broncos':()=>M.shoes('#3A2412',['#B5A167','#F0E6C0']),'Wyoming Cowboys':()=>M.rope('#3A2412','#FFC425','#FFF0B8')
+  });
   return t=>memo[t]??=T[t]?`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice">${T[t]()}</svg>`)}")`:'';
 })();
 const paint=(el,t)=>{const a=ART(t);el.classList.toggle('art',!!a);el.classList.toggle('royal',t==='Kansas State Wildcats');el.style.backgroundImage=a?`radial-gradient(75% 48% at 50% 50%,#000B 30%,#0003),${a}`:''};
