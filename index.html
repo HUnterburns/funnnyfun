@@ -232,6 +232,191 @@ const ART=(()=>{
     // parade beads
     NO:()=>bg('#101010')+N(6,j=>N(13,i=>{const x=i*10,y=j*26-14+22*Math.sin(i/12*Math.PI);return C(x,y,4.6,j%2?'#D3BC8D':'#8B7440')+C(x-1.4,y-1.5,1.3,'#FFF6DF')}))
   };
+  // ---- college: each team is a pattern plus its colors (background, main, accent) ----
+  const G=(x,y,r,s,f)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${f}</g>`;
+  // staggered grid of one shape
+  const S=(dx,dy,f)=>{let o='',k=0;for(let j=0;j*dy<H+dy;j++)for(let i=0;i*dx<W+dx;i++)o+=f(i*dx-(j%2)*dx/2,j*dy,k++,j);return o};
+  const M={
+    tiger:(a,b,c)=>N(8,i=>{const y=i*19-10,k=i%2*10;return P(`M0 ${y}Q34 ${y+4} ${60-k} ${y+17}Q30 ${y+19} 0 ${y+11}Z`,b)+P(`M120 ${y+8}Q88 ${y+12} ${66+k} ${y+26}Q92 ${y+28} 120 ${y+20}Z`,i%3?b:c)}),
+    spots:(a,b,c)=>S(26,22,(x,y,i)=>G(x,y,i*67,1,C(0,0,5,c)+L('M-8 -3A8.5 8.5 0 0 1 3 -8M7 -4A8.5 8.5 0 0 1 5 7M1 8.500A8.500 8.500 0 0 1 -8 3',b,4,'stroke-linecap="round"'))),
+    claws:(a,b,c)=>N(9,i=>L(`M${i*18-20} 0L${i*18-50} 132`,c,5,'opacity=".35"'))+N(4,i=>P(`M${26+i*24} -4Q${32+i*24} 60 ${4+i*24} 136Q${17+i*24} 60 ${18+i*24} -4Z`,b)),
+    feathers:(a,b,c)=>N(4,i=>G(i*36+4,66,18,1,P('M0 -84C20 -40 18 30 0 84C-18 30 -20 -40 0 -84Z',i%2?b:c)+N(13,j=>L(`M0 ${-60+j*10}l15 -11M0 ${-60+j*10}l-15 -11`,a,1.6))+L('M0 -80V84',a,1.6))),
+    scales:(a,b,c)=>N(9,j=>N(8,i=>P(`M${i*19-14+(j%2)*9.5} ${126-j*17}v-13h19v13a9.5 12 0 0 1 -19 0Z`,[b,a,c,b][(i+j*3)%4],`stroke="${a}" stroke-width="2"`))),
+    waves:(a,b,c)=>N(8,j=>L(`M-12 ${10+j*18}`+N(7,i=>`q10 -14 20 0t20 0`),j%2?c:b,j%2?3:9)),
+    flames:(a,b,c)=>[[b,0,1],[c,14,.62]].map(x=>N(6,i=>G(i*27-6+x[1],134,0,x[2],P(`M-20 4C-24 -28 -6 -44 -9 ${-88-(i%3)*14}C8 -76 12 -58 9 -44C16 -50 17 -58 16 -64C30 -40 28 -12 20 4Z`,x[0])))).join(''),
+    snow:(a,b,c)=>{const r=rnd(17);return P('M0 98Q30 82 62 100T120 92V132H0Z',b)+P('M0 110Q34 96 66 112T120 106V132H0Z',c)+N(44,()=>C(r()*W,r()*104,1+r()*2.4,'#fff','opacity=".85"'))},
+    stars:(a,b,c)=>S(30,27,(x,y,i)=>G(x,y,i*13,i%3?.8:1.2,P('M0 -10L2.6 -3.4L9.500 -3L4 1.400L6 8L0 4.200L-6 8L-4 1.400L-9.500 -3L-2.600 -3.400Z',i%3?b:c))),
+    bricks:(a,b,c)=>N(10,j=>N(6,i=>R(i*27-(j%2)*13.5-6,j*14-3,25,12,(i*3+j*5)%7?b:c))),
+    peaks:(a,b,c)=>C(88,30,15,c)+P('M-10 132L28 44L52 88L78 36L132 132Z',b)+P('M28 44L17 70L26 64L33 72L39 64ZM78 36L65 62L75 56L83 66L93 62Z','#fff')+P('M-10 132L10 100L40 124L74 98L132 132Z',a,'opacity=".6"'),
+    pines:(a,b,c)=>[[14,54,b],[50,40,c],[88,52,b],[114,42,c],[32,78,c],[70,74,b],[102,82,c]].map(t=>N(3,k=>P(`M${t[0]} ${t[1]-22+k*14}l${13+k*4} 24h${-26-k*8}Z`,t[2]))+R(t[0]-2,t[1]+30,4,60,a)).join(''),
+    rays:(a,b,c)=>N(12,i=>P(`M60 70L${60+140*Math.cos(i*.5236)} ${70+140*Math.sin(i*.5236)}L${60+140*Math.cos(i*.5236+.26)} ${70+140*Math.sin(i*.5236+.26)}Z`,b))+C(60,70,20,c),
+    diamonds:(a,b,c)=>S(24,18,(x,y,i)=>P(`M${x} ${y-16}l10 16l-10 16l-10 -16Z`,i%5?b:c)),
+    plaid:(a,b,c)=>N(4,i=>R(i*36-6,0,16,H,b,'opacity=".75"')+R(0,i*36,W,16,b,'opacity=".6"')+R(i*36+15,0,3,H,c)+R(0,i*36+22,W,3,c)),
+    chevrons:(a,b,c)=>N(9,i=>L(`M-6 ${i*21-24}L60 ${i*21+10}L126 ${i*21-24}`,i%3?b:c,9)),
+    wheat:(a,b,c)=>N(6,i=>G(i*24,134,(i%2?5:-5),1,L('M0 0V-112',c,2)+N(8,j=>P(`M0 ${-46-j*9}q11 -4 11 -15q-11 3 -11 15q-11 -4 -11 -15q11 3 11 15`,(i+j)%3?b:c)))),
+    honeycomb:(a,b,c)=>S(26,22.500,(x,y,i)=>P(`M${x} ${y-13}l11.300 6.500v13l-11.300 6.500l-11.300 -6.500v-13Z`,i%4===0?c:i%3===0?a:b,`stroke="${a}" stroke-width="2.500"`)),
+    bolts:(a,b,c)=>S(40,42,(x,y,i)=>G(x+8,y,12,1.15,P('M4 -20L-11 4H-2L-6 22L11 -5H2L8 -20Z',i%3?b:c))),
+    wind:(a,b,c)=>N(6,j=>L(`M-10 ${j*25+6}H${54+j%3*16}q17 0 17 -11t-13 -9q-8 1 -7 8M${20-j%2*30} ${j*25+15}H130`,j%2?c:b,j%2?3:5,'stroke-linecap="round"')),
+    swirl:(a,b,c)=>[0,1,2].map(k=>N(3,i=>L(`M60 66C${G2(k,i,30)} ${G2(k,i,70)} ${G2(k,i,130)}`,k%2?c:b,10-k*2,'stroke-linecap="round"'))).join('')+C(60,66,10,c),
+    paws:(a,b,c)=>S(44,36,(x,y,i)=>G(x+6,y+4,i%2?22:-20,1,`<ellipse cy="5" rx="9" ry="7.500" fill="${i%3?b:c}"/>`+[[-10,-4],[-4,-10],[4,-10],[10,-4]].map(q=>C(q[0],q[1],3.4,i%3?b:c)).join(''))),
+    horseshoes:(a,b,c)=>S(42,38,(x,y,i)=>G(x+4,y+4,i*24,1,L('M-7 12C-16 -2 -12 -14 0 -14S16 -2 7 12',i%3?b:c,6)+[[-10,1],[-6,-10],[6,-10],[10,1]].map(q=>C(q[0],q[1],1.2,a)).join(''))),
+    leaves:(a,b,c)=>S(36,30,(x,y,i)=>G(x,y,i*53,1,P('M0 -15Q15 -4 0 16Q-15 -4 0 -15Z',i%3?b:c)+L('M0 -11V20',a,1.500))),
+    shields:(a,b,c)=>S(36,38,(x,y,i)=>P(`M${x-13} ${y-14}h26v14q0 12 -13 18q-13 -6 -13 -18Z`,i%2?b:c)+L(`M${x} ${y-14}v32M${x-13} ${y-2}h26`,a,3)),
+    cactus:(a,b,c)=>C(88,34,17,c)+P('M-5 104Q30 90 64 104T125 98V134H-5Z',c,'opacity=".8"')+[[30,110,1.1],[86,120,.8]].map(t=>G(t[0],t[1],0,t[2],L('M0 0V-66M0 -24H-16V-44M0 -34H16V-54',b,11,'stroke-linecap="round" stroke-linejoin="round"'))).join(''),
+    skyline:(a,b,c)=>C(34,40,17,c)+N(10,i=>{const h=[58,84,48,100,70,112,62,90,52,76][i];return R(i*12,H-h,12.500,h,b,i%2?'opacity=".8"':'')+N(Math.floor(h/12)-1,j=>(i*3+j*5)%4?R(i*12+3.500,H-h+6+j*12,5,5,c):'')}),
+    columns:(a,b,c)=>R(0,0,W,12,b)+R(0,16,W,5,c)+N(4,i=>{const x=i*32-2;return R(x,26,26,7,b)+R(x+3,33,20,86,c)+N(3,j=>R(x+6+j*6,35,2.500,82,a))+R(x,119,26,7,b)}),
+    rope:(a,b,c)=>[18,60,102].map((x,k)=>R(x-9,0,18,H,a)+N(12,j=>G(x,j*13-4,-32,1,`<ellipse rx="12" ry="5.500" fill="${(j+k)%3?b:c}"/>`))).join(''),
+    rails:(a,b,c)=>N(9,i=>R(10,i*16-4,100,8,b))+R(26,0,9,H,c)+R(85,0,9,H,c)+N(9,i=>C(20,i*16,2,a)+C(100,i*16,2,a)),
+    anchors:(a,b,c)=>S(42,44,(x,y,i)=>G(x+2,y+4,i%2?10:-10,1,L('M0 -9V15M-8 -4H8M-13 5Q-11 16 0 16T13 5',i%3?b:c,4,'stroke-linecap="round"')+`<circle cy="-13" r="4" fill="none" stroke="${i%3?b:c}" stroke-width="3"/>`)),
+    corn:(a,b,c)=>N(4,i=>N(14,j=>N(3,k=>`<rect x="${i*32+k*7+2}" y="${j*10-(k%2)*5-2}" width="6" height="8.500" rx="3" fill="${(i+j+k)%5?b:c}"/>`))),
+    palms:(a,b,c)=>C(60,64,38,c)+[[26,1],[88,-1]].map(t=>L(`M${t[0]} 136Q${t[0]+8*t[1]} 90 ${t[0]+2*t[1]} 48`,b,6)+N(6,i=>G(t[0]+2*t[1],48,i*60+10,1,P('M0 0Q16 -14 34 2Q16 -4 0 0Z',b)))).join(''),
+    sails:(a,b,c)=>[[34,60,1],[86,82,.9],[14,118,.7]].map(t=>G(t[0],t[1],0,t[2],P('M0 -44V16H-26Q-8 -10 0 -44Z',b)+P('M4 -36Q26 -12 24 16H4Z',c)+P('M-28 21H28L20 32H-20Z',b))).join('')+L('M-10 126q10 -9 20 0t20 0t20 0t20 0t20 0t20 0t20 0',c,3),
+    dunes:(a,b,c)=>C(84,32,15,c)+[b,c,b,c,b].map((f,i)=>P(`M-5 ${54+i*17}Q${20+i*8} ${36+i*17} 60 ${54+i*17}T125 ${50+i*17}V134H-5Z`,f,`opacity="${.55+i*.1}"`)).join(''),
+    horns:(a,b,c)=>S(52,34,(x,y,i)=>G(x+6,y+6,0,1,L('M-20 -10Q-18 5 0 4Q18 5 20 -10',i%3?b:c,6,'stroke-linecap="round"'))),
+    swords:(a,b,c)=>S(48,46,(x,y,i)=>G(x+4,y+4,0,1,[38,-38].map(r=>G(0,0,r,1,P('M-2.500 9V-20L0 -25L2.500 -20V9Z',i%2?b:c)+R(-7,8,14,3.500,i%2?c:b)+R(-1.500,11,3,8,i%2?c:b))).join(''))),
+    webs:(a,b,c)=>N(8,j=>L(`M60 66m${-(j+1)*13} 0a${(j+1)*13} ${(j+1)*13} 0 1 0 ${(j+1)*26} 0a${(j+1)*13} ${(j+1)*13} 0 1 0 ${-(j+1)*26} 0`,j%3?b:c,5)),
+    pick:(a,b,c)=>S(46,42,(x,y,i)=>G(x+4,y+6,i%2?35:-35,1,L('M0 -10V20',c,4)+P('M-19 -5Q0 -20 19 -5Q0 -12 -19 -5Z',b,`stroke="${b}" stroke-width="3"`)))
+  };
+  const G2=(k,i,r)=>{const t=i*2.094+k*.7+r*.016;return `${(60+r*Math.cos(t)).toFixed(1)} ${(66+r*Math.sin(t)).toFixed(1)}`};
+  const K=`Air Force Falcons|feathers|002B5C|0057B8|A7B4BE
+Akron Zips|rails|041E42|6B5B34|B8A36B
+Alabama Crimson Tide|waves|5E0F1F|9E1B32|FFFFFF
+App State Mountaineers|peaks|1A1A1A|4A4A4A|FFCC00
+Arizona State Sun Devils|rays|8C1D40|FFC627|FFE08A
+Arizona Wildcats|cactus|0C234B|AB0520|E8687C
+Arkansas Razorbacks|claws|3A0914|C8203F|FFFFFF
+Arkansas State Red Wolves|paws|1A0508|CC092F|FFFFFF
+Army Black Knights|shields|16150F|A89562|D9CDA0
+Auburn Tigers|tiger|DD550C|0C2340|0C2340
+BYU Cougars|peaks|002E5D|0062B8|FFFFFF
+Ball State Cardinals|feathers|1A0406|BA0C2F|F0F0F0
+Baylor Bears|claws|0E2B22|FFB81C|1F6B4F
+Boise State Broncos|horseshoes|0033A0|D64309|FFFFFF
+Boston College Eagles|scales|5A1A22|8C2232|BC9B6A
+Bowling Green Falcons|feathers|3A1A06|FE5000|8A4A1E
+Buffalo Bulls|horns|003A80|FFFFFF|6FA8EA
+California Golden Bears|dunes|003262|FDB515|C4820E
+Central Michigan Chippewas|chevrons|4A0B22|6A0032|FFC82E
+Charlotte 49ers|pick|00382A|B9975B|F2E6CC
+Cincinnati Bearcats|claws|0A0A0A|E00122|8A8A8A
+Clemson Tigers|tiger|F56600|522D80|522D80
+Coastal Carolina Chanticleers|waves|0A2B2E|006F71|B19A6A
+Colorado Buffaloes|peaks|14130F|5C5540|CFB87C
+Colorado State Rams|swirl|0F3D28|C8C372|E8E4B0
+Delaware Blue Hens|feathers|00285A|00539F|FFDD31
+Duke Blue Devils|columns|001A57|3A62B8|C9D6F2
+East Carolina Pirates|swords|2E1250|FDC82F|B79BE0
+Eastern Michigan Eagles|scales|0B3A26|046A38|E8EFEA
+Florida Atlantic Owls|palms|00245A|0B1626|CC0000
+Florida Gators|scales|0021A5|1E48D0|FA4616
+Florida International Panthers|palms|081E3F|04101F|B6862C
+Florida State Seminoles|bolts|5B2333|CEB888|F2E6C6
+Fresno State Bulldogs|leaves|0A1F47|DB0032|2A5BB0
+Georgia Bulldogs|bricks|1A0508|A50E2B|2E2E2E
+Georgia Southern Eagles|feathers|011E41|87714D|2E5E96
+Georgia State Panthers|skyline|0039A6|061D4F|C9D8F5
+Georgia Tech Yellow Jackets|honeycomb|003057|B3A369|EEB211
+Hawai'i Rainbow Warriors|flames|04291B|024731|2F9A6B
+Houston Cougars|skyline|3A0608|C8102E|F5D7DB
+Illinois Fighting Illini|corn|13294B|E84A27|F7B09E
+Indiana Hoosiers|rays|6E0000|990000|EEEDEB
+Iowa Hawkeyes|corn|0A0A0A|FFCD00|8A7000
+Iowa State Cyclones|swirl|5A0B20|C8102E|F1BE48
+Jacksonville State Gamecocks|feathers|2A0406|CC0000|D9D9D9
+James Madison Dukes|columns|2B0A4A|450084|CBB677
+Kansas Jayhawks|wheat|0051BA|E8000D|FFC82D
+Kansas State Wildcats|wheat|2B1150|A7A7A7|7A50C0
+Kennesaw State Owls|peaks|0B1315|3A3F42|FDBB30
+Kent State Golden Flashes|bolts|002664|EAAB00|FFE08A
+Kentucky Wildcats|horseshoes|0033A0|FFFFFF|8FB0F0
+LSU Tigers|tiger|FDD023|461D7C|461D7C
+Liberty Flames|flames|0A254E|990000|FFFFFF
+Louisiana Ragin' Cajuns|spots|5A0A12|CE181E|FFFFFF
+Louisiana Tech Bulldogs|bricks|002F8B|0B4AC0|E31B23
+Louisville Cardinals|horseshoes|1A1A1A|AD0000|FDB913
+Marshall Thundering Herd|horns|0B3B1F|00B140|FFFFFF
+Maryland Terrapins|honeycomb|1A1A1A|E03A3E|FFD520
+Massachusetts Minutemen|stars|5E0F1A|FFFFFF|B7A07A
+Memphis Tigers|tiger|003087|9EA2A2|FFFFFF
+Miami (OH) RedHawks|feathers|3E0710|C3142D|EFDBB2
+Miami Hurricanes|swirl|003B22|F47321|FFFFFF
+Michigan State Spartans|shields|0C2B22|18453B|A9C9BC
+Michigan Wolverines|claws|00274C|FFCB05|FFFFFF
+Middle Tennessee Blue Raiders|bolts|0066CC|FFFFFF|0A2A55
+Minnesota Golden Gophers|snow|7A0019|FFCC33|FFFFFF
+Mississippi State Bulldogs|rails|3A0C10|660000|C9C9C9
+Missouri State Bears|paws|5E0009|FFFFFF|D98A93
+Missouri Tigers|tiger|F1B82D|111111|111111
+NC State Wolfpack|paws|CC0000|FFFFFF|1A1A1A
+Navy Midshipmen|anchors|00205B|C5B783|FFFFFF
+Nebraska Cornhuskers|corn|A60C10|F5F1E7|E41C38
+Nevada Wolf Pack|pick|003366|A2AAAD|FFFFFF
+New Mexico Lobos|dunes|7A1220|BA0C2F|D9B48A
+New Mexico State Aggies|cactus|4A0A1C|8C0B42|E6C9A0
+North Carolina Tar Heels|pines|7BAFD4|13294B|2F5E8C
+North Dakota State Bison|wheat|0A5640|FFC72C|FFF1C2
+North Texas Mean Green|feathers|0B2618|00853E|C9E8D6
+Northern Illinois Huskies|snow|1A1A1A|C8102E|E6E6E6
+Northwestern Wildcats|waves|2E1A5A|4E2A84|D8CCE8
+Notre Dame Fighting Irish|leaves|0C2340|0E8A50|C99700
+Ohio Bobcats|bricks|00331F|00694E|CDA077
+Ohio State Buckeyes|leaves|7A0014|A7B1B7|E8EBED
+Oklahoma Sooners|dunes|5C0D14|A3242F|FDF9D8
+Oklahoma State Cowboys|rope|1A1A1A|FF7300|FFFFFF
+Old Dominion Monarchs|sails|003057|7C878E|A1D2F1
+Ole Miss Rebels|stars|14213D|CE1126|7FA3D6
+Oregon Ducks|pines|154733|FEE123|2E8B57
+Oregon State Beavers|bricks|1A0E06|DC4405|3A2414
+Penn State Nittany Lions|peaks|041E42|1E407C|DCE6F5
+Pittsburgh Panthers|rails|003594|0B1F4A|FFB81C
+Purdue Boilermakers|rails|0F0F0F|4F4633|CEB888
+Rice Owls|diamonds|00205B|2E5AA8|C1C6C8
+Rutgers Scarlet Knights|swords|5A0014|FFFFFF|E0405C
+SMU Mustangs|horseshoes|0033A0|CC0035|FFFFFF
+Sacramento State Hornets|honeycomb|043927|0B6B49|C4B581
+Sam Houston Bearkats|stars|F56423|FFFFFF|8A2F08
+San Diego State Aztecs|chevrons|0F0F0F|A6192E|E8E8E8
+San José State Spartans|shields|0055A2|E5A823|FFFFFF
+South Alabama Jaguars|spots|00205B|BF0D3E|FFFFFF
+South Carolina Gamecocks|palms|73000A|1A0204|E8E2D8
+South Florida Bulls|horns|006747|CFC493|FFFFFF
+Southern Miss Golden Eagles|scales|141414|5E5130|FFAB00
+Stanford Cardinal|pines|8C1515|2E5A44|175E54
+Syracuse Orange|snow|002B6B|F76900|FFB27A
+TCU Horned Frogs|scales|3A1A66|4D1979|A3A9AC
+Temple Owls|diamonds|4E0C16|9D2235|E8E8E8
+Tennessee Volunteers|plaid|FF8200|FFFFFF|58595B
+Texas A&M Aggies|rope|3C0000|7A1420|FFFFFF
+Texas Longhorns|stars|BF5700|FFFFFF|7A3700
+Texas State Bobcats|waves|501214|8D734A|E4D6B8
+Texas Tech Red Raiders|cactus|1A0808|CC0000|F2F2F2
+Toledo Rockets|stars|15397F|FFCE00|FFFFFF
+Troy Trojans|columns|5A1220|8A2432|C1C6C8
+Tulane Green Wave|waves|00432F|006747|7CC4F0
+Tulsa Golden Hurricane|wind|002D72|C8102E|D6B77B
+UAB Blazers|flames|0B2A1C|1E6B52|F4C300
+UCF Knights|swords|0A0A0A|BA9B37|FFE9A8
+UCLA Bruins|palms|2774AE|0B2E4F|FFD100
+UConn Huskies|snow|000E2F|2C4A8A|E8ECF4
+UL Monroe Warhawks|feathers|3A0610|840029|FDB913
+UNLV Rebels|diamonds|1A1A1A|CF0A2C|B1B3B3
+USC Trojans|columns|990000|FFC72C|C2281E
+UTEP Miners|pick|041E42|FF8200|B1B3B3
+UTSA Roadrunners|dunes|0C2340|F15A22|C9B79A
+Utah State Aggies|plaid|00263A|2B5C86|FFFFFF
+Utah Utes|peaks|3A0000|CC0000|F0F0F0
+Vanderbilt Commodores|sails|14130F|CFAE70|F0E3C4
+Virginia Cavaliers|swords|232D4B|E57200|FFFFFF
+Virginia Tech Hokies|plaid|5A1A2C|E5751F|FFFFFF
+Wake Forest Demon Deacons|leaves|141414|9E7E38|D9C48E
+Washington Huskies|pines|33006F|E8D3A2|7A4FC0
+Washington State Cougars|wheat|6E1423|C9CDD0|FFFFFF
+West Virginia Mountaineers|pines|002855|EAAA00|2A5E9C
+Western Kentucky Hilltoppers|plaid|C60C30|FFFFFF|1A1A1A
+Western Michigan Broncos|horseshoes|3A2412|B5A167|F0E6C0
+Wisconsin Badgers|snow|C5050C|FFFFFF|F3D9DA
+Wyoming Cowboys|rope|3A2412|FFC425|FFFFFF`;
+  for(const x of K.split('\n')){const[n,m,...c]=x.split('|'),[a,b,d]=c.map(h=>'#'+h);T[n]=()=>bg(a)+M[m](a,b,d)}
   return t=>memo[t]??=T[t]?`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice">${T[t]()}</svg>`)}")`:'';
 })();
 const paint=(el,t)=>{const a=ART(t);el.classList.toggle('art',!!a);el.style.backgroundImage=a?`radial-gradient(75% 48% at 50% 50%,#000B 30%,#0003),${a}`:''};
@@ -279,10 +464,11 @@ function lean(p){
 const top3=()=>games().filter(p=>p.spread_pick&&p.spread_edge_pts!=null).sort((a,b)=>b.spread_edge_pts-a.spread_edge_pts).slice(0,3);
 const topRank=p=>top3().findIndex(x=>x.game_id===p.game_id)+1;
 
-function put(id,t){paint($(id),league==='nfl'?t:'');const b=$(id).querySelector('.b');b.textContent=t;b.style.fontSize=(t.length>5?18:t.length>4?21:t.length>3?25:30)+'px'}
+// team abbreviations repeat between leagues, so college art goes by full name
+function put(id,t,k=''){paint($(id),k);const b=$(id).querySelector('.b');b.textContent=t;b.style.fontSize=(t.length>5?18:t.length>4?21:t.length>3?25:30)+'px'}
 function scoreHTML(p){const w=p.winner_pick;return `<div class="score">${['away','home'].map(s=>`<div><span class="dim s">${esc(sh(p,s))}</span><span class="b ${w===p[s]?'win':''}">${p[s+'_pts']}</span></div>`).join('')}</div>`}
 function land(p){
-  cur=p;last[league]=p.game_id;put('r0',sh(p,'away'));put('r2',sh(p,'home'));$('when').textContent=when(p);
+  cur=p;last[league]=p.game_id;put('r0',sh(p,'away'),p.away);put('r2',sh(p,'home'),p.home);$('when').textContent=when(p);
   $('quick').innerHTML=`<div class="row dim s"><b>Projected score</b><span>${league==='nfl'?'NFL':'College'}</span></div>${scoreHTML(p)}
   <div class="tiles"><div class="tile"><span>Spread</span><b>${esc(fav(p,margin(p)))}</b></div><div class="tile"><span>Total</span><b>${half(total(p))}</b></div><div class="tile"><span>Win chance</span><b>${prob(p)}% ${esc(name(p,p.winner_pick))}</b></div></div>
   ${topRank(p)?`<p class="s ok"><b>Top 3 disagreement with Vegas: ${esc(lean(p))}</b></p>`:''}
@@ -302,8 +488,8 @@ function pull(){
   if(calm)return land(p);
   busy=true;$('slot').classList.add('spin');$('quick').hidden=true;$('when').textContent='Spinning...';
   $('r0').classList.add('go');$('r2').classList.add('go');
-  let n=0;const on=[1,1],t=setInterval(()=>{n++;if(on[0])put('r0',sh(g[n%g.length],'away'));if(on[1])put('r2',sh(g[(n*3+1)%g.length],'home'))},90);
-  setTimeout(()=>{on[0]=0;put('r0',sh(p,'away'));$('r0').classList.remove('go')},1000);
+  let n=0;const on=[1,1],t=setInterval(()=>{n++;if(on[0])put('r0',sh(g[n%g.length],'away'),g[n%g.length].away);if(on[1])put('r2',sh(g[(n*3+1)%g.length],'home'),g[(n*3+1)%g.length].home)},90);
+  setTimeout(()=>{on[0]=0;put('r0',sh(p,'away'),p.away);$('r0').classList.remove('go')},1000);
   setTimeout(()=>{on[1]=0;clearInterval(t);$('r2').classList.remove('go');$('slot').classList.remove('spin');busy=false;land(p)},1700);
 }
 function view(v){for(const i of['home','detail','list','score','parlay'])$(i).hidden=i!==v;scrollTo(0,0)}
@@ -313,7 +499,7 @@ function detail(p,from){
   const A=team(p,'away'),H=team(p,'home'),has=Object.keys(A).length||Object.keys(H).length,thru=stats?.[p.league]?.through;
   const cats=p.cats||has?`<div class="card"><div class="row s dim"><span>‹ ${esc(sh(p,'away'))} edge</span><b>Nine categories</b><span>${esc(sh(p,'home'))} edge ›</span></div>${catRows(p,A,H)}${has?`<p class="dim s">Ranks are out of ${stats[p.league].count} teams. Arrows compare with three games ago.${thru?' Games through '+new Date(thru+'T12:00').toLocaleDateString([],{month:'short',day:'numeric'})+'.':''}${p.cats?'':' The edge bars for this game are not in this copy yet.'}</p>`:''}</div>`:'';
   $('detail').innerHTML=`<div class="row"><button class="link back" id="bk">‹ ${from==='list'?'All games':'Spin again'}</button><span class="dim s">${esc(when(p))}</span></div>
-  <div class="card">${p.league==='nfl'&&ART(p.away)&&ART(p.home)?`<div class="duo">${['away','home'].map(x=>`<div style='background-image:radial-gradient(60% 60% at 50% 50%,#000B 20%,#0002),${ART(p[x])}'><span class="b">${esc(sh(p,x))}</span></div>`).join('')}</div>`:`<div class="row"><span>${esc(p.away)}</span><span class="dim">@</span><span style="text-align:right">${esc(p.home)}</span></div>`}${scoreHTML(p)}
+  <div class="card">${ART(p.away)&&ART(p.home)?`<div class="duo">${['away','home'].map(x=>`<div style='background-image:radial-gradient(60% 60% at 50% 50%,#000B 20%,#0002),${ART(p[x])}'><span class="b">${esc(sh(p,x))}</span></div>`).join('')}</div>`:`<div class="row"><span>${esc(p.away)}</span><span class="dim">@</span><span style="text-align:right">${esc(p.home)}</span></div>`}${scoreHTML(p)}
   <div class="row s dim"><span>${100-h}%</span><span>Win chance</span><span>${h}%</span></div><div class="bar" role="img" aria-label="${esc(p.home)} ${h} percent to win"><i style="width:${100-h}%"></i></div></div>
   <div class="tiles two"><div class="card"><span class="dim s">Spread</span><div><span class="s">Raw stats projection</span><br><b>${esc(fav(p,margin(p)))}</b></div><span class="dim s">${L==null?'No Vegas line yet':'Vegas '+esc(fav(p,L))}</span></div><div class="card"><span class="dim s">Total</span><div><span class="s">Raw stats projection</span><br><b>${half(total(p))}</b></div><span class="dim s">${p.vegas_total?'Vegas '+half(p.vegas_total):'No Vegas total'}</span></div></div>
   ${sp?`<div class="card ${tr?'lean':''}"><b>${tr?`Top 3 disagreement (#${tr}): `:'Small lean: '}${esc(line)}</b><span class="dim s">We project ${esc(fav(p,margin(p)))} and Vegas says ${esc(fav(p,L))}, a gap of ${e.toFixed(1)} points.${tr?` That is ${['the biggest','the second biggest','the third biggest'][tr-1]} gap among ${p.league==='nfl'?'NFL':'college'} games left this week.${e<2?' Still a small one.':''}`:e<1?' That is close to a pass.':''}</span></div>`:''}
@@ -322,7 +508,7 @@ function detail(p,from){
 }
 function list(){
   const t=top3(),g=[...t,...games().filter(p=>!t.includes(p))];
-  $('games').innerHTML=g.map((p,i)=>{const top=i<t.length;return (top&&i===0?'<p class="sub">Biggest disagreements with Vegas</p>':i===t.length&&t.length?'<p class="sub">Everything else</p>':'')+`<button class="game ${top?'top':''}" data-i="${i}"><span><b>${p.league==='nfl'?chip(p.away):''}${esc(sh(p,'away'))} @ ${p.league==='nfl'?chip(p.home):''}${esc(sh(p,'home'))}</b><span class="dim s">${esc(when(p))}</span></span><span><b>${top?esc(lean(p)):esc(name(p,p.winner_pick))+' by '+Math.abs(margin(p)).toFixed(1)}</b><span class="tag ${top?'hot':''}">${p.spread_edge_pts==null?'No line yet':p.spread_edge_pts.toFixed(1)+' pt edge'}</span></span></button>`}).join('');
+  $('games').innerHTML=g.map((p,i)=>{const top=i<t.length;return (top&&i===0?'<p class="sub">Biggest disagreements with Vegas</p>':i===t.length&&t.length?'<p class="sub">Everything else</p>':'')+`<button class="game ${top?'top':''}" data-i="${i}"><span><b>${chip(p.away)}${esc(sh(p,'away'))} @ ${chip(p.home)}${esc(sh(p,'home'))}</b><span class="dim s">${esc(when(p))}</span></span><span><b>${top?esc(lean(p)):esc(name(p,p.winner_pick))+' by '+Math.abs(margin(p)).toFixed(1)}</b><span class="tag ${top?'hot':''}">${p.spread_edge_pts==null?'No line yet':p.spread_edge_pts.toFixed(1)+' pt edge'}</span></span></button>`}).join('');
   $('games').querySelectorAll('button').forEach(b=>b.onclick=()=>detail(g[b.dataset.i],'list'));view('list');
 }
 // pick_history.csv: every pick, graded by update.py once the final is in
