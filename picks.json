@@ -1,5 +1,5 @@
 {
- "updated_et": "2026-12-24 00:26",
+ "updated_et": "2026-12-24 06:59",
  "picks": [
   {
    "league": "college",
@@ -17,7 +17,7 @@
    "away_pts": 25,
    "model_margin": -3.5,
    "model_total": 47.4,
-   "vegas_total": 46.5,
+   "vegas_total": 46.0,
    "cats": {
     "pass_def": -0.29,
     "run_def": 0.57,
@@ -55,7 +55,7 @@
    "away_pts": 23,
    "model_margin": 5.1,
    "model_total": 50.2,
-   "vegas_total": 51.5,
+   "vegas_total": 51.0,
    "cats": {
     "pass_def": -0.36,
     "run_def": -0.78,
@@ -89,9 +89,9 @@
    "away_short": "HOU",
    "home_favored_by": -7.0,
    "open_line": -7.0,
-   "home_pts": 21,
-   "away_pts": 24,
-   "model_margin": -3.3,
+   "home_pts": 20,
+   "away_pts": 25,
+   "model_margin": -5.9,
    "model_total": 45.0,
    "vegas_total": 35.5,
    "cats": {
@@ -105,15 +105,15 @@
     "sor": -0.29,
     "qb": -0.8
    },
-   "home_qb_out": false,
+   "home_qb_out": true,
    "away_qb_out": false,
    "qb_out_pts": 2.6,
-   "home_win_prob": 0.403,
+   "home_win_prob": 0.331,
    "winner_pick": "HOU",
    "is_underdog_pick": false,
    "spread_pick": "PHI",
-   "spread_edge_pts": 3.7,
-   "vegas_miss": 0.22
+   "spread_edge_pts": 1.1,
+   "vegas_miss": 0.14
   },
   {
    "league": "nfl",
@@ -315,7 +315,7 @@
    "away": "Illinois Fighting Illini",
    "home_short": "UNC",
    "away_short": "ILL",
-   "home_favored_by": 6.5,
+   "home_favored_by": 7.0,
    "open_line": 6.5,
    "home_pts": 27,
    "away_pts": 21,
@@ -341,7 +341,7 @@
    "is_underdog_pick": false,
    "spread_pick": "Illinois Fighting Illini",
    "spread_edge_pts": 0.7,
-   "vegas_miss": 0.08
+   "vegas_miss": 0.06
   },
   {
    "league": "nfl",
@@ -429,7 +429,7 @@
    "away": "Minnesota Golden Gophers",
    "home_short": "UCF",
    "away_short": "MINN",
-   "home_favored_by": 3.0,
+   "home_favored_by": 3.5,
    "open_line": 3.0,
    "home_pts": 30,
    "away_pts": 22,
@@ -455,7 +455,7 @@
    "is_underdog_pick": false,
    "spread_pick": "UCF Knights",
    "spread_edge_pts": 5.6,
-   "vegas_miss": 0.61
+   "vegas_miss": 0.59
   },
   {
    "league": "nfl",
@@ -657,7 +657,7 @@
    "away": "NE",
    "home_short": "NYJ",
    "away_short": "NE",
-   "home_favored_by": 2.5,
+   "home_favored_by": 3.0,
    "open_line": 1.5,
    "home_pts": 21,
    "away_pts": 23,
