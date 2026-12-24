@@ -1,10 +1,11 @@
 # ============================================================
-# FOOTBALL NINE-CATEGORY MODEL  v11  -  NFL + COLLEGE
+# FOOTBALL NINE-CATEGORY MODEL  v12  -  NFL + COLLEGE
 # v11: college comes from CollegeFootballData.com (needs the key): every FBS
 #      game back to 2013, plus OPENING lines and a test against them
 # v10: CollegeFootballData.com key turned on: college EPA + success rate and
 #      missing Vegas lines, also added to college files you already saved;
 #      loads old NFL seasons from football_nfl_v10.csv; writes one big CSV
+# v12: main NFL model now adjusts when a starting quarterback is out
 # v9: fixes missing stats for OAK/SD/STL seasons, fixes 2012 injuries,
 #     adds an underdog-pick scorecard, same answer every run (QB tie-break)
 # v8: NFL back to 1999, injuries (2009+), QB-out flag, road trips,
@@ -1221,14 +1222,32 @@ def norm_cdf(x):
     return 0.5 * (1 + np.vectorize(math.erf)(np.asarray(x, float) / math.sqrt(2)))
 
 
+QB_OUT_RIDGE = 0.02
+
+
+def qb_out_edge(df):
+    """+1 = away team's starting QB is out, -1 = home team's, 0 = neither or both. NFL only."""
+    qb = (pd.to_numeric(df["away_qb_out"], errors="coerce").fillna(0)
+          - pd.to_numeric(df["home_qb_out"], errors="coerce").fillna(0))
+    return qb.where(df["league"] == "nfl", 0.0).astype(float)
+
+
 def fit_params(train, weights, prefix):
     """Learn points-per-unit, total bias and spread of misses."""
     comp = composite(train, weights, prefix)
     y = train["actual_margin"] - train["edge"]
-    a = (comp * y).sum() / (comp ** 2).sum()
-    return dict(scale=a,
+    a, q = (comp * y).sum() / (comp ** 2).sum(), 0.0
+    qb = qb_out_edge(train)
+    if (qb != 0).any() and (weights, prefix) == VARIANTS[MAIN["nfl"]]:
+        # points a missing starting QB is worth, learned together with the scale
+        # (QB_OUT_RIDGE keeps it cautious; only seasons with injury reports count)
+        pen = QB_OUT_RIDGE * int((train["season"] >= INJURY_FIRST_SEASON).sum())
+        a, q = np.linalg.solve([[(comp ** 2).sum(), (comp * qb).sum()],
+                                [(comp * qb).sum(), (qb ** 2).sum() + pen]],
+                               [(comp * y).sum(), (qb * y).sum()])
+    return dict(scale=a, qb_out=q,
                 total_bias=(train["actual_total"] - train["base_total"]).mean(),
-                sigma=(y - a * comp).std())
+                sigma=(y - a * comp - q * qb).std())
 
 
 def rolling_predictions(raw, weights, prefix):
@@ -1246,7 +1265,7 @@ def rolling_predictions(raw, weights, prefix):
             p = fit_params(train, weights, prefix)
             r = L[L["season"] == season].copy()
             r["composite"] = composite(r, weights, prefix)
-            r["pred_margin"] = r["edge"] + p["scale"] * r["composite"]
+            r["pred_margin"] = r["edge"] + p["scale"] * r["composite"] + p["qb_out"] * qb_out_edge(r)
             r["pred_total"] = r["base_total"] + p["total_bias"]
             r["home_win_prob"] = norm_cdf(r["pred_margin"] / p["sigma"])
             r["pred_winner"] = np.where(r["pred_margin"] >= 0, r["home"], r["away"])
@@ -1595,7 +1614,13 @@ def predict_matchup(home, away, league="nfl", neutral=False, primetime=False, li
     weights, prefix = VARIANTS[MAIN[league]]
     p = LIVE_PARAMS[league]
     comp = sum(weights[c] * f[prefix + c] for c in CATS)
-    margin = f["edge"] + p["scale"] * comp
+    when = pd.Timestamp(date) if date else pd.Timestamp.today().normalize()
+    inj = {}
+    if league == "nfl" and week is not None:
+        inj["home_inj"], inj["home_qb_out"] = live_injuries(DATA, season, week, home, when)
+        inj["away_inj"], inj["away_qb_out"] = live_injuries(DATA, season, week, away, when)
+    margin = (f["edge"] + p["scale"] * comp
+              + p["qb_out"] * (inj.get("away_qb_out", 0) - inj.get("home_qb_out", 0)))
     total = f["base_total"] + p["total_bias"]
     prob = float(norm_cdf(margin / p["sigma"]))
     hp, ap = (total + margin) / 2, (total - margin) / 2
@@ -1608,11 +1633,7 @@ def predict_matchup(home, away, league="nfl", neutral=False, primetime=False, li
         print(f"    {c:<11} {f[prefix + c]:+.2f}   x weight {weights[c]:.2f}")
     miss = None
     if line is not None and league in LIVE_VM:
-        when = pd.Timestamp(date) if date else pd.Timestamp.today().normalize()
-        ctx = game_context(DATA, league, home, away, when, neutral)
-        if league == "nfl" and week is not None:
-            ctx["home_inj"], ctx["home_qb_out"] = live_injuries(DATA, season, week, home, when)
-            ctx["away_inj"], ctx["away_qb_out"] = live_injuries(DATA, season, week, away, when)
+        ctx = {**game_context(DATA, league, home, away, when, neutral), **inj}
         print(f"  Rest: {home} {ctx['home_rest']} days, {away} {ctx['away_rest']} days | "
               f"{away} road game #{ctx['away_road_streak']} in a row")
         if "home_inj" in ctx:
@@ -1657,7 +1678,7 @@ def fit_live(raw):
 
 if __name__ == "__main__":
     print("=" * 60)
-    print("FOOTBALL NINE-CATEGORY MODEL v11")
+    print("FOOTBALL NINE-CATEGORY MODEL v12")
     print("=" * 60)
     print("First run downloads several seasons. NFL is quick;")
     print("college box scores can take 20-40 minutes. Each season")
