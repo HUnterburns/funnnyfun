@@ -456,6 +456,11 @@ const better=p=>{const n=games().filter(x=>x.spread_pick&&x.spread_edge_pts!=nul
   return n<0?'':n<5?` This is the #${n+1} bet this week.`:` There are ${n} better bets this week.`};
 const topRank=p=>top3().findIndex(x=>x.game_id===p.game_id)+1;
 
+// starting quarterback listed out or doubtful: "JAX QB out"
+const qbOut=p=>['away','home'].filter(s=>p[s+'_qb_out']).map(s=>sh(p,s));
+const qbTag=p=>qbOut(p).map(t=>`${esc(t)} QB out`).join(', ');
+const qbWhy=p=>{const o=qbOut(p).map(esc);return o.length>1?'Both starting quarterbacks are listed out or doubtful, so it evens out in our projection.':`${o[0]}'s starting quarterback is listed out or doubtful, so we took ${(+p.qb_out_pts||0).toFixed(1)} points off ${o[0]}.`};
+
 function put(id,t,team=''){paint($(id),team);const b=$(id).querySelector('.b');b.textContent=t;b.style.fontSize=(t.length>5?18:t.length>4?21:t.length>3?25:30)+'px'}
 function scoreHTML(p){const w=p.winner_pick;return `<div class="score">${['away','home'].map(s=>`<div><span class="dim s">${esc(sh(p,s))}</span><span class="b ${w===p[s]?'win':''}">${p[s+'_pts']}</span></div>`).join('')}</div>`}
 // a small tribute whenever the reels land on Kansas
@@ -481,6 +486,7 @@ function land(p){
   $('quick').innerHTML=`<div class="row dim s"><b>Projected score</b><span>${league==='nfl'?'NFL':'College'}</span></div>${scoreHTML(p)}
   <div class="tiles"><div class="tile"><span>Spread</span><b>${esc(fav(p,margin(p)))}</b></div><div class="tile"><span>Total</span><b>${half(total(p))}</b></div><div class="tile"><span>Win chance</span><b>${prob(p)}% ${esc(name(p,p.winner_pick))}</b></div></div>
   ${topRank(p)?`<p class="s ok"><b>Top 3 disagreement with Vegas: ${esc(lean(p))}</b></p>`:''}
+  ${qbTag(p)?`<p class="s no"><b>${qbTag(p)}</b></p>`:''}
   <button class="cta" id="more">See the full breakdown</button>`;
   $('quick').hidden=false;$('more').onclick=()=>detail(p,'home');
 }
@@ -511,6 +517,7 @@ function detail(p,from){
   $('detail').innerHTML=`<div class="row"><button class="link back" id="bk">‹ ${from==='list'?'All games':'Spin again'}</button><span class="dim s">${esc(when(p))}</span></div>
   <div class="card">${ART(p.away)||ART(p.home)?`<div class="duo">${['away','home'].map(x=>`<div class="${p[x]==='Kansas State Wildcats'?'royal':''}" style='background-image:radial-gradient(60% 60% at 50% 50%,#000B 20%,#0002),${ART(p[x])||'linear-gradient(#26346B,#16204A)'}'><span class="b">${esc(sh(p,x))}</span></div>`).join('')}</div>${p.league==='college'?`<div class="row s dim"><span>${esc(p.away)}</span><span style="text-align:right">${esc(p.home)}</span></div>`:''}`:`<div class="row"><span>${esc(p.away)}</span><span class="dim">@</span><span style="text-align:right">${esc(p.home)}</span></div>`}${scoreHTML(p)}
   <div class="row s dim"><span>${100-h}%</span><span>Win chance</span><span>${h}%</span></div><div class="bar" role="img" aria-label="${esc(p.home)} ${h} percent to win"><i style="width:${100-h}%"></i></div></div>
+  ${qbTag(p)?`<div class="card"><b class="no">${qbTag(p)}</b><span class="dim s">${qbWhy(p)}</span></div>`:''}
   <div class="tiles two"><div class="card"><span class="dim s">Spread</span><div><span class="s">Raw stats projection</span><br><b>${esc(fav(p,margin(p)))}</b></div><span class="dim s">${L==null?'No Vegas line yet':'Vegas '+esc(fav(p,L))}</span></div><div class="card"><span class="dim s">Total</span><div><span class="s">Raw stats projection</span><br><b>${half(total(p))}</b></div><span class="dim s">${p.vegas_total?'Vegas '+half(p.vegas_total):'No Vegas total'}</span></div></div>
   ${sp?`<div class="card ${tr?'lean':''}"><b>${tr?`Top 3 disagreement (#${tr}): `:'Small lean: '}${esc(line)}</b><span class="dim s">We project ${esc(fav(p,margin(p)))} and Vegas says ${esc(fav(p,L))}, a gap of ${e.toFixed(1)} points.${better(p)}${tr&&e<2?' Still a small one.':''}</span></div>`:''}
   ${p.is_underdog_pick?`<div class="card"><b>Underdog pick: ${esc(p.winner_pick)}</b><span class="dim s">In past seasons, underdog picks like this won about 40% of the time.</span></div>`:''}${cats}`;
@@ -518,7 +525,7 @@ function detail(p,from){
 }
 function list(){
   const t=top3(),g=[...t,...games().filter(p=>!t.includes(p))];
-  $('games').innerHTML=g.map((p,i)=>{const top=i<t.length;return (top&&i===0?'<p class="sub">Biggest disagreements with Vegas</p>':i===t.length&&t.length?'<p class="sub">Everything else</p>':'')+`<button class="game ${top?'top':''}" data-i="${i}"><span><b>${chip(p.away)}${esc(sh(p,'away'))} @ ${chip(p.home)}${esc(sh(p,'home'))}</b><span class="dim s">${esc(when(p))}</span></span><span><b>${top?esc(lean(p)):esc(name(p,p.winner_pick))+' by '+Math.abs(margin(p)).toFixed(1)}</b><span class="tag ${top?'hot':''}">${p.spread_edge_pts==null?'No line yet':p.spread_edge_pts.toFixed(1)+' pt edge'}</span></span></button>`}).join('');
+  $('games').innerHTML=g.map((p,i)=>{const top=i<t.length;return (top&&i===0?'<p class="sub">Biggest disagreements with Vegas</p>':i===t.length&&t.length?'<p class="sub">Everything else</p>':'')+`<button class="game ${top?'top':''}" data-i="${i}"><span><b>${chip(p.away)}${esc(sh(p,'away'))} @ ${chip(p.home)}${esc(sh(p,'home'))}</b><span class="dim s">${esc(when(p))}</span>${qbTag(p)?`<span class="s no" style="display:block">${qbTag(p)}</span>`:''}</span><span><b>${top?esc(lean(p)):esc(name(p,p.winner_pick))+' by '+Math.abs(margin(p)).toFixed(1)}</b><span class="tag ${top?'hot':''}">${p.spread_edge_pts==null?'No line yet':p.spread_edge_pts.toFixed(1)+' pt edge'}</span></span></button>`}).join('');
   $('games').querySelectorAll('button').forEach(b=>b.onclick=()=>detail(g[b.dataset.i],'list'));view('list');
 }
 // pick_history.csv: every pick, graded by update.py once the final is in

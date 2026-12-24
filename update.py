@@ -117,6 +117,8 @@ def make_pick(g):
         "model_margin": round(p["margin"], 1), "model_total": round(p["total"], 1),
         "vegas_total": g.get("total_line"),
         "cats": p["cats"],
+        # app note: which starting QB is out, and the points we take off that team
+        "home_qb_out": p["home_qb_out"], "away_qb_out": p["away_qb_out"], "qb_out_pts": p["qb_out_pts"],
         "home_win_prob": round(p["home_win_prob"], 3),
         "winner_pick": g["home"] if home_wins else g["away"],
         "is_underdog_pick": bool(has_line and p["margin"] * g["line"] < 0),
@@ -148,7 +150,7 @@ def update_history(picks, data):
     old = pd.read_csv(HISTORY) if os.path.exists(HISTORY) else pd.DataFrame()
     if len(old) and picks:
         old = old[~old["game_id"].isin([p["game_id"] for p in picks])]
-    new = pd.DataFrame(picks, columns=[c for c in cols if c != "cats"])
+    new = pd.DataFrame(picks, columns=[c for c in cols if c not in ("cats", "home_qb_out", "away_qb_out", "qb_out_pts")])
     h = pd.concat([x for x in (old, new) if len(x)], ignore_index=True) if len(old) or len(new) else new
     if h.empty:
         return h

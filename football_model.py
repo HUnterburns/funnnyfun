@@ -1646,6 +1646,8 @@ def predict_matchup(home, away, league="nfl", neutral=False, primetime=False, li
         print(f"  -> lean {side}" + ("  (small edge - pass)" if abs(miss) < min(m for m in MIN_EDGE if m > 0) else ""))
     return {"home": home, "away": away, "home_pts": hp, "away_pts": ap,
             "margin": margin, "total": total, "home_win_prob": prob,
+            "home_qb_out": bool(inj.get("home_qb_out", 0)), "away_qb_out": bool(inj.get("away_qb_out", 0)),
+            "qb_out_pts": round(float(p["qb_out"]), 1),
             "vegas_miss": miss, "cats": {c: round(float(f[prefix + c]), 2) for c in CATS}}
 
 
