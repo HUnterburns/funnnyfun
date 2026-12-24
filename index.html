@@ -451,6 +451,8 @@ function lean(p){
 }
 // three biggest disagreements with Vegas among this league's games still to play
 const top3=()=>games().filter(p=>p.spread_pick&&p.spread_edge_pts!=null).sort((a,b)=>b.spread_edge_pts-a.spread_edge_pts).slice(0,3);
+// how many games left this week have a bigger gap with Vegas than this one
+const better=p=>{const n=games().filter(x=>x.spread_pick&&x.spread_edge_pts>p.spread_edge_pts).length;return n===1?'There is 1 better bet this week.':`There are ${n} better bets this week.`};
 const topRank=p=>top3().findIndex(x=>x.game_id===p.game_id)+1;
 
 function put(id,t,team=''){paint($(id),team);const b=$(id).querySelector('.b');b.textContent=t;b.style.fontSize=(t.length>5?18:t.length>4?21:t.length>3?25:30)+'px'}
@@ -509,7 +511,7 @@ function detail(p,from){
   <div class="card">${ART(p.away)||ART(p.home)?`<div class="duo">${['away','home'].map(x=>`<div class="${p[x]==='Kansas State Wildcats'?'royal':''}" style='background-image:radial-gradient(60% 60% at 50% 50%,#000B 20%,#0002),${ART(p[x])||'linear-gradient(#26346B,#16204A)'}'><span class="b">${esc(sh(p,x))}</span></div>`).join('')}</div>${p.league==='college'?`<div class="row s dim"><span>${esc(p.away)}</span><span style="text-align:right">${esc(p.home)}</span></div>`:''}`:`<div class="row"><span>${esc(p.away)}</span><span class="dim">@</span><span style="text-align:right">${esc(p.home)}</span></div>`}${scoreHTML(p)}
   <div class="row s dim"><span>${100-h}%</span><span>Win chance</span><span>${h}%</span></div><div class="bar" role="img" aria-label="${esc(p.home)} ${h} percent to win"><i style="width:${100-h}%"></i></div></div>
   <div class="tiles two"><div class="card"><span class="dim s">Spread</span><div><span class="s">Raw stats projection</span><br><b>${esc(fav(p,margin(p)))}</b></div><span class="dim s">${L==null?'No Vegas line yet':'Vegas '+esc(fav(p,L))}</span></div><div class="card"><span class="dim s">Total</span><div><span class="s">Raw stats projection</span><br><b>${half(total(p))}</b></div><span class="dim s">${p.vegas_total?'Vegas '+half(p.vegas_total):'No Vegas total'}</span></div></div>
-  ${sp?`<div class="card ${tr?'lean':''}"><b>${tr?`Top 3 disagreement (#${tr}): `:'Small lean: '}${esc(line)}</b><span class="dim s">We project ${esc(fav(p,margin(p)))} and Vegas says ${esc(fav(p,L))}, a gap of ${e.toFixed(1)} points.${tr?` That is ${['the biggest','the second biggest','the third biggest'][tr-1]} gap among ${p.league==='nfl'?'NFL':'college'} games left this week.${e<2?' Still a small one.':''}`:e<1?' That is close to a pass.':''}</span></div>`:''}
+  ${sp?`<div class="card ${tr?'lean':''}"><b>${tr?`Top 3 disagreement (#${tr}): `:'Small lean: '}${esc(line)}</b><span class="dim s">We project ${esc(fav(p,margin(p)))} and Vegas says ${esc(fav(p,L))}, a gap of ${e.toFixed(1)} points.${tr?` That is ${['the biggest','the second biggest','the third biggest'][tr-1]} gap among ${p.league==='nfl'?'NFL':'college'} games left this week.${e<2?' Still a small one.':''}`:` ${better(p)}`}</span></div>`:''}
   ${p.is_underdog_pick?`<div class="card"><b>Underdog pick: ${esc(p.winner_pick)}</b><span class="dim s">In past seasons, underdog picks like this won about 40% of the time.</span></div>`:''}${cats}`;
   $('bk').onclick=()=>view(from);view('detail');
 }
