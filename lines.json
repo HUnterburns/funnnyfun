@@ -1,5 +1,5 @@
 {
-"updated_utc": "2026-12-24T19:40Z",
+"updated_utc": "2026-12-24T21:13Z",
 "games": {
 "cfb_401874299": {
 "kickoff_utc": "2026-12-31T00:30Z",
@@ -258,8 +258,8 @@
 "open": 3.5,
 "open_set": "2026-12-22",
 "live": 3.0,
-"dk": 3.5,
-"total": 48.5,
+"dk": 3.0,
+"total": 47.5,
 "src": "Kalshi"
 },
 "nfl_HOU_PHI": {
