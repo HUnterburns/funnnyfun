@@ -1,5 +1,5 @@
 {
-"updated_utc": "2026-12-25T16:11Z",
+"updated_utc": "2026-12-25T17:11Z",
 "games": {
 "cfb_401874299": {
 "kickoff_utc": "2026-12-31T00:30Z",
@@ -259,7 +259,7 @@
 "open_set": "2026-12-22",
 "live": -3.0,
 "dk": -3.0,
-"total": 52.5,
+"total": 53.5,
 "src": "Kalshi"
 },
 "nfl_CAR_PIT": {
@@ -276,7 +276,7 @@
 "open": -7.0,
 "open_set": "2026-12-22",
 "live": -8.0,
-"dk": -8.5,
+"dk": -7.5,
 "total": 53.5,
 "src": "Kalshi"
 },
@@ -313,7 +313,7 @@
 "open_set": "2026-12-22",
 "live": -3.5,
 "dk": -3.5,
-"total": 54.5,
+"total": 55.5,
 "src": "Kalshi"
 },
 "nfl_KC_LAC": {
