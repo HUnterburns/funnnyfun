@@ -1,5 +1,5 @@
 {
-"updated_utc": "2026-12-26T17:57Z",
+"updated_utc": "2026-12-26T18:34Z",
 "games": {
 "cfb_401874299": {
 "kickoff_utc": "2026-12-31T00:30Z",
@@ -86,8 +86,8 @@
 "kickoff_utc": "2026-12-26T19:00Z",
 "open": -5.0,
 "open_set": "2026-12-22",
-"live": -10.0,
-"dk": -10.0,
+"live": -10.5,
+"dk": -10.5,
 "total": 48.5,
 "src": "DraftKings"
 },
@@ -97,7 +97,7 @@
 "open_set": "2026-12-22",
 "live": 7.5,
 "dk": 7.5,
-"total": 46.5,
+"total": 45.5,
 "src": "DraftKings"
 },
 "cfb_401874420": {
@@ -167,8 +167,8 @@
 "kickoff_utc": "2026-12-30T20:00Z",
 "open": null,
 "open_set": null,
-"live": 3.0,
-"dk": 3.0,
+"live": 3.5,
+"dk": 3.5,
 "total": 45.5,
 "src": "DraftKings"
 },
