@@ -125,8 +125,8 @@ def add_starters(teams, season):
     p = pd.concat([pd.read_csv(f"{NFL}/stats_player/stats_player_week_{y}.csv", usecols=cols, low_memory=False)
                    for y in range(season - 3, season + 1)])
     p = p[p.attempts.fillna(0) >= 1].copy()
-    g = pd.read_csv(f"{NFL}/schedules/games.csv", low_memory=False)
-    g = g[g.season >= season - 3].sort_values(["gameday", "gametime"])
+    every = pd.read_csv(f"{NFL}/schedules/games.csv", low_memory=False)
+    g = every[every.season >= season - 3].sort_values(["gameday", "gametime"])
     p["date"] = pd.to_datetime(p.game_id.map(dict(zip(g.game_id, g.gameday))))
     p = p[p.date.notna()]
     p["n"] = p.attempts + p.sacks_suffered.fillna(0) + p.carries.fillna(0)
@@ -135,6 +135,12 @@ def add_starters(teams, season):
     p["cp"] = p.passing_cpoe.fillna(0) * p.cn
     last = p[p.season == season - 1]
     avg = last.epa.sum() / last.n.sum()
+
+    # night starts, whole career, for the primetime row (same rule as the model)
+    done = every[every.home_score.notna() & (every.gametime.fillna("13:00") >= f"{NIGHT}:00")]
+    nights = pd.concat([pd.DataFrame(dict(qb=done[f"{a}_qb_id"], day=pd.to_datetime(done.gameday),
+                                          m=done[f"{a}_score"] - done[f"{b}_score"]))
+                        for a, b in (("home", "away"), ("away", "home"))])
 
     starter = {}
     for x in g[g.season == season].itertuples():
@@ -160,6 +166,20 @@ def add_starters(teams, season):
         move, parts = b[t] - a[t], s[1].split()
         teams[t]["qb"] = dict(v=f"{now[t]:.0f}", n=f"{parts[0][0]}. {' '.join(parts[1:])}", r=int(a[t]),
                               t=0 if move == 0 else (1 if move > 0 else -1))
+
+    def night(i, day):
+        m = nights[(nights.qb == i) & (nights.day < day)].m
+        return int((m > 0).sum()), int((m < 0).sum()), int((m == 0).sum())
+
+    grade = lambda r: (r[0] + r[2] / 2 + 2) / (sum(r) + 4)      # pulled toward .500, like the model
+    rec = {t: night(s[0], today) for t, s in starter.items()}
+    a = pd.Series({t: grade(r) for t, r in rec.items()}).round(6).rank(ascending=False, method="min")
+    b = pd.Series({t: grade(night(s[0], today - pd.Timedelta(days=21))) for t, s in starter.items()}
+                  ).round(6).rank(ascending=False, method="min")
+    for t, (w, l, tie) in rec.items():
+        move = b[t] - a[t]
+        teams[t]["primetime"] = dict(v=f"{w}-{l}" + (f"-{tie}" if tie else ""), n=teams[t]["qb"]["n"], r=int(a[t]),
+                                     t=0 if move == 0 else (1 if move > 0 else -1))
 
 
 def summarize(d, pool, league):

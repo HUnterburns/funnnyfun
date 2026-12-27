@@ -1,10 +1,11 @@
 # ============================================================
-# FOOTBALL NINE-CATEGORY MODEL  v13  -  NFL + COLLEGE
+# FOOTBALL NINE-CATEGORY MODEL  v14  -  NFL + COLLEGE
 # v11: college comes from CollegeFootballData.com (needs the key): every FBS
 #      game back to 2013, plus OPENING lines and a test against them
 # v10: CollegeFootballData.com key turned on: college EPA + success rate and
 #      missing Vegas lines, also added to college files you already saved;
 #      loads old NFL seasons from football_nfl_v10.csv; writes one big CSV
+# v14: NFL primetime follows the starting quarterback's own night record
 # v13: main NFL model now checks who is actually starting at quarterback
 #      (benchings, injured reserve, returns), not only the injury report
 # v12: main NFL model now adjusts when a starting quarterback is out
@@ -1190,6 +1191,7 @@ def matchup(snap, scale, home, away, league, neutral, primetime):
 QB_HALF_LIFE, QB_PRIOR_PLAYS, QB_PRIOR = 300, 150, -0.10     # days, plays, EPA vs average
 STARTER_COLS = ["qb_value_edge", "qb_new_edge"]
 STARTERS = None                          # filled once per run
+NIGHT_SD = 0.12                          # typical spread of night records between starters
 
 
 class Starters:
@@ -1210,14 +1212,25 @@ class Starters:
         self.avg = (s["e"] / s["n"]).shift(1).bfill().to_dict()      # last season's average
         self.hist = {k: (x["date"].to_numpy(), x["e"].to_numpy(), x["n"].to_numpy())
                      for k, x in p.groupby("player_id")}
-        self.games = {}
+        self.games, self.nights = {}, {}
         for r in g.sort_values("date").itertuples(index=False):
             for team, qid, name in ((r.home_team, r.home_qb_id, r.home_qb_name),
                                     (r.away_team, r.away_qb_id, r.away_qb_name)):
                 if isinstance(qid, str):
                     self.games.setdefault(TEAM_FIX.get(team, team), []).append(
                         (r.date, r.season, r.game_id, qid, name, pd.notna(r.home_score)))
+                    if pd.notna(r.home_score) and str(r.gametime) >= "19:00":
+                        mine = (r.home_score - r.away_score) * (1 if team == r.home_team else -1)
+                        self.nights.setdefault(qid, []).append((r.date, 0.5 if mine == 0 else float(mine > 0)))
         self.memo = {}
+
+    def night(self, team, game_id, hurt=""):
+        """His career win % in night starts before this game, pulled toward .500."""
+        me = next((x for x in self.games.get(team, []) if x[2] == game_id), None)
+        if me is None or (hurt and last_name(me[4]) in hurt.split(";")):
+            return 0.0
+        w = [win for day, win in self.nights.get(me[3], []) if day < me[0]]
+        return (sum(w) + 0.5 * PRIME_PRIOR) / (len(w) + PRIME_PRIOR) - 0.5
 
     def value(self, qb, day, season):
         """EPA per play against an average quarterback, from games before this day."""
@@ -1252,6 +1265,11 @@ class Starters:
         return self.value(qb, day, season) - built, int(qb != usual), name, 0
 
 
+def night_edge(home, away):
+    """Primetime category for the NFL: home starter's night record against the away starter's."""
+    return float(np.clip((home - away) / NIGHT_SD, -Z_CAP, Z_CAP))
+
+
 def add_starter_edges(raw):
     """Home-side starter edges for every game. Zero for college, or if the data is down."""
     global STARTERS
@@ -1266,6 +1284,11 @@ def add_starter_edges(raw):
                 for h, a, g in zip(raw.loc[nfl, "home"], raw.loc[nfl, "away"], raw.loc[nfl, "game_id"])]
         raw.loc[nfl, "qb_value_edge"] = [h[0] - a[0] for h, a in rows]
         raw.loc[nfl, "qb_new_edge"] = [float(a[1] - h[1]) for h, a in rows]
+        # primetime belongs to the quarterback, not the team
+        late = nfl & (raw["primetime"] == 1)
+        raw.loc[late, VARIANTS[MAIN["nfl"]][1] + "primetime"] = [
+            night_edge(STARTERS.night(h, g), STARTERS.night(a, g))
+            for h, a, g in zip(raw.loc[late, "home"], raw.loc[late, "away"], raw.loc[late, "game_id"])]
     except Exception as e:
         STARTERS = None
         print("Starting quarterbacks unavailable, using the injury report only:", repr(e)[:150])
@@ -1731,6 +1754,9 @@ def predict_matchup(home, away, league="nfl", neutral=False, primetime=False, li
         return None
     weights, prefix = VARIANTS[MAIN[league]]
     p = LIVE_PARAMS[league]
+    if league == "nfl" and primetime and STARTERS and week is not None:
+        gid = f"{season}_{int(week):02d}_{away}_{home}"
+        f[prefix + "primetime"] = night_edge(*(STARTERS.night(t, gid, _hurt_qbs(season, week, t)) for t in (home, away)))
     comp = sum(weights[c] * f[prefix + c] for c in CATS)
     when = pd.Timestamp(date) if date else pd.Timestamp.today().normalize()
     inj = {}
@@ -1804,7 +1830,7 @@ def fit_live(raw):
 
 if __name__ == "__main__":
     print("=" * 60)
-    print("FOOTBALL NINE-CATEGORY MODEL v13")
+    print("FOOTBALL NINE-CATEGORY MODEL v14")
     print("=" * 60)
     print("First run downloads several seasons. NFL is quick;")
     print("college box scores can take 20-40 minutes. Each season")
