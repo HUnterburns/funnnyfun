@@ -1,5 +1,5 @@
 {
-"updated_utc": "2026-12-27T03:45Z",
+"updated_utc": "2026-12-27T04:45Z",
 "games": {
 "cfb_401874299": {
 "kickoff_utc": "2026-12-31T00:30Z",
@@ -50,8 +50,8 @@
 "kickoff_utc": "2026-12-31T19:00Z",
 "open": null,
 "open_set": null,
-"live": 6.0,
-"dk": 6.0,
+"live": 6.5,
+"dk": 6.5,
 "total": 49.5,
 "src": "DraftKings"
 },
@@ -169,7 +169,7 @@
 "open_set": null,
 "live": -1.5,
 "dk": -1.5,
-"total": 63.5,
+"total": 64.5,
 "src": "DraftKings"
 },
 "cfb_401874431": {
@@ -476,7 +476,7 @@
 "live": 7.5,
 "dk": 7.5,
 "total": 46.5,
-"src": "DraftKings"
+"src": "Kalshi"
 },
 "nfl_WAS_MIN": {
 "kickoff_utc": "2026-12-27T01:00Z",
