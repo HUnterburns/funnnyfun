@@ -2,7 +2,7 @@
 
 Files it writes
   data/*.csv         one file per league per season (saved between runs)
-  picks.json         picks for games in the next 8 days (the app reads this)
+  picks.json         picks for games in the next 8 days, and the playoff bracket (the app reads this)
   pick_history.csv   every pick, locked at kickoff, then graded
 """
 import json, math, os
@@ -18,6 +18,7 @@ if not (_u.weekday() in (1, 5) or (_u.weekday() == 6 and _u.hour >= 20) or (_u.w
 
 import numpy as np
 import pandas as pd
+import bracket
 import football_model as m
 
 DAYS_AHEAD = 8
@@ -252,6 +253,20 @@ def clean(x):
     return None if isinstance(x, float) and not math.isfinite(x) else x
 
 
+def playoff_bracket():
+    """Seeds, chances and results for the playoff bracket. Keeps the last good one if today's fails."""
+    try:
+        g = pd.read_csv(f"{m.NFLVERSE}/schedules/games.csv", low_memory=False)
+        return bracket.build(m, g, m.CUR_SEASON)
+    except Exception as e:
+        print("Bracket unavailable:", repr(e)[:150])
+        try:
+            with open("picks.json") as f:
+                return json.load(f).get("bracket")
+        except (OSError, ValueError):
+            return None
+
+
 def main():
     data = m.get_data()
     raw = m.walk_forward(data)
@@ -274,7 +289,7 @@ def main():
         print("WARNING: games found but no picks made (normal in weeks 1-2)")
 
     hist = update_history(picks, data)
-    out = {"updated_et": NOW.strftime("%Y-%m-%d %H:%M"), "picks": picks,
+    out = {"updated_et": NOW.strftime("%Y-%m-%d %H:%M"), "picks": picks, "bracket": playoff_bracket(),
            "live_record": live_record(hist),
            "backtest": m.grade_all(results).to_dict("records"),
            "backtest_underdogs": m.underdog_table(results).to_dict("records")}

@@ -25,3 +25,8 @@ New repository secret. Name it `CFBD_API_KEY` and paste the key as the value.
 Never put the key in the code, because this repository is public.
 
 NFL data: nflverse. College data: ESPN.
+
+## Playoff mode
+The app switches to its playoff look and bracket by itself when the regular season ends, and back ten days after the final.
+See it early by adding `?playoffs` to the app's address (`?playoffs=0` turns it off).
+`bracket.py` works out the seeds with the league's tiebreakers; `update.py` saves the bracket inside `picks.json` every morning.
