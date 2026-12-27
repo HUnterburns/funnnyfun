@@ -474,10 +474,12 @@ const better=p=>{const n=games().filter(x=>x.spread_pick&&x.spread_edge_pts!=nul
   return n<0?'':n<5?` This is the #${n+1} bet this week.`:` There are ${n} better bets this week.`};
 const topRank=p=>top3().findIndex(x=>x.game_id===p.game_id)+1;
 
-// starting quarterback listed out or doubtful: "JAX QB out"
-const qbOut=p=>['away','home'].filter(s=>p[s+'_qb_out']).map(s=>sh(p,s));
-const qbTag=p=>qbOut(p).map(t=>`${esc(t)} QB out`).join(', ');
-const qbWhy=p=>{const o=qbOut(p).map(esc);return o.length>1?'Both starting quarterbacks are listed out or doubtful, so it evens out in our projection.':`${o[0]}'s starting quarterback is listed out or doubtful, so we took ${(+p.qb_out_pts||0).toFixed(1)} points off ${o[0]}.`};
+// NFL quarterback changes: the usual starter is out, or somebody else is starting
+const qbNew=p=>p.starters?['away','home'].filter(s=>p.starters[s]&&(p.starters[s].out||p.starters[s].new)).map(s=>({t:esc(sh(p,s)),...p.starters[s]}))
+  :['away','home'].filter(s=>p[s+'_qb_out']).map(s=>({t:esc(sh(p,s)),out:1,pts:-(+p.qb_out_pts||0)}));
+const qbTag=p=>qbNew(p).map(o=>o.out||!o.name?`${o.t} QB out`:`${o.t} QB change: ${esc(o.name)}`).join(', ');
+const qbWhy=p=>qbNew(p).map(o=>{const n=Math.abs(+o.pts||0).toFixed(1),e=n==='0.0'?'which does not move our projection':`so we ${o.pts<0?'took':'added'} ${n} points ${o.pts<0?'off':'to'} ${o.t}`;
+  return o.out||!o.name?`${o.t}'s starting quarterback is listed out or doubtful, ${e}.`:`${esc(o.name)} is not ${o.t}'s usual starter, ${e}.`}).join(' ');
 
 function put(id,t,team=''){paint($(id),team);const b=$(id).querySelector('.b');b.textContent=t;b.style.fontSize=(t.length>5?18:t.length>4?21:t.length>3?25:30)+'px'}
 function scoreHTML(p){const w=p.winner_pick;return `<div class="score">${['away','home'].map(s=>`<div><span class="dim s">${esc(sh(p,s))}</span><span class="b ${w===p[s]?'win':''}">${p[s+'_pts']}</span></div>`).join('')}</div>`}

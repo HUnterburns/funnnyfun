@@ -1,6 +1,6 @@
 # Football picks
 
-Runs by itself every morning, retrains the model and saves:
+Runs by itself every morning, checks who is starting at quarterback, retrains the model and saves:
 
 - `picks.json` - picks for the next 8 days (the app reads this)
 - `pick_history.csv` - every pick, locked at kickoff, then graded

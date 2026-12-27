@@ -1,10 +1,12 @@
 # ============================================================
-# FOOTBALL NINE-CATEGORY MODEL  v12  -  NFL + COLLEGE
+# FOOTBALL NINE-CATEGORY MODEL  v13  -  NFL + COLLEGE
 # v11: college comes from CollegeFootballData.com (needs the key): every FBS
 #      game back to 2013, plus OPENING lines and a test against them
 # v10: CollegeFootballData.com key turned on: college EPA + success rate and
 #      missing Vegas lines, also added to college files you already saved;
 #      loads old NFL seasons from football_nfl_v10.csv; writes one big CSV
+# v13: main NFL model now checks who is actually starting at quarterback
+#      (benchings, injured reserve, returns), not only the injury report
 # v12: main NFL model now adjusts when a starting quarterback is out
 # v9: fixes missing stats for OAK/SD/STL seasons, fixes 2012 injuries,
 #     adds an underdog-pick scorecard, same answer every run (QB tie-break)
@@ -847,6 +849,15 @@ def live_injuries(data, season, week, team, date):
 _INJ_CACHE = {}
 
 
+def _hurt_qbs(season, week, team):
+    """Quarterbacks listed out or doubtful this week, as 'name;name' (live_injuries fills the cache)."""
+    t = _INJ_CACHE.get((season, week))
+    if t is None or t.empty:
+        return ""
+    h = t[(t["week"] == week) & (t["team"] == team)]["injured_qbs"]
+    return h.iloc[0] if len(h) and isinstance(h.iloc[0], str) else ""
+
+
 # ============================================================
 # 3. BUILD OR LOAD THE 2-SEASON CSV
 # ============================================================
@@ -1169,6 +1180,99 @@ def matchup(snap, scale, home, away, league, neutral, primetime):
 
 
 # ============================================================
+# 4b. WHO IS ACTUALLY STARTING AT QUARTERBACK (NFL)
+# ============================================================
+# Catches benchings, injured reserve and returns, not only names on the injury report.
+#   value  the starter's EPA per play from his own past games, minus the value of the
+#          quarterbacks who built this team's season numbers
+#   new    1 = he is not the usual starter of the last three games
+
+QB_HALF_LIFE, QB_PRIOR_PLAYS, QB_PRIOR = 300, 150, -0.10     # days, plays, EPA vs average
+STARTER_COLS = ["qb_value_edge", "qb_new_edge"]
+STARTERS = None                          # filled once per run
+
+
+class Starters:
+    def __init__(self, first, last):
+        cols = ["player_id", "season", "game_id", "attempts", "sacks_suffered",
+                "passing_epa", "carries", "rushing_epa"]
+        g = pd.read_csv(f"{NFLVERSE}/schedules/games.csv", low_memory=False)
+        g = g[g["season"].between(first, last)].copy()
+        g["date"] = pd.to_datetime(g["gameday"])
+        p = pd.concat([pd.read_csv(f"{NFLVERSE}/stats_player/stats_player_week_{y}.csv",
+                                   usecols=cols, low_memory=False) for y in range(first, last + 1)])
+        p = p[p["attempts"].fillna(0) >= 1].copy()
+        p["date"] = p["game_id"].map(g.set_index("game_id")["date"])
+        p = p[p["date"].notna()].sort_values("date")
+        p["n"] = p["attempts"] + p["sacks_suffered"].fillna(0).abs() + p["carries"].fillna(0)
+        p["e"] = p["passing_epa"].fillna(0) + p["rushing_epa"].fillna(0)
+        s = p.groupby("season")[["e", "n"]].sum()
+        self.avg = (s["e"] / s["n"]).shift(1).bfill().to_dict()      # last season's average
+        self.hist = {k: (x["date"].to_numpy(), x["e"].to_numpy(), x["n"].to_numpy())
+                     for k, x in p.groupby("player_id")}
+        self.games = {}
+        for r in g.sort_values("date").itertuples(index=False):
+            for team, qid, name in ((r.home_team, r.home_qb_id, r.home_qb_name),
+                                    (r.away_team, r.away_qb_id, r.away_qb_name)):
+                if isinstance(qid, str):
+                    self.games.setdefault(TEAM_FIX.get(team, team), []).append(
+                        (r.date, r.season, r.game_id, qid, name, pd.notna(r.home_score)))
+        self.memo = {}
+
+    def value(self, qb, day, season):
+        """EPA per play against an average quarterback, from games before this day."""
+        if (qb, day) not in self.memo:
+            avg = self.avg.get(season) or 0.0
+            e = n = 0.0
+            if qb in self.hist:
+                d, ep, pl = self.hist[qb]
+                ok = d < np.datetime64(day)
+                w = 0.5 ** ((np.datetime64(day) - d[ok]) / np.timedelta64(QB_HALF_LIFE, "D"))
+                e, n = (w * ep[ok]).sum(), (w * pl[ok]).sum()
+            self.memo[(qb, day)] = (e + (avg + QB_PRIOR) * QB_PRIOR_PLAYS) / (n + QB_PRIOR_PLAYS) - avg
+        return self.memo[(qb, day)]
+
+    def team(self, team, game_id, hurt=""):
+        """(value change, new starter, his name, listed out) for one team in one game."""
+        rows = self.games.get(team, [])
+        me = next((x for x in rows if x[2] == game_id), None)
+        if me is None:
+            return 0.0, 0, None, 0
+        day, season, _, qb, name, _ = me
+        past = [x for x in rows if x[0] < day and x[5]]
+        prev = [x[3] for x in past if x[1] == season]
+        if not prev:
+            return 0.0, 0, name, 0
+        v = [self.value(q, day, season) for q in prev]
+        built = (1 - RECENT_SHARE) * np.mean(v) + RECENT_SHARE * np.mean(v[-RECENT_GAMES:])
+        if hurt and last_name(name) in hurt.split(";"):              # listed starter is out: plain backup
+            return QB_PRIOR - built, 1, None, 1
+        last3 = [x[3] for x in past[-3:]]
+        usual = max(last3[::-1], key=last3.count)
+        return self.value(qb, day, season) - built, int(qb != usual), name, 0
+
+
+def add_starter_edges(raw):
+    """Home-side starter edges for every game. Zero for college, or if the data is down."""
+    global STARTERS
+    for c in STARTER_COLS:
+        raw[c] = 0.0
+    if raw.empty or not (raw["league"] == "nfl").any():
+        return raw
+    try:
+        nfl = raw["league"] == "nfl"
+        STARTERS = STARTERS or Starters(int(raw.loc[nfl, "season"].min()), CUR_SEASON)
+        rows = [(STARTERS.team(h, g), STARTERS.team(a, g))
+                for h, a, g in zip(raw.loc[nfl, "home"], raw.loc[nfl, "away"], raw.loc[nfl, "game_id"])]
+        raw.loc[nfl, "qb_value_edge"] = [h[0] - a[0] for h, a in rows]
+        raw.loc[nfl, "qb_new_edge"] = [float(a[1] - h[1]) for h, a in rows]
+    except Exception as e:
+        STARTERS = None
+        print("Starting quarterbacks unavailable, using the injury report only:", repr(e)[:150])
+    return raw
+
+
+# ============================================================
 # 5. WALK-FORWARD BACKTEST (no peeking at the future)
 # ============================================================
 
@@ -1204,7 +1308,7 @@ def walk_forward(df):
                     "home_qb_out": g.qb_out, "away_qb_out": g.opp_qb_out,
                     **f,
                 })
-    return pd.DataFrame(out)
+    return add_starter_edges(pd.DataFrame(out))
 
 
 # All four combinations, graded side by side
@@ -1242,6 +1346,13 @@ def fit_params(train, weights, prefix):
     comp = composite(train, weights, prefix)
     y = train["actual_margin"] - train["edge"]
     a, q = (comp * y).sum() / (comp ** 2).sum(), 0.0
+    if (weights, prefix) == VARIANTS[MAIN["nfl"]] and STARTER_COLS[0] in train and train[STARTER_COLS].any().all():
+        # points for the starting quarterback, learned together with the scale and kept cautious
+        x, sd = train[STARTER_COLS], train[STARTER_COLS].std()
+        X = np.column_stack([comp, x / sd])
+        b = np.linalg.solve(X.T @ X + np.diag([0, 1, 1]) * QB_OUT_RIDGE * len(train), X.T @ y)
+        return dict(scale=b[0], qb_out=0.0, qb_value=b[1] / sd.iloc[0], qb_new=b[2] / sd.iloc[1],
+                    total_bias=(train["actual_total"] - train["base_total"]).mean(), sigma=(y - X @ b).std())
     qb = qb_out_edge(train)
     if (qb != 0).any() and (weights, prefix) == VARIANTS[MAIN["nfl"]]:
         # points a missing starting QB is worth, learned together with the scale
@@ -1271,6 +1382,8 @@ def rolling_predictions(raw, weights, prefix):
             r = L[L["season"] == season].copy()
             r["composite"] = composite(r, weights, prefix)
             r["pred_margin"] = r["edge"] + p["scale"] * r["composite"] + p["qb_out"] * qb_out_edge(r)
+            if "qb_value" in p:
+                r["pred_margin"] += p["qb_value"] * r["qb_value_edge"] + p["qb_new"] * r["qb_new_edge"]
             r["pred_total"] = r["base_total"] + p["total_bias"]
             r["home_win_prob"] = norm_cdf(r["pred_margin"] / p["sigma"])
             r["pred_winner"] = np.where(r["pred_margin"] >= 0, r["home"], r["away"])
@@ -1626,6 +1739,12 @@ def predict_matchup(home, away, league="nfl", neutral=False, primetime=False, li
         inj["away_inj"], inj["away_qb_out"] = live_injuries(DATA, season, week, away, when)
     margin = (f["edge"] + p["scale"] * comp
               + p["qb_out"] * (inj.get("away_qb_out", 0) - inj.get("home_qb_out", 0)))
+    starter = {}
+    if "qb_value" in p and STARTERS and week is not None:
+        for side, t in (("home", home), ("away", away)):
+            dv, new, name, out_ = STARTERS.team(t, f"{season}_{int(week):02d}_{away}_{home}", _hurt_qbs(season, week, t))
+            starter[side] = dict(pts=round(float(p["qb_value"] * dv - p["qb_new"] * new), 1), new=new, name=name, out=out_)
+        margin += starter["home"]["pts"] - starter["away"]["pts"]
     total = f["base_total"] + p["total_bias"]
     prob = float(norm_cdf(margin / p["sigma"]))
     hp, ap = (total + margin) / 2, (total - margin) / 2
@@ -1652,7 +1771,7 @@ def predict_matchup(home, away, league="nfl", neutral=False, primetime=False, li
     return {"home": home, "away": away, "home_pts": hp, "away_pts": ap,
             "margin": margin, "total": total, "home_win_prob": prob,
             "home_qb_out": bool(inj.get("home_qb_out", 0)), "away_qb_out": bool(inj.get("away_qb_out", 0)),
-            "qb_out_pts": round(float(p["qb_out"]), 1),
+            "qb_out_pts": round(float(p["qb_out"]), 1), "starters": starter,
             "vegas_miss": miss, "cats": {c: round(float(f[prefix + c]), 2) for c in CATS}}
 
 
@@ -1685,7 +1804,7 @@ def fit_live(raw):
 
 if __name__ == "__main__":
     print("=" * 60)
-    print("FOOTBALL NINE-CATEGORY MODEL v12")
+    print("FOOTBALL NINE-CATEGORY MODEL v13")
     print("=" * 60)
     print("First run downloads several seasons. NFL is quick;")
     print("college box scores can take 20-40 minutes. Each season")

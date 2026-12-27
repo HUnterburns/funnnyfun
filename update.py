@@ -170,6 +170,7 @@ def make_pick(g, opens={}):
         "cats": p["cats"],
         # app note: which starting QB is out, and the points we take off that team
         "home_qb_out": p["home_qb_out"], "away_qb_out": p["away_qb_out"], "qb_out_pts": p["qb_out_pts"],
+        "starters": p["starters"],     # NFL: who starts, and the points that adds or takes off
         "home_win_prob": round(p["home_win_prob"], 3),
         "winner_pick": g["home"] if home_wins else g["away"],
         "is_underdog_pick": bool(has_line and p["margin"] * g["line"] < 0),
@@ -206,7 +207,7 @@ def update_history(picks, data):
     before = dict(zip(old["game_id"], old["open_pick"])) if "open_pick" in old else {}
     if len(old) and picks:
         old = old[~old["game_id"].isin([p["game_id"] for p in picks])]
-    new = pd.DataFrame(picks, columns=[c for c in cols if c not in ("cats", "home_qb_out", "away_qb_out", "qb_out_pts")])
+    new = pd.DataFrame(picks, columns=[c for c in cols if c not in ("cats", "home_qb_out", "away_qb_out", "qb_out_pts", "starters")])
     h = pd.concat([x for x in (old, new) if len(x)], ignore_index=True) if len(old) or len(new) else new
     if h.empty:
         return h
