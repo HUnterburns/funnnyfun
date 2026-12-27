@@ -111,7 +111,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 <section id="detail" hidden></section>
 <section id="list" hidden>
   <button class="link back" data-home>‹ Back to the machine</button>
-  <div><h2>THIS WEEK</h2><p class="dim s">Tap a game for the full prediction. Green marks the three games where the model disagrees with Vegas the most.</p></div>
+  <div><h2>THIS WEEK</h2><p class="dim s" id="hint">Tap a game for the full prediction. Green marks the three games where the model disagrees with Vegas the most.</p></div>
   <div id="games"></div>
 </section>
 <section id="parlay" hidden>
@@ -471,7 +471,12 @@ function flip(p){
 const top3=()=>games().filter(p=>p.spread_pick&&p.spread_edge_pts!=null).sort((a,b)=>b.spread_edge_pts-a.spread_edge_pts).slice(0,3);
 // where this game ranks by gap with Vegas among the games left this week, in the same order as the top 3
 const better=p=>{const n=games().filter(x=>x.spread_pick&&x.spread_edge_pts!=null).sort((a,b)=>b.spread_edge_pts-a.spread_edge_pts).findIndex(x=>x.game_id===p.game_id);
-  return n<0?'':n<5?` This is the #${n+1} bet this week.`:` There are ${n} better bets this week.`};
+  return n<0?'':n===0?' This is the biggest disagreement this week.':n<5?` This is the #${n+1} disagreement this week.`:` There are ${n} bigger disagreements this week.`};
+// College only: 5 or more points off the OPENING line, regular season. Covered 53.8% of 1,565 games (2021 to 2026).
+// It did not hold up in bowl games or in the NFL, so neither gets this highlight.
+const EDGE_GAP=5;
+const isEdge=p=>{const d=String(p.kickoff_et||'').slice(5,10);return p.league==='college'&&p.open_line!=null&&!!p.spread_pick&&p.spread_edge_pts>=EDGE_GAP&&d>='08-01'&&d<='12-10'};
+const edges=()=>games().filter(isEdge).sort((a,b)=>b.spread_edge_pts-a.spread_edge_pts);
 const topRank=p=>top3().findIndex(x=>x.game_id===p.game_id)+1;
 
 // NFL quarterback changes: the usual starter is out, or somebody else is starting
@@ -505,7 +510,7 @@ function land(p){
   cur=p;last[league]=p.game_id;put('r0',sh(p,'away'),p.away);put('r2',sh(p,'home'),p.home);$('when').textContent=when(p);
   $('quick').innerHTML=`<div class="row dim s"><b>Projected score</b><span>${league==='nfl'?'NFL':'College'}</span></div>${scoreHTML(p)}
   <div class="tiles"><div class="tile"><span>Spread</span><b>${esc(fav(p,margin(p)))}</b></div><div class="tile"><span>Total</span><b>${half(total(p))}</b></div><div class="tile"><span>Win chance</span><b>${prob(p)}% ${esc(name(p,p.winner_pick))}</b></div></div>
-  ${topRank(p)?`<p class="s ok"><b>Top 3 disagreement with Vegas: ${esc(lean(p))}</b></p>`:''}
+  ${isEdge(p)?`<p class="s ok"><b>College edge pick: ${esc(lean(p))}</b></p>`:!edges().length&&topRank(p)?`<p class="s ok"><b>Top 3 disagreement with Vegas: ${esc(lean(p))}</b></p>`:''}
   ${qbTag(p)?`<p class="s no"><b>${qbTag(p)}</b></p>`:''}
   <button class="cta" id="more">See the full breakdown</button>`;
   $('quick').hidden=false;$('more').onclick=()=>detail(p,'home');
@@ -531,7 +536,7 @@ function pull(){
 function view(v){for(const i of['home','detail','list','score','parlay'])$(i).hidden=i!==v;scrollTo(0,0)}
 const catRows=(p,A,H)=>`${Object.keys(CATS).map(k=>{const z=p.cats?.[k]??0,w=Math.min(Math.abs(z),3)/3*50;const a=A[k],b=H[k];return `<div class="cat"><div class="nums"><b>${esc(a?.v)}${a?.n?`<small>${esc(a.n)}</small>`:''}</b><span>${CATS[k]}${a||b?`<small>${unit(k,p.league,a||b)}</small>`:''}</span><b>${esc(b?.v)}${b?.n?`<small>${esc(b.n)}</small>`:''}</b></div><div class="rk">${rank(a)}<div class="track" ${p.cats?'':'style="visibility:hidden"'} role="img" aria-label="${z>0?esc(sh(p,'home'))+' edge':z<0?esc(sh(p,'away'))+' edge':'even'}"><i style="${z>=0?'left':'right'}:50%;width:${w}%;background:${z>=0?'var(--gold)':'var(--blue)'}"></i></div>${rank(b)}</div></div>`}).join('')}`;
 function detail(p,from){
-  const h=Math.round(p.home_win_prob*100),L=p.home_favored_by,e=p.spread_edge_pts,sp=p.spread_pick,line=lean(p),tr=topRank(p);
+  const h=Math.round(p.home_win_prob*100),L=p.home_favored_by,e=p.spread_edge_pts,sp=p.spread_pick,line=lean(p),ed=isEdge(p),tr=ed||edges().length?0:topRank(p);
   const A=team(p,'away'),H=team(p,'home'),has=Object.keys(A).length||Object.keys(H).length,thru=stats?.[p.league]?.through;
   const cats=p.cats||has?`<div class="card"><div class="row s dim"><span>‹ ${esc(sh(p,'away'))} edge</span><b>Nine categories</b><span>${esc(sh(p,'home'))} edge ›</span></div>${catRows(p,A,H)}${has?`<p class="dim s">EPA is the expected points a team gains per play. On defense, lower is better. Ranks are out of ${stats[p.league].count} teams. Arrows compare with three games ago.${thru?' Games through '+new Date(thru+'T12:00').toLocaleDateString([],{month:'short',day:'numeric'})+'.':''}${p.cats?'':' The edge bars for this game are not in this copy yet.'}</p>`:''}</div>`:'';
   $('detail').innerHTML=`<div class="row"><button class="link back" id="bk">‹ ${from==='list'?'All games':'Spin again'}</button><span class="dim s">${esc(when(p))}</span></div>
@@ -539,13 +544,14 @@ function detail(p,from){
   <div class="row s dim"><span>${100-h}%</span><span>Win chance</span><span>${h}%</span></div><div class="bar" role="img" aria-label="${esc(p.home)} ${h} percent to win"><i style="width:${100-h}%"></i></div></div>
   ${qbTag(p)?`<div class="card"><b class="no">${qbTag(p)}</b><span class="dim s">${qbWhy(p)}</span></div>`:''}
   <div class="tiles two"><div class="card"><span class="dim s">Spread</span><div><span class="s">Raw stats projection</span><br><b>${esc(fav(p,margin(p)))}</b></div>${L==null?'<span class="dim s">No Vegas line yet</span>':`<div><span class="dim s">${p.open_line==null?'Vegas line':'Opener'}</span><br><b>${esc(fav(p,L))}</b></div>${p.open_line==null||p.now_line==null?'':`<div><span class="dim s">${p.live_src?'Live now':'Latest line'}</span><br><b>${esc(fav(p,p.now_line))}</b></div>`}`}</div><div class="card"><span class="dim s">Total</span><div><span class="s">Raw stats projection</span><br><b>${half(total(p))}</b></div><span class="dim s">${p.vegas_total?'Vegas '+half(p.vegas_total):'No Vegas total'}</span></div></div>
-  ${sp?`<div class="card ${tr?'lean':''}"><b>${tr?`Top 3 disagreement (#${tr}): `:'Small lean: '}${esc(line)}</b><span class="dim s">We project ${esc(fav(p,margin(p)))} and ${p.open_line==null?'Vegas says':'the opener was'} ${esc(fav(p,L))}, a gap of ${e.toFixed(1)} points.${better(p)}${tr&&e<2?' Still a small one.':''}</span>${flip(p)}</div>`:''}
+  ${sp?`<div class="card ${ed||tr?'lean':''}"><b>${ed?'College edge pick: ':tr?`Top 3 disagreement (#${tr}): `:'Small lean: '}${esc(line)}</b><span class="dim s">We project ${esc(fav(p,margin(p)))} and ${p.open_line==null?'Vegas says':'the opener was'} ${esc(fav(p,L))}, a gap of ${e.toFixed(1)} points.${better(p)}${tr&&e<2?' Still a small one.':''}</span>${ed?'<span class="dim s">College picks 5 or more points off the opener covered 53.8% of the time from 2021 to 2026. That is not proven, and it mostly fades by kickoff.</span>':''}${flip(p)}</div>`:''}
   ${p.is_underdog_pick?`<div class="card"><b>Underdog pick: ${esc(p.winner_pick)}</b><span class="dim s">In past seasons, underdog picks like this won about 40% of the time.</span></div>`:''}${cats}`;
   $('bk').onclick=()=>view(from);view('detail');
 }
 function list(){
-  const t=top3(),g=[...t,...games().filter(p=>!t.includes(p))];
-  $('games').innerHTML=g.map((p,i)=>{const top=i<t.length;return (top&&i===0?'<p class="sub">Biggest disagreements with Vegas</p>':i===t.length&&t.length?'<p class="sub">Everything else</p>':'')+`<button class="game ${top?'top':''}" data-i="${i}"><span><b>${chip(p.away)}${esc(sh(p,'away'))} @ ${chip(p.home)}${esc(sh(p,'home'))}</b><span class="dim s">${esc(when(p))}</span>${qbTag(p)?`<span class="s no" style="display:block">${qbTag(p)}</span>`:''}</span><span><b>${top?esc(lean(p)):esc(name(p,p.winner_pick))+' by '+Math.abs(margin(p)).toFixed(1)}</b><span class="tag ${top?'hot':''}">${p.spread_edge_pts==null?'No line yet':p.spread_edge_pts.toFixed(1)+' pt edge'}</span></span></button>`}).join('');
+  const E=edges(),t=E.length?E:top3(),g=[...t,...games().filter(p=>!t.includes(p))];
+  $('hint').textContent=E.length?'Tap a game for the full prediction. Green marks games where the model is 5 or more points off the opening line.':'Tap a game for the full prediction. Green marks the three games where the model disagrees with Vegas the most.';
+  $('games').innerHTML=g.map((p,i)=>{const top=i<t.length;return (top&&i===0?`<p class="sub">${E.length?'College edge picks':'Biggest disagreements with Vegas'}</p>`:i===t.length&&t.length?'<p class="sub">Everything else</p>':'')+`<button class="game ${top?'top':''}" data-i="${i}"><span><b>${chip(p.away)}${esc(sh(p,'away'))} @ ${chip(p.home)}${esc(sh(p,'home'))}</b><span class="dim s">${esc(when(p))}</span>${qbTag(p)?`<span class="s no" style="display:block">${qbTag(p)}</span>`:''}</span><span><b>${top?esc(lean(p)):esc(name(p,p.winner_pick))+' by '+Math.abs(margin(p)).toFixed(1)}</b><span class="tag ${top?'hot':''}">${p.spread_edge_pts==null?'No line yet':p.spread_edge_pts.toFixed(1)+' pt edge'}</span></span></button>`}).join('');
   $('games').querySelectorAll('button').forEach(b=>b.onclick=()=>detail(g[b.dataset.i],'list'));view('list');
 }
 // pick_history.csv: every pick, graded by update.py once the final is in
