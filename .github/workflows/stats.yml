@@ -4,6 +4,9 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "40 10 * * *"   # every morning
+  workflow_run:             # and again once the picks run has saved the newest EPA
+    workflows: [Update picks]
+    types: [completed]
 
 permissions:
   contents: write

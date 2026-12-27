@@ -22,14 +22,28 @@ ET = ZoneInfo("America/New_York")
 RECENT = 3                               # games left out for the trend
 NIGHT = 19                               # 7 PM Eastern or later
 LOWER_IS_BETTER = {"pass_def", "run_def", "sor"}
+EPA = ("pass_off", "run_off", "pass_def", "run_def")   # expected points added per play
+
+
+def add_epa(d, path):
+    """Passing and rushing EPA per play, from the same saved files the model learns from.
+
+    Defense is the EPA the opponent had in that game. The newest games stay blank
+    until the picks run has saved them.
+    """
+    e = pd.read_csv(path, usecols=["game_id", "home_away", "pass_epa_play", "rush_epa_play"])
+    e = e.drop_duplicates(["game_id", "home_away"]).set_index(["game_id", "home_away"])
+    for side, p, r in (("side", "pass_off", "run_off"), ("other", "pass_def", "run_def")):
+        x = e.reindex(pd.MultiIndex.from_frame(d[["game_id", side]]))
+        d[p], d[r] = x.pass_epa_play.to_numpy(), x.rush_epa_play.to_numpy()
+    print(f"  EPA found for {d.pass_off.notna().mean():.0%} of rows in {path}")
+    return d.drop(columns=["game_id", "side", "other"])
 
 
 def load_nfl(season):
     t = pd.read_csv(f"{NFL}/stats_team/stats_team_week_{season}.csv", low_memory=False)
     g = pd.read_csv(f"{NFL}/schedules/games.csv", low_memory=False)
     g = g[(g.season == season) & (g.game_type == "REG") & g.home_score.notna()]
-    # Team passing is net of sacks, the way the NFL ranks it
-    t = t.assign(net=t.passing_yards - t.sack_yards_lost.abs()).copy()
     box = t.set_index(["game_id", "team"])
     rows = []
     for x in g.itertuples():
@@ -37,13 +51,13 @@ def load_nfl(season):
                                       (x.away_team, x.home_team, x.away_score, x.home_score, -1)):
             if (x.game_id, me) not in box.index or (x.game_id, opp) not in box.index:
                 continue
-            a, b = box.loc[(x.game_id, me)], box.loc[(x.game_id, opp)]
+            a, home = box.loc[(x.game_id, me)], me == x.home_team
             rows.append(dict(team=me, opp=opp, date=x.gameday, night=int(x.gametime[:2]) >= NIGHT,
                              site=0 if x.location == "Neutral" else site, pf=pf, pa=pa,
-                             pass_off=a.net, run_off=a.rushing_yards, pass_def=b.net, run_def=b.rushing_yards,
+                             game_id=x.game_id, side="home" if home else "away", other="away" if home else "home",
                              cmp=a.completions, att=a.attempts, yds=a.passing_yards,
                              td=a.passing_tds, int_=a.passing_interceptions))
-    return pd.DataFrame(rows), set(t.team)
+    return add_epa(pd.DataFrame(rows), f"data/nfl_{season}.csv"), set(t.team)
 
 
 def load_college(season):
@@ -58,15 +72,14 @@ def load_college(season):
                 (x.home_team, x.away_team, x.home_id, x.away_id, x.home_score, x.away_score, 1),
                 (x.away_team, x.home_team, x.away_id, x.home_id, x.away_score, x.home_score, -1)):
             r = dict(team=me, opp=opp, date=kick.strftime("%Y-%m-%d"), night=kick.hour >= NIGHT,
-                     site=0 if x.neutral_site else site, pf=pf, pa=pa)
-            if (x.game_id, mid) in b.index and (x.game_id, oid) in b.index:
-                a, o = b.loc[(x.game_id, mid)], b.loc[(x.game_id, oid)]
+                     site=0 if x.neutral_site else site, pf=pf, pa=pa,
+                     game_id=f"cfb_{x.game_id}", side="home" if site == 1 else "away", other="away" if site == 1 else "home")
+            if (x.game_id, mid) in b.index:
+                a = b.loc[(x.game_id, mid)]
                 c = str(a.completionAttempts).replace("/", "-").split("-")
-                r.update(pass_off=a.netPassingYards, run_off=a.rushingYards,
-                         pass_def=o.netPassingYards, run_def=o.rushingYards,
-                         yds=a.netPassingYards, att=float(c[1]) if len(c) == 2 else np.nan)
+                r.update(yds=a.netPassingYards, att=float(c[1]) if len(c) == 2 else np.nan)
             rows.append(r)
-    d = pd.DataFrame(rows)
+    d = add_epa(pd.DataFrame(rows), f"data/college_cfbd_{season}.csv")
     # The file also holds some FCS games. A top-division team has nearly its whole season in it.
     n = d.groupby("team").size()
     pool = set(n[n >= 0.6 * n.max()].index)
@@ -163,7 +176,7 @@ def summarize(d, pool, league):
 
 
 def ranks(s, k):
-    v = pd.Series({t: round(float(x[k]), 6 if k == "sor" else 2) for t, x in s.items()}).dropna()
+    v = pd.Series({t: round(float(x[k]), 6 if k == "sor" or k in EPA else 2) for t, x in s.items()}).dropna()
     return v.rank(ascending=k in LOWER_IS_BETTER, method="min").astype(int)
 
 
@@ -182,7 +195,8 @@ def build(d, pool, league):
             move = int(b.get(t, a[t]) - a[t])
             e = dict(r=int(a[t]), t=0 if abs(move) <= steady else (1 if move > 0 else -1))
             if k != "sor":
-                e["v"] = f"{now[t][k]:{'+' if k == 'point_diff' else ''}.1f}"
+                e["v"] = (f"{now[t][k]:+.2f}".replace("-0.00", "+0.00") if k in EPA
+                          else f"{now[t][k]:{'+' if k == 'point_diff' else ''}.1f}")
             out[t][k] = e
     for k in ("record", "primetime"):
         for t in now:
