@@ -1,5 +1,5 @@
 {
- "updated_et": "2026-12-27 06:53",
+ "updated_et": "2026-12-27 07:16",
  "picks": [
   {
    "league": "nfl",
@@ -13,9 +13,9 @@
    "away_short": "TB",
    "home_favored_by": -3.5,
    "open_line": -3.0,
-   "home_pts": 23,
-   "away_pts": 22,
-   "model_margin": 1.3,
+   "home_pts": 22,
+   "away_pts": 23,
+   "model_margin": -1.4,
    "model_total": 45.3,
    "vegas_total": 40.5,
    "cats": {
@@ -31,12 +31,26 @@
    },
    "home_qb_out": false,
    "away_qb_out": false,
-   "qb_out_pts": 2.6,
-   "home_win_prob": 0.537,
-   "winner_pick": "ATL",
-   "is_underdog_pick": true,
+   "qb_out_pts": 0.0,
+   "starters": {
+    "home": {
+     "pts": -2.4,
+     "new": 1,
+     "name": "Daniel Jones",
+     "out": 0
+    },
+    "away": {
+     "pts": 0.3,
+     "new": 0,
+     "name": "Baker Mayfield",
+     "out": 0
+    }
+   },
+   "home_win_prob": 0.458,
+   "winner_pick": "TB",
+   "is_underdog_pick": false,
    "spread_pick": "ATL",
-   "spread_edge_pts": 4.3,
+   "spread_edge_pts": 1.6,
    "vegas_miss": -0.2
   },
   {
@@ -53,7 +67,7 @@
    "open_line": 3.0,
    "home_pts": 23,
    "away_pts": 22,
-   "model_margin": 0.6,
+   "model_margin": 0.3,
    "model_total": 43.9,
    "vegas_total": 41.5,
    "cats": {
@@ -69,12 +83,26 @@
    },
    "home_qb_out": false,
    "away_qb_out": false,
-   "qb_out_pts": 2.6,
-   "home_win_prob": 0.517,
+   "qb_out_pts": 0.0,
+   "starters": {
+    "home": {
+     "pts": -0.5,
+     "new": 0,
+     "name": "Jacoby Brissett",
+     "out": 0
+    },
+    "away": {
+     "pts": -0.2,
+     "new": 0,
+     "name": "Shedeur Sanders",
+     "out": 0
+    }
+   },
+   "home_win_prob": 0.51,
    "winner_pick": "BAL",
    "is_underdog_pick": false,
    "spread_pick": "CLE",
-   "spread_edge_pts": 2.4,
+   "spread_edge_pts": 2.7,
    "vegas_miss": 0.35
   },
   {
@@ -89,9 +117,9 @@
    "away_short": "LAC",
    "home_favored_by": -4.5,
    "open_line": -4.5,
-   "home_pts": 23,
-   "away_pts": 22,
-   "model_margin": 0.3,
+   "home_pts": 21,
+   "away_pts": 23,
+   "model_margin": -1.1,
    "model_total": 43.9,
    "vegas_total": 42.5,
    "cats": {
@@ -107,12 +135,26 @@
    },
    "home_qb_out": false,
    "away_qb_out": false,
-   "qb_out_pts": 2.6,
-   "home_win_prob": 0.509,
-   "winner_pick": "MIA",
-   "is_underdog_pick": true,
+   "qb_out_pts": 0.0,
+   "starters": {
+    "home": {
+     "pts": -1.1,
+     "new": 0,
+     "name": "Kyle McCord",
+     "out": 0
+    },
+    "away": {
+     "pts": 0.4,
+     "new": 0,
+     "name": "Justin Herbert",
+     "out": 0
+    }
+   },
+   "home_win_prob": 0.467,
+   "winner_pick": "LAC",
+   "is_underdog_pick": false,
    "spread_pick": "MIA",
-   "spread_edge_pts": 4.8,
+   "spread_edge_pts": 3.4,
    "vegas_miss": 0.58
   },
   {
@@ -129,7 +171,7 @@
    "open_line": 6.5,
    "home_pts": 28,
    "away_pts": 23,
-   "model_margin": 4.6,
+   "model_margin": 5.8,
    "model_total": 51.0,
    "vegas_total": 44.5,
    "cats": {
@@ -145,12 +187,26 @@
    },
    "home_qb_out": false,
    "away_qb_out": false,
-   "qb_out_pts": 2.6,
-   "home_win_prob": 0.634,
+   "qb_out_pts": 0.0,
+   "starters": {
+    "home": {
+     "pts": -0.6,
+     "new": 0,
+     "name": "Spencer Rattler",
+     "out": 0
+    },
+    "away": {
+     "pts": -1.8,
+     "new": 1,
+     "name": null,
+     "out": 1
+    }
+   },
+   "home_win_prob": 0.665,
    "winner_pick": "NO",
    "is_underdog_pick": false,
    "spread_pick": "ARI",
-   "spread_edge_pts": 1.9,
+   "spread_edge_pts": 0.7,
    "vegas_miss": -0.79
   },
   {
@@ -165,9 +221,9 @@
    "away_short": "NE",
    "home_favored_by": 2.5,
    "open_line": 1.5,
-   "home_pts": 21,
-   "away_pts": 23,
-   "model_margin": -1.4,
+   "home_pts": 23,
+   "away_pts": 21,
+   "model_margin": 1.0,
    "model_total": 44.0,
    "vegas_total": 40.5,
    "cats": {
@@ -183,12 +239,26 @@
    },
    "home_qb_out": false,
    "away_qb_out": false,
-   "qb_out_pts": 2.6,
-   "home_win_prob": 0.46,
-   "winner_pick": "NE",
-   "is_underdog_pick": true,
+   "qb_out_pts": 0.0,
+   "starters": {
+    "home": {
+     "pts": -0.0,
+     "new": 0,
+     "name": "Geno Smith",
+     "out": 0
+    },
+    "away": {
+     "pts": -2.3,
+     "new": 0,
+     "name": "Tommy DeVito",
+     "out": 0
+    }
+   },
+   "home_win_prob": 0.531,
+   "winner_pick": "NYJ",
+   "is_underdog_pick": false,
    "spread_pick": "NE",
-   "spread_edge_pts": 2.9,
+   "spread_edge_pts": 0.5,
    "vegas_miss": -0.08
   },
   {
@@ -205,7 +275,7 @@
    "open_line": -3.0,
    "home_pts": 22,
    "away_pts": 25,
-   "model_margin": -2.6,
+   "model_margin": -2.5,
    "model_total": 47.1,
    "vegas_total": 42.5,
    "cats": {
@@ -221,12 +291,26 @@
    },
    "home_qb_out": true,
    "away_qb_out": false,
-   "qb_out_pts": 2.6,
-   "home_win_prob": 0.423,
+   "qb_out_pts": 0.0,
+   "starters": {
+    "home": {
+     "pts": -2.5,
+     "new": 1,
+     "name": "Will Howard",
+     "out": 0
+    },
+    "away": {
+     "pts": -0.0,
+     "new": 0,
+     "name": "Bryce Young",
+     "out": 0
+    }
+   },
+   "home_win_prob": 0.427,
    "winner_pick": "CAR",
    "is_underdog_pick": false,
    "spread_pick": "PIT",
-   "spread_edge_pts": 0.4,
+   "spread_edge_pts": 0.5,
    "vegas_miss": -1.3
   },
   {
@@ -241,9 +325,9 @@
    "away_short": "TEN",
    "home_favored_by": 3.0,
    "open_line": 2.5,
-   "home_pts": 26,
-   "away_pts": 25,
-   "model_margin": 0.3,
+   "home_pts": 25,
+   "away_pts": 26,
+   "model_margin": -0.4,
    "model_total": 51.1,
    "vegas_total": 51.5,
    "cats": {
@@ -259,12 +343,26 @@
    },
    "home_qb_out": false,
    "away_qb_out": false,
-   "qb_out_pts": 2.6,
-   "home_win_prob": 0.508,
-   "winner_pick": "LV",
-   "is_underdog_pick": false,
+   "qb_out_pts": 0.0,
+   "starters": {
+    "home": {
+     "pts": -0.7,
+     "new": 0,
+     "name": "Fernando Mendoza",
+     "out": 0
+    },
+    "away": {
+     "pts": 0.0,
+     "new": 0,
+     "name": "Cam Ward",
+     "out": 0
+    }
+   },
+   "home_win_prob": 0.489,
+   "winner_pick": "TEN",
+   "is_underdog_pick": true,
    "spread_pick": "TEN",
-   "spread_edge_pts": 2.2,
+   "spread_edge_pts": 2.9,
    "vegas_miss": -0.64
   },
   {
@@ -279,9 +377,9 @@
    "away_short": "SF",
    "home_favored_by": -3.0,
    "open_line": -3.0,
-   "home_pts": 21,
+   "home_pts": 20,
    "away_pts": 24,
-   "model_margin": -3.2,
+   "model_margin": -3.7,
    "model_total": 44.3,
    "vegas_total": 46.5,
    "cats": {
@@ -297,12 +395,26 @@
    },
    "home_qb_out": false,
    "away_qb_out": false,
-   "qb_out_pts": 2.6,
-   "home_win_prob": 0.406,
+   "qb_out_pts": 0.0,
+   "starters": {
+    "home": {
+     "pts": 0.0,
+     "new": 0,
+     "name": "Patrick Mahomes",
+     "out": 0
+    },
+    "away": {
+     "pts": 0.6,
+     "new": 0,
+     "name": "Brock Purdy",
+     "out": 0
+    }
+   },
+   "home_win_prob": 0.392,
    "winner_pick": "SF",
    "is_underdog_pick": false,
    "spread_pick": "SF",
-   "spread_edge_pts": 0.2,
+   "spread_edge_pts": 0.7,
    "vegas_miss": 0.29
   },
   {
@@ -319,7 +431,7 @@
    "open_line": -3.5,
    "home_pts": 24,
    "away_pts": 28,
-   "model_margin": -3.9,
+   "model_margin": -3.7,
    "model_total": 51.5,
    "vegas_total": 54.5,
    "cats": {
@@ -335,12 +447,26 @@
    },
    "home_qb_out": false,
    "away_qb_out": false,
-   "qb_out_pts": 2.6,
-   "home_win_prob": 0.388,
+   "qb_out_pts": 0.0,
+   "starters": {
+    "home": {
+     "pts": 0.0,
+     "new": 0,
+     "name": "Dak Prescott",
+     "out": 0
+    },
+    "away": {
+     "pts": 0.0,
+     "new": 0,
+     "name": "Trevor Lawrence",
+     "out": 0
+    }
+   },
+   "home_win_prob": 0.392,
    "winner_pick": "JAX",
    "is_underdog_pick": false,
    "spread_pick": "JAX",
-   "spread_edge_pts": 0.4,
+   "spread_edge_pts": 0.2,
    "vegas_miss": -0.07
   },
   {
@@ -374,6 +500,7 @@
    "home_qb_out": false,
    "away_qb_out": false,
    "qb_out_pts": 0.0,
+   "starters": {},
    "home_win_prob": 0.498,
    "winner_pick": "Army Black Knights",
    "is_underdog_pick": true,
@@ -412,6 +539,7 @@
    "home_qb_out": false,
    "away_qb_out": false,
    "qb_out_pts": 0.0,
+   "starters": {},
    "home_win_prob": 0.593,
    "winner_pick": "Arizona Wildcats",
    "is_underdog_pick": false,
@@ -433,7 +561,7 @@
    "open_line": 6.0,
    "home_pts": 28,
    "away_pts": 22,
-   "model_margin": 6.9,
+   "model_margin": 6.8,
    "model_total": 50.0,
    "vegas_total": 50.5,
    "cats": {
@@ -449,12 +577,26 @@
    },
    "home_qb_out": false,
    "away_qb_out": false,
-   "qb_out_pts": 2.6,
+   "qb_out_pts": 0.0,
+   "starters": {
+    "home": {
+     "pts": 0.0,
+     "new": 0,
+     "name": "Jared Goff",
+     "out": 0
+    },
+    "away": {
+     "pts": -0.1,
+     "new": 0,
+     "name": "J.J. McCarthy",
+     "out": 0
+    }
+   },
    "home_win_prob": 0.694,
    "winner_pick": "DET",
    "is_underdog_pick": false,
    "spread_pick": "DET",
-   "spread_edge_pts": 0.9,
+   "spread_edge_pts": 0.8,
    "vegas_miss": 0.45
   },
   {
@@ -488,6 +630,7 @@
    "home_qb_out": false,
    "away_qb_out": false,
    "qb_out_pts": 0.0,
+   "starters": {},
    "home_win_prob": 0.513,
    "winner_pick": "South Carolina Gamecocks",
    "is_underdog_pick": false,
@@ -526,6 +669,7 @@
    "home_qb_out": false,
    "away_qb_out": false,
    "qb_out_pts": 0.0,
+   "starters": {},
    "home_win_prob": 0.269,
    "winner_pick": "Oklahoma State Cowboys",
    "is_underdog_pick": true,
@@ -564,6 +708,7 @@
    "home_qb_out": false,
    "away_qb_out": false,
    "qb_out_pts": 0.0,
+   "starters": {},
    "home_win_prob": 0.6,
    "winner_pick": "Oregon Ducks",
    "is_underdog_pick": false,
@@ -602,6 +747,7 @@
    "home_qb_out": false,
    "away_qb_out": false,
    "qb_out_pts": 0.0,
+   "starters": {},
    "home_win_prob": 0.485,
    "winner_pick": "Louisville Cardinals",
    "is_underdog_pick": true,
@@ -640,6 +786,7 @@
    "home_qb_out": false,
    "away_qb_out": false,
    "qb_out_pts": 0.0,
+   "starters": {},
    "home_win_prob": 0.398,
    "winner_pick": "Penn State Nittany Lions",
    "is_underdog_pick": true,
@@ -678,6 +825,7 @@
    "home_qb_out": false,
    "away_qb_out": false,
    "qb_out_pts": 0.0,
+   "starters": {},
    "home_win_prob": 0.481,
    "winner_pick": "Miami Hurricanes",
    "is_underdog_pick": false,
@@ -716,6 +864,7 @@
    "home_qb_out": false,
    "away_qb_out": false,
    "qb_out_pts": 0.0,
+   "starters": {},
    "home_win_prob": 0.573,
    "winner_pick": "Nebraska Cornhuskers",
    "is_underdog_pick": true,
@@ -754,6 +903,7 @@
    "home_qb_out": false,
    "away_qb_out": false,
    "qb_out_pts": 0.0,
+   "starters": {},
    "home_win_prob": 0.543,
    "winner_pick": "UCLA Bruins",
    "is_underdog_pick": false,
@@ -792,6 +942,7 @@
    "home_qb_out": false,
    "away_qb_out": false,
    "qb_out_pts": 0.0,
+   "starters": {},
    "home_win_prob": 0.443,
    "winner_pick": "USC Trojans",
    "is_underdog_pick": false,
@@ -830,6 +981,7 @@
    "home_qb_out": false,
    "away_qb_out": false,
    "qb_out_pts": 0.0,
+   "starters": {},
    "home_win_prob": 0.562,
    "winner_pick": "Missouri Tigers",
    "is_underdog_pick": false,
@@ -851,7 +1003,7 @@
    "open_line": null,
    "home_pts": 28,
    "away_pts": 23,
-   "model_margin": 5.1,
+   "model_margin": 5.5,
    "model_total": 50.9,
    "vegas_total": 50.5,
    "cats": {
@@ -867,12 +1019,26 @@
    },
    "home_qb_out": false,
    "away_qb_out": false,
-   "qb_out_pts": 2.6,
-   "home_win_prob": 0.647,
+   "qb_out_pts": 0.0,
+   "starters": {
+    "home": {
+     "pts": 0.0,
+     "new": 0,
+     "name": "Joe Burrow",
+     "out": 0
+    },
+    "away": {
+     "pts": -0.5,
+     "new": 0,
+     "name": "Jacoby Brissett",
+     "out": 0
+    }
+   },
+   "home_win_prob": 0.659,
    "winner_pick": "CIN",
    "is_underdog_pick": false,
    "spread_pick": "BAL",
-   "spread_edge_pts": 1.9,
+   "spread_edge_pts": 1.5,
    "vegas_miss": 0.51
   },
   {
@@ -906,6 +1072,7 @@
    "home_qb_out": false,
    "away_qb_out": false,
    "qb_out_pts": 0.0,
+   "starters": {},
    "home_win_prob": 0.693,
    "winner_pick": "Notre Dame Fighting Irish",
    "is_underdog_pick": false,
@@ -944,6 +1111,7 @@
    "home_qb_out": false,
    "away_qb_out": false,
    "qb_out_pts": 0.0,
+   "starters": {},
    "home_win_prob": 0.727,
    "winner_pick": "Georgia Bulldogs",
    "is_underdog_pick": false,
@@ -982,6 +1150,7 @@
    "home_qb_out": false,
    "away_qb_out": false,
    "qb_out_pts": 0.0,
+   "starters": {},
    "home_win_prob": 0.67,
    "winner_pick": "Wake Forest Demon Deacons",
    "is_underdog_pick": true,
@@ -1020,6 +1189,7 @@
    "home_qb_out": false,
    "away_qb_out": false,
    "qb_out_pts": 0.0,
+   "starters": {},
    "home_win_prob": 0.467,
    "winner_pick": "Oklahoma Sooners",
    "is_underdog_pick": false,
@@ -1058,6 +1228,7 @@
    "home_qb_out": false,
    "away_qb_out": false,
    "qb_out_pts": 0.0,
+   "starters": {},
    "home_win_prob": 0.485,
    "winner_pick": "Memphis Tigers",
    "is_underdog_pick": false,
@@ -1079,7 +1250,7 @@
    "open_line": null,
    "home_pts": 25,
    "away_pts": 17,
-   "model_margin": 8.1,
+   "model_margin": 7.9,
    "model_total": 42.4,
    "vegas_total": 46.5,
    "cats": {
@@ -1095,12 +1266,26 @@
    },
    "home_qb_out": false,
    "away_qb_out": false,
-   "qb_out_pts": 2.6,
-   "home_win_prob": 0.724,
+   "qb_out_pts": 0.0,
+   "starters": {
+    "home": {
+     "pts": 0.0,
+     "new": 0,
+     "name": "Trevor Lawrence",
+     "out": 0
+    },
+    "away": {
+     "pts": 0.0,
+     "new": 0,
+     "name": "Jayden Daniels",
+     "out": 0
+    }
+   },
+   "home_win_prob": 0.721,
    "winner_pick": "JAX",
    "is_underdog_pick": false,
    "spread_pick": "JAX",
-   "spread_edge_pts": 0.6,
+   "spread_edge_pts": 0.4,
    "vegas_miss": -0.1
   },
   {
@@ -1134,6 +1319,7 @@
    "home_qb_out": false,
    "away_qb_out": false,
    "qb_out_pts": 0.0,
+   "starters": {},
    "home_win_prob": 0.648,
    "winner_pick": "North Dakota State Bison",
    "is_underdog_pick": false,
@@ -1172,6 +1358,7 @@
    "home_qb_out": false,
    "away_qb_out": false,
    "qb_out_pts": 0.0,
+   "starters": {},
    "home_win_prob": 0.706,
    "winner_pick": "LSU Tigers",
    "is_underdog_pick": false,
@@ -1192,8 +1379,8 @@
    "home_favored_by": -7.5,
    "open_line": null,
    "home_pts": 18,
-   "away_pts": 25,
-   "model_margin": -6.6,
+   "away_pts": 24,
+   "model_margin": -6.0,
    "model_total": 42.5,
    "vegas_total": 45.5,
    "cats": {
@@ -1209,12 +1396,26 @@
    },
    "home_qb_out": false,
    "away_qb_out": false,
-   "qb_out_pts": 2.6,
-   "home_win_prob": 0.313,
+   "qb_out_pts": 0.0,
+   "starters": {
+    "home": {
+     "pts": 0.4,
+     "new": 0,
+     "name": "Justin Herbert",
+     "out": 0
+    },
+    "away": {
+     "pts": 0.0,
+     "new": 0,
+     "name": "Patrick Mahomes",
+     "out": 0
+    }
+   },
+   "home_win_prob": 0.329,
    "winner_pick": "KC",
    "is_underdog_pick": false,
    "spread_pick": "LAC",
-   "spread_edge_pts": 0.9,
+   "spread_edge_pts": 1.5,
    "vegas_miss": -0.94
   },
   {
@@ -1229,9 +1430,9 @@
    "away_short": "NO",
    "home_favored_by": 1.5,
    "open_line": null,
-   "home_pts": 25,
-   "away_pts": 22,
-   "model_margin": 3.3,
+   "home_pts": 24,
+   "away_pts": 23,
+   "model_margin": 1.5,
    "model_total": 47.1,
    "vegas_total": 45.5,
    "cats": {
@@ -1247,12 +1448,26 @@
    },
    "home_qb_out": false,
    "away_qb_out": false,
-   "qb_out_pts": 2.6,
-   "home_win_prob": 0.596,
+   "qb_out_pts": 0.0,
+   "starters": {
+    "home": {
+     "pts": -2.4,
+     "new": 1,
+     "name": "Daniel Jones",
+     "out": 0
+    },
+    "away": {
+     "pts": -0.6,
+     "new": 0,
+     "name": "Spencer Rattler",
+     "out": 0
+    }
+   },
+   "home_win_prob": 0.543,
    "winner_pick": "ATL",
    "is_underdog_pick": false,
-   "spread_pick": "ATL",
-   "spread_edge_pts": 1.8,
+   "spread_pick": null,
+   "spread_edge_pts": null,
    "vegas_miss": 0.52
   },
   {
@@ -1269,7 +1484,7 @@
    "open_line": null,
    "home_pts": 24,
    "away_pts": 26,
-   "model_margin": -1.5,
+   "model_margin": -1.4,
    "model_total": 50.1,
    "vegas_total": 46.5,
    "cats": {
@@ -1285,12 +1500,26 @@
    },
    "home_qb_out": false,
    "away_qb_out": false,
-   "qb_out_pts": 2.6,
-   "home_win_prob": 0.456,
+   "qb_out_pts": 0.0,
+   "starters": {
+    "home": {
+     "pts": 0.0,
+     "new": 0,
+     "name": "Bryce Young",
+     "out": 0
+    },
+    "away": {
+     "pts": -0.0,
+     "new": 0,
+     "name": "Sam Darnold",
+     "out": 0
+    }
+   },
+   "home_win_prob": 0.459,
    "winner_pick": "SEA",
    "is_underdog_pick": false,
    "spread_pick": "CAR",
-   "spread_edge_pts": 2.0,
+   "spread_edge_pts": 2.1,
    "vegas_miss": 0.67
   },
   {
@@ -1306,8 +1535,8 @@
    "home_favored_by": 6.5,
    "open_line": null,
    "home_pts": 24,
-   "away_pts": 18,
-   "model_margin": 6.1,
+   "away_pts": 19,
+   "model_margin": 5.4,
    "model_total": 42.5,
    "vegas_total": 40.5,
    "cats": {
@@ -1323,12 +1552,26 @@
    },
    "home_qb_out": false,
    "away_qb_out": false,
-   "qb_out_pts": 2.6,
-   "home_win_prob": 0.674,
+   "qb_out_pts": 0.0,
+   "starters": {
+    "home": {
+     "pts": -0.2,
+     "new": 0,
+     "name": "Shedeur Sanders",
+     "out": 0
+    },
+    "away": {
+     "pts": 0.4,
+     "new": 0,
+     "name": "Anthony Richardson",
+     "out": 0
+    }
+   },
+   "home_win_prob": 0.656,
    "winner_pick": "CLE",
    "is_underdog_pick": false,
    "spread_pick": "IND",
-   "spread_edge_pts": 0.4,
+   "spread_edge_pts": 1.1,
    "vegas_miss": 0.63
   },
   {
@@ -1345,7 +1588,7 @@
    "open_line": null,
    "home_pts": 28,
    "away_pts": 26,
-   "model_margin": 1.6,
+   "model_margin": 1.8,
    "model_total": 54.4,
    "vegas_total": 52.5,
    "cats": {
@@ -1361,12 +1604,26 @@
    },
    "home_qb_out": false,
    "away_qb_out": false,
-   "qb_out_pts": 2.6,
-   "home_win_prob": 0.548,
+   "qb_out_pts": 0.0,
+   "starters": {
+    "home": {
+     "pts": 0.0,
+     "new": 0,
+     "name": "Dak Prescott",
+     "out": 0
+    },
+    "away": {
+     "pts": -0.1,
+     "new": 0,
+     "name": "J.J. McCarthy",
+     "out": 0
+    }
+   },
+   "home_win_prob": 0.552,
    "winner_pick": "DAL",
    "is_underdog_pick": false,
    "spread_pick": "NYG",
-   "spread_edge_pts": 0.9,
+   "spread_edge_pts": 0.7,
    "vegas_miss": 0.25
   },
   {
@@ -1381,9 +1638,9 @@
    "away_short": "BUF",
    "home_favored_by": -15.5,
    "open_line": null,
-   "home_pts": 20,
+   "home_pts": 19,
    "away_pts": 29,
-   "model_margin": -8.9,
+   "model_margin": -9.7,
    "model_total": 48.3,
    "vegas_total": 46.5,
    "cats": {
@@ -1399,12 +1656,26 @@
    },
    "home_qb_out": false,
    "away_qb_out": false,
-   "qb_out_pts": 2.6,
-   "home_win_prob": 0.256,
+   "qb_out_pts": 0.0,
+   "starters": {
+    "home": {
+     "pts": -1.1,
+     "new": 0,
+     "name": "Kyle McCord",
+     "out": 0
+    },
+    "away": {
+     "pts": -0.0,
+     "new": 0,
+     "name": "Josh Allen",
+     "out": 0
+    }
+   },
+   "home_win_prob": 0.236,
    "winner_pick": "BUF",
    "is_underdog_pick": false,
    "spread_pick": "MIA",
-   "spread_edge_pts": 6.6,
+   "spread_edge_pts": 5.8,
    "vegas_miss": -0.29
   },
   {
@@ -1421,7 +1692,7 @@
    "open_line": null,
    "home_pts": 20,
    "away_pts": 21,
-   "model_margin": -0.2,
+   "model_margin": -0.5,
    "model_total": 40.6,
    "vegas_total": 41.5,
    "cats": {
@@ -1437,12 +1708,26 @@
    },
    "home_qb_out": false,
    "away_qb_out": false,
-   "qb_out_pts": 2.6,
-   "home_win_prob": 0.495,
+   "qb_out_pts": 0.0,
+   "starters": {
+    "home": {
+     "pts": 0.0,
+     "new": 0,
+     "name": "Geno Smith",
+     "out": 0
+    },
+    "away": {
+     "pts": 0.4,
+     "new": 0,
+     "name": "Kirk Cousins",
+     "out": 0
+    }
+   },
+   "home_win_prob": 0.486,
    "winner_pick": "MIN",
    "is_underdog_pick": false,
    "spread_pick": "NYJ",
-   "spread_edge_pts": 2.8,
+   "spread_edge_pts": 2.5,
    "vegas_miss": 0.8
   },
   {
@@ -1459,7 +1744,7 @@
    "open_line": null,
    "home_pts": 21,
    "away_pts": 23,
-   "model_margin": -1.9,
+   "model_margin": -1.5,
    "model_total": 44.3,
    "vegas_total": 41.5,
    "cats": {
@@ -1475,12 +1760,26 @@
    },
    "home_qb_out": false,
    "away_qb_out": false,
-   "qb_out_pts": 2.6,
-   "home_win_prob": 0.445,
+   "qb_out_pts": 0.0,
+   "starters": {
+    "home": {
+     "pts": 0.3,
+     "new": 0,
+     "name": "Baker Mayfield",
+     "out": 0
+    },
+    "away": {
+     "pts": 0.0,
+     "new": 0,
+     "name": "Matthew Stafford",
+     "out": 0
+    }
+   },
+   "home_win_prob": 0.457,
    "winner_pick": "LA",
    "is_underdog_pick": false,
    "spread_pick": "TB",
-   "spread_edge_pts": 1.6,
+   "spread_edge_pts": 2.0,
    "vegas_miss": -0.5
   },
   {
@@ -1495,9 +1794,9 @@
    "away_short": "PIT",
    "home_favored_by": -2.5,
    "open_line": null,
-   "home_pts": 20,
-   "away_pts": 22,
-   "model_margin": -1.5,
+   "home_pts": 22,
+   "away_pts": 20,
+   "model_margin": 1.2,
    "model_total": 41.9,
    "vegas_total": 41.5,
    "cats": {
@@ -1513,12 +1812,26 @@
    },
    "home_qb_out": false,
    "away_qb_out": false,
-   "qb_out_pts": 2.6,
-   "home_win_prob": 0.457,
-   "winner_pick": "PIT",
-   "is_underdog_pick": false,
+   "qb_out_pts": 0.0,
+   "starters": {
+    "home": {
+     "pts": 0.0,
+     "new": 0,
+     "name": "Cam Ward",
+     "out": 0
+    },
+    "away": {
+     "pts": -2.5,
+     "new": 1,
+     "name": "Will Howard",
+     "out": 0
+    }
+   },
+   "home_win_prob": 0.534,
+   "winner_pick": "TEN",
+   "is_underdog_pick": true,
    "spread_pick": "TEN",
-   "spread_edge_pts": 1.0,
+   "spread_edge_pts": 3.7,
    "vegas_miss": 1.0
   },
   {
@@ -1535,7 +1848,7 @@
    "open_line": null,
    "home_pts": 26,
    "away_pts": 27,
-   "model_margin": -0.4,
+   "model_margin": -0.7,
    "model_total": 52.0,
    "vegas_total": 45.5,
    "cats": {
@@ -1551,12 +1864,26 @@
    },
    "home_qb_out": false,
    "away_qb_out": false,
-   "qb_out_pts": 2.6,
-   "home_win_prob": 0.487,
+   "qb_out_pts": 0.0,
+   "starters": {
+    "home": {
+     "pts": -1.0,
+     "new": 0,
+     "name": "Kedon Slovis",
+     "out": 0
+    },
+    "away": {
+     "pts": -0.7,
+     "new": 0,
+     "name": "Fernando Mendoza",
+     "out": 0
+    }
+   },
+   "home_win_prob": 0.48,
    "winner_pick": "LV",
    "is_underdog_pick": false,
    "spread_pick": "ARI",
-   "spread_edge_pts": 2.6,
+   "spread_edge_pts": 2.3,
    "vegas_miss": 0.85
   },
   {
@@ -1571,9 +1898,9 @@
    "away_short": "DET",
    "home_favored_by": 3.5,
    "open_line": null,
-   "home_pts": 26,
+   "home_pts": 27,
    "away_pts": 24,
-   "model_margin": 2.5,
+   "model_margin": 2.9,
    "model_total": 50.2,
    "vegas_total": 52.5,
    "cats": {
@@ -1589,12 +1916,26 @@
    },
    "home_qb_out": false,
    "away_qb_out": false,
-   "qb_out_pts": 2.6,
-   "home_win_prob": 0.574,
+   "qb_out_pts": 0.0,
+   "starters": {
+    "home": {
+     "pts": 0.4,
+     "new": 0,
+     "name": "Caleb Williams",
+     "out": 0
+    },
+    "away": {
+     "pts": 0.0,
+     "new": 0,
+     "name": "Jared Goff",
+     "out": 0
+    }
+   },
+   "home_win_prob": 0.585,
    "winner_pick": "CHI",
    "is_underdog_pick": false,
    "spread_pick": "DET",
-   "spread_edge_pts": 1.0,
+   "spread_edge_pts": 0.6,
    "vegas_miss": -0.84
   },
   {
@@ -1610,8 +1951,8 @@
    "home_favored_by": 16.5,
    "open_line": null,
    "home_pts": 32,
-   "away_pts": 15,
-   "model_margin": 16.9,
+   "away_pts": 14,
+   "model_margin": 17.6,
    "model_total": 46.6,
    "vegas_total": 46.5,
    "cats": {
@@ -1627,12 +1968,26 @@
    },
    "home_qb_out": false,
    "away_qb_out": false,
-   "qb_out_pts": 2.6,
-   "home_win_prob": 0.893,
+   "qb_out_pts": 0.0,
+   "starters": {
+    "home": {
+     "pts": 0.6,
+     "new": 0,
+     "name": "Brock Purdy",
+     "out": 0
+    },
+    "away": {
+     "pts": -0.6,
+     "new": 0,
+     "name": "Joe Milton III",
+     "out": 0
+    }
+   },
+   "home_win_prob": 0.904,
    "winner_pick": "SF",
    "is_underdog_pick": false,
    "spread_pick": "SF",
-   "spread_edge_pts": 0.4,
+   "spread_edge_pts": 1.1,
    "vegas_miss": 1.42
   },
   {
@@ -1647,9 +2002,9 @@
    "away_short": "DEN",
    "home_favored_by": -3.0,
    "open_line": null,
-   "home_pts": 24,
-   "away_pts": 21,
-   "model_margin": 2.4,
+   "home_pts": 23,
+   "away_pts": 22,
+   "model_margin": 0.1,
    "model_total": 45.1,
    "vegas_total": 39.5,
    "cats": {
@@ -1665,12 +2020,26 @@
    },
    "home_qb_out": false,
    "away_qb_out": false,
-   "qb_out_pts": 2.6,
-   "home_win_prob": 0.57,
+   "qb_out_pts": 0.0,
+   "starters": {
+    "home": {
+     "pts": -2.3,
+     "new": 0,
+     "name": "Tommy DeVito",
+     "out": 0
+    },
+    "away": {
+     "pts": 0.0,
+     "new": 0,
+     "name": "Bo Nix",
+     "out": 0
+    }
+   },
+   "home_win_prob": 0.503,
    "winner_pick": "NE",
    "is_underdog_pick": true,
    "spread_pick": "NE",
-   "spread_edge_pts": 5.4,
+   "spread_edge_pts": 3.1,
    "vegas_miss": 0.14
   }
  ],
@@ -1813,15 +2182,15 @@
    "model": "NEW weights, EPA, opp-adjusted",
    "league": "nfl",
    "games": 4048,
-   "win_%": 63.7,
-   "spread_miss": 10.5,
+   "win_%": 64.2,
+   "spread_miss": 10.4,
    "total_miss": 11.0,
    "vegas_spread_miss": 10.1,
    "ATS_games": 3944,
-   "ATS_%": 49.1,
+   "ATS_%": 49.6,
    "luck_+/-": 1.6,
-   "ATS_%_3pt_edge": 49.9,
-   "3pt_edge_games": 1374,
+   "ATS_%_3pt_edge": 49.5,
+   "3pt_edge_games": 1311,
    "vegas_total_miss": 10.5,
    "over_under_%": 48.3
   },
@@ -1926,9 +2295,9 @@
   {
    "model": "NEW weights, EPA, opp-adjusted",
    "league": "nfl",
-   "dog_picks": 706,
-   "dog_won_%": 41.2,
-   "luck_+/-": 3.7,
+   "dog_picks": 666,
+   "dog_won_%": 41.9,
+   "luck_+/-": 3.8,
    "all_dogs_won_%": 33.2
   },
   {
