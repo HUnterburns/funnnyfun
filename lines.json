@@ -1,5 +1,5 @@
 {
-"updated_utc": "2026-12-28T20:36Z",
+"updated_utc": "2026-12-28T21:14Z",
 "games": {
 "cfb_401874299": {
 "kickoff_utc": "2026-12-31T00:30Z",
@@ -142,7 +142,7 @@
 "open_set": "2026-12-27",
 "live": -1.5,
 "dk": -1.5,
-"total": 65.5,
+"total": 66.5,
 "src": "DraftKings"
 },
 "cfb_401874431": {
@@ -176,8 +176,8 @@
 "kickoff_utc": "2026-12-28T22:00Z",
 "open": 4.5,
 "open_set": "2026-12-22",
-"live": 12.5,
-"dk": 12.5,
+"live": 13.5,
+"dk": 13.5,
 "total": 50.5,
 "src": "DraftKings"
 },
