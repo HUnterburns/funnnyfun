@@ -1,5 +1,5 @@
 {
-"updated_utc": "2026-12-28T00:51Z",
+"updated_utc": "2026-12-28T02:00Z",
 "games": {
 "cfb_401874299": {
 "kickoff_utc": "2026-12-31T00:30Z",
@@ -106,7 +106,7 @@
 "open_set": "2026-12-22",
 "live": -3.0,
 "dk": -3.0,
-"total": 44.5,
+"total": 43.5,
 "src": "DraftKings"
 },
 "cfb_401874424": {
@@ -239,10 +239,10 @@
 "kickoff_utc": "2027-01-03T18:00Z",
 "open": null,
 "open_set": null,
-"live": -15.5,
+"live": -14.5,
 "dk": -15.5,
 "total": 46.5,
-"src": "DraftKings"
+"src": "Kalshi"
 },
 "nfl_CAR_PIT": {
 "kickoff_utc": "2026-12-27T18:00Z",
@@ -285,9 +285,9 @@
 "open": null,
 "open_set": null,
 "live": 3.5,
-"dk": 3.5,
+"dk": 4.5,
 "total": 51.5,
-"src": "DraftKings"
+"src": "Kalshi"
 },
 "nfl_HOU_GB": {
 "kickoff_utc": "2027-01-05T01:15Z",
@@ -305,7 +305,7 @@
 "live": 6.0,
 "dk": 6.0,
 "total": 40.5,
-"src": "DraftKings"
+"src": "Kalshi"
 },
 "nfl_JAX_DAL": {
 "kickoff_utc": "2026-12-28T01:20Z",
@@ -320,7 +320,7 @@
 "kickoff_utc": "2027-01-03T01:00Z",
 "open": null,
 "open_set": null,
-"live": -8.5,
+"live": -8.0,
 "dk": -7.5,
 "total": 45.5,
 "src": "Kalshi"
@@ -332,15 +332,6 @@
 "live": -4.0,
 "dk": -4.5,
 "total": 42.5,
-"src": "Kalshi"
-},
-"nfl_LA_SEA": {
-"kickoff_utc": "2026-12-26T01:15Z",
-"open": 3.5,
-"open_set": "2026-12-22",
-"live": 4.0,
-"dk": 3.5,
-"total": 38.5,
 "src": "Kalshi"
 },
 "nfl_LA_TB": {
@@ -359,13 +350,13 @@
 "live": -5.5,
 "dk": -5.5,
 "total": 46.5,
-"src": "DraftKings"
+"src": "Kalshi"
 },
 "nfl_MIN_NYJ": {
 "kickoff_utc": "2027-01-03T18:00Z",
 "open": null,
 "open_set": null,
-"live": -5.0,
+"live": -4.0,
 "dk": -4.5,
 "total": 39.5,
 "src": "Kalshi"
@@ -386,13 +377,13 @@
 "live": -2.5,
 "dk": -2.5,
 "total": 44.5,
-"src": "DraftKings"
+"src": "Kalshi"
 },
 "nfl_NYG_DAL": {
 "kickoff_utc": "2027-01-03T18:00Z",
 "open": null,
 "open_set": null,
-"live": 2.5,
+"live": 3.0,
 "dk": 2.5,
 "total": 52.5,
 "src": "Kalshi"
@@ -410,25 +401,25 @@
 "kickoff_utc": "2027-01-03T21:25Z",
 "open": null,
 "open_set": null,
-"live": 17.5,
+"live": 17.0,
 "dk": 17.5,
-"total": 46.5,
-"src": "DraftKings"
+"total": 45.5,
+"src": "Kalshi"
 },
 "nfl_PIT_TEN": {
 "kickoff_utc": "2027-01-03T18:00Z",
 "open": null,
 "open_set": null,
-"live": -2.5,
-"dk": -2.5,
+"live": -1.0,
+"dk": -1.5,
 "total": 38.5,
-"src": "DraftKings"
+"src": "Kalshi"
 },
 "nfl_SEA_CAR": {
 "kickoff_utc": "2027-01-03T18:00Z",
 "open": null,
 "open_set": null,
-"live": -4.0,
+"live": -3.0,
 "dk": -3.5,
 "total": 46.5,
 "src": "Kalshi"
