@@ -1,5 +1,5 @@
 {
-"updated_utc": "2026-12-29T21:15Z",
+"updated_utc": "2026-12-29T22:07Z",
 "games": {
 "cfb_401874299": {
 "kickoff_utc": "2026-12-31T00:30Z",
@@ -79,7 +79,7 @@
 "open_set": "2026-12-27",
 "live": 5.5,
 "dk": 5.5,
-"total": 49.5,
+"total": 48.5,
 "src": "DraftKings"
 },
 "cfb_401874426": {
@@ -88,7 +88,7 @@
 "open_set": "2026-12-27",
 "live": 6.0,
 "dk": 6.0,
-"total": 59.5,
+"total": 60.5,
 "src": "DraftKings"
 },
 "cfb_401874427": {
@@ -104,8 +104,8 @@
 "kickoff_utc": "2026-12-30T20:00Z",
 "open": 3.5,
 "open_set": "2026-12-27",
-"live": 4.0,
-"dk": 4.0,
+"live": 3.0,
+"dk": 3.0,
 "total": 44.5,
 "src": "DraftKings"
 },
@@ -142,7 +142,7 @@
 "open_set": "2026-12-27",
 "live": -2.5,
 "dk": -2.5,
-"total": 37.5,
+"total": 38.5,
 "src": "DraftKings"
 },
 "cfb_401874433": {
@@ -177,7 +177,7 @@
 "open": 8.5,
 "open_set": "2026-12-29",
 "live": 10.5,
-"dk": 10.0,
+"dk": 10.5,
 "total": 51.5,
 "src": "Kalshi"
 },
@@ -248,7 +248,7 @@
 "kickoff_utc": "2027-01-03T18:00Z",
 "open": -3.5,
 "open_set": "2026-12-29",
-"live": -4.0,
+"live": -3.5,
 "dk": -3.5,
 "total": 40.5,
 "src": "Kalshi"
@@ -266,7 +266,7 @@
 "kickoff_utc": "2027-01-03T18:00Z",
 "open": -4.5,
 "open_set": "2026-12-29",
-"live": -4.5,
+"live": -4.0,
 "dk": -4.5,
 "total": 37.5,
 "src": "Kalshi"
@@ -325,22 +325,13 @@
 "total": 45.5,
 "src": "Kalshi"
 },
-"nfl_SF_KC": {
-"kickoff_utc": "2026-12-27T21:25Z",
-"open": -3.0,
-"open_set": "2026-12-22",
-"live": -1.5,
-"dk": -1.5,
-"total": 47.5,
-"src": "Kalshi"
-},
 "nfl_WAS_JAX": {
 "kickoff_utc": "2027-01-02T21:30Z",
 "open": 7.0,
 "open_set": "2026-12-29",
 "live": 6.5,
 "dk": 6.5,
-"total": 45.5,
+"total": 44.5,
 "src": "Kalshi"
 }
 }
