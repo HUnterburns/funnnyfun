@@ -1,5 +1,5 @@
 {
-"updated_utc": "2026-12-29T08:29Z",
+"updated_utc": "2026-12-29T10:22Z",
 "games": {
 "cfb_401874299": {
 "kickoff_utc": "2026-12-31T00:30Z",
@@ -183,8 +183,8 @@
 },
 "nfl_BAL_CIN": {
 "kickoff_utc": "2027-01-01T01:15Z",
-"open": null,
-"open_set": null,
+"open": 8.5,
+"open_set": "2026-12-29",
 "live": 9.0,
 "dk": 8.5,
 "total": 51.5,
@@ -192,8 +192,8 @@
 },
 "nfl_BUF_MIA": {
 "kickoff_utc": "2027-01-03T18:00Z",
-"open": null,
-"open_set": null,
+"open": -17.5,
+"open_set": "2026-12-29",
 "live": -17.0,
 "dk": -17.5,
 "total": 43.5,
@@ -219,8 +219,8 @@
 },
 "nfl_DEN_NE": {
 "kickoff_utc": "2027-01-04T01:20Z",
-"open": null,
-"open_set": null,
+"open": -3.0,
+"open_set": "2026-12-29",
 "live": -3.0,
 "dk": -3.0,
 "total": 38.5,
@@ -228,17 +228,17 @@
 },
 "nfl_DET_CHI": {
 "kickoff_utc": "2027-01-03T21:25Z",
-"open": null,
-"open_set": null,
-"live": 4.0,
+"open": 4.5,
+"open_set": "2026-12-29",
+"live": 4.5,
 "dk": 4.5,
 "total": 51.5,
 "src": "Kalshi"
 },
 "nfl_HOU_GB": {
 "kickoff_utc": "2027-01-05T01:15Z",
-"open": null,
-"open_set": null,
+"open": 3.5,
+"open_set": "2026-12-29",
 "live": 3.5,
 "dk": 3.5,
 "total": 43.5,
@@ -246,8 +246,8 @@
 },
 "nfl_IND_CLE": {
 "kickoff_utc": "2027-01-03T18:00Z",
-"open": null,
-"open_set": null,
+"open": 4.5,
+"open_set": "2026-12-29",
 "live": 5.0,
 "dk": 4.5,
 "total": 40.5,
@@ -264,8 +264,8 @@
 },
 "nfl_KC_LAC": {
 "kickoff_utc": "2027-01-03T01:00Z",
-"open": null,
-"open_set": null,
+"open": -7.0,
+"open_set": "2026-12-29",
 "live": -7.0,
 "dk": -7.0,
 "total": 43.5,
@@ -282,8 +282,8 @@
 },
 "nfl_LA_TB": {
 "kickoff_utc": "2027-01-03T18:00Z",
-"open": null,
-"open_set": null,
+"open": -3.5,
+"open_set": "2026-12-29",
 "live": -4.0,
 "dk": -3.5,
 "total": 40.5,
@@ -291,8 +291,8 @@
 },
 "nfl_LV_ARI": {
 "kickoff_utc": "2027-01-03T21:05Z",
-"open": null,
-"open_set": null,
+"open": -5.5,
+"open_set": "2026-12-29",
 "live": -5.5,
 "dk": -5.5,
 "total": 46.5,
@@ -300,8 +300,8 @@
 },
 "nfl_MIN_NYJ": {
 "kickoff_utc": "2027-01-03T18:00Z",
-"open": null,
-"open_set": null,
+"open": -4.5,
+"open_set": "2026-12-29",
 "live": -4.5,
 "dk": -4.5,
 "total": 37.5,
@@ -318,8 +318,8 @@
 },
 "nfl_NO_ATL": {
 "kickoff_utc": "2027-01-03T18:00Z",
-"open": null,
-"open_set": null,
+"open": -3.0,
+"open_set": "2026-12-29",
 "live": -3.0,
 "dk": -3.0,
 "total": 44.5,
@@ -327,8 +327,8 @@
 },
 "nfl_NYG_DAL": {
 "kickoff_utc": "2027-01-03T18:00Z",
-"open": null,
-"open_set": null,
+"open": 3.0,
+"open_set": "2026-12-29",
 "live": 3.0,
 "dk": 3.0,
 "total": 53.5,
@@ -345,8 +345,8 @@
 },
 "nfl_PHI_SF": {
 "kickoff_utc": "2027-01-03T21:25Z",
-"open": null,
-"open_set": null,
+"open": 17.5,
+"open_set": "2026-12-29",
 "live": 17.0,
 "dk": 17.5,
 "total": 41.5,
@@ -354,8 +354,8 @@
 },
 "nfl_PIT_TEN": {
 "kickoff_utc": "2027-01-03T18:00Z",
-"open": null,
-"open_set": null,
+"open": -1.5,
+"open_set": "2026-12-29",
 "live": -1.5,
 "dk": -1.5,
 "total": 37.5,
@@ -363,8 +363,8 @@
 },
 "nfl_SEA_CAR": {
 "kickoff_utc": "2027-01-03T18:00Z",
-"open": null,
-"open_set": null,
+"open": -3.0,
+"open_set": "2026-12-29",
 "live": -3.0,
 "dk": -3.0,
 "total": 45.5,
@@ -399,8 +399,8 @@
 },
 "nfl_WAS_JAX": {
 "kickoff_utc": "2027-01-02T21:30Z",
-"open": null,
-"open_set": null,
+"open": 7.0,
+"open_set": "2026-12-29",
 "live": 7.0,
 "dk": 7.0,
 "total": 45.5,
