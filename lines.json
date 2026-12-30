@@ -1,12 +1,12 @@
 {
-"updated_utc": "2026-12-30T22:15Z",
+"updated_utc": "2026-12-30T23:07Z",
 "games": {
 "cfb_401874299": {
 "kickoff_utc": "2026-12-31T00:30Z",
 "open": -1.5,
 "open_set": "2026-12-27",
-"live": -1.5,
-"dk": -1.5,
+"live": 1.5,
+"dk": 1.5,
 "total": 60.5,
 "src": "DraftKings"
 },
