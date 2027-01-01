@@ -201,6 +201,40 @@ def same_rule(h):
     return h
 
 
+def espn_finals(h):
+    """Home margin of college games that have kicked off but have no result yet, from ESPN's scoreboard.
+
+    College stats only refresh on some days (see SKIP_REFRESH at the top); this way picks still get graded
+    every morning. It makes no CollegeFootballData calls and only feeds the record, not the model.
+    """
+    kick = pd.to_datetime(h["kickoff_et"])
+    todo = h[(h["league"] == "college") & h["final_margin"].isna() & (kick <= NOW)]
+    out = {}
+    for day in sorted({k.strftime("%Y%m%d") for k in kick[todo.index]}):
+        for ev in (m.espn("scoreboard", {"dates": day, "groups": 80, "limit": 300}) or {}).get("events", []):
+            try:
+                row = todo[todo["game_id"] == "cfb_" + str(ev["id"])]
+                if row.empty or not ev["status"]["type"].get("completed"):
+                    continue
+                side = {c["homeAway"]: c for c in ev["competitions"][0]["competitors"]}
+                margin = float(side["home"]["score"]) - float(side["away"]["score"])
+                if side["home"]["team"].get("displayName") == row.iloc[0]["away"]:   # listed the other way round
+                    margin = -margin
+                out["cfb_" + str(ev["id"])] = margin
+            except (KeyError, TypeError, ValueError, IndexError) as e:
+                print("skipped result", ev.get("id"), repr(e)[:100])
+    print(f"ESPN results: {len(out)} of {len(todo)} college games that had none")
+    return out
+
+
+def warn_if_behind(h):
+    """A yellow warning on the GitHub run when a game is still ungraded 24 hours after kickoff."""
+    late = h[h["final_margin"].isna() & (pd.to_datetime(h["kickoff_et"]) < NOW - pd.Timedelta(hours=24))]
+    if len(late):
+        names = ", ".join(f"{r.away} at {r.home}" for r in late.head(5).itertuples())
+        print(f"::warning title=Results are behind::{len(late)} finished games have no result yet: {names}")
+
+
 def update_history(picks, data):
     """Picks can change until kickoff, then they are locked and graded."""
     cols = list(picks[0]) if picks else []
@@ -215,7 +249,10 @@ def update_history(picks, data):
     h = closing_line_value(same_rule(h), before)
     margin = (data[data["home_away"] == "home"].drop_duplicates("game_id")
               .set_index("game_id")["margin"])
-    h["final_margin"] = h["game_id"].map(margin)
+    saved = pd.to_numeric(h["final_margin"], errors="coerce") if "final_margin" in h else np.nan
+    h["final_margin"] = h["game_id"].map(margin).fillna(saved)
+    h["final_margin"] = h["final_margin"].fillna(h["game_id"].map(espn_finals(h)))
+    warn_if_behind(h)
     f, line = h["final_margin"], pd.to_numeric(h["open_line"], errors="coerce").fillna(
         pd.to_numeric(h["home_favored_by"], errors="coerce"))
     won = (h["winner_pick"] == h["home"]) == (f > 0)
