@@ -32,36 +32,36 @@ nfl,2026_16_JAX_DAL,16,2026-12-27 20:20,2026-12-28T01:20Z,DAL,JAX,DAL,JAX,-3.0,2
 college,cfb_401874423,1,2026-12-28 14:00,2026-12-28T19:00Z,Virginia Tech Hokies,Army Black Knights,VT,ARMY,-3.5,27,28,-0.2,53.3,43.5,0.496,Army Black Knights,False,Army Black Knights,2.7,-16.0,1.0,1.0,2.5,-0.64,,-6.5,
 college,cfb_401915453,1,2026-12-28 17:00,2026-12-28T22:00Z,Arizona Wildcats,Duke Blue Devils,ARIZ,DUKE,10.0,28,24,4.1,52.4,50.5,0.594,Arizona Wildcats,False,Duke Blue Devils,0.4,10.0,1.0,0.0,4.5,-0.99,,12.5,
 nfl,2026_16_NYG_DET,16,2026-12-28 20:15,2026-12-29T01:15Z,DET,NYG,DET,NYG,6.5,29,21,7.2,50.0,50.5,0.704,DET,False,DET,1.2,7.0,1.0,1.0,6.0,0.51,,7.0,
-college,cfb_401874424,1,2026-12-29 14:00,2026-12-29T19:00Z,South Carolina Gamecocks,East Carolina Pirates,SC,ECU,14.0,23,22,0.3,44.2,47.0,0.508,South Carolina Gamecocks,False,East Carolina Pirates,14.2,,,,14.5,0.6,East Carolina Pirates,14.0,1.0
-college,cfb_401874425,1,2026-12-29 17:30,2026-12-29T22:30Z,Clemson Tigers,Oklahoma State Cowboys,CLEM,OKST,3.0,23,34,-10.7,56.4,49.5,0.265,Oklahoma State Cowboys,True,Oklahoma State Cowboys,13.2,,,,2.5,-0.86,Oklahoma State Cowboys,5.5,0.0
-college,cfb_401874426,1,2026-12-29 21:00,2026-12-30T02:00Z,Oregon Ducks,Houston Cougars,ORE,HOU,4.0,31,27,4.3,57.4,60.0,0.6,Oregon Ducks,False,Oregon Ducks,1.3,,,,3.0,-0.13,Oregon Ducks,6.5,1.0
-college,cfb_401874427,1,2026-12-30 11:30,2026-12-30T16:30Z,Auburn Tigers,Louisville Cardinals,AUB,LOU,14.5,27,28,-0.5,55.0,50.5,0.489,Louisville Cardinals,True,Louisville Cardinals,8.0,,,,7.5,-0.56,Louisville Cardinals,14.5,0.0
-college,cfb_401874428,1,2026-12-30 15:00,2026-12-30T20:00Z,Kentucky Wildcats,Penn State Nittany Lions,UK,PSU,2.0,22,27,-4.4,49.1,43.0,0.397,Penn State Nittany Lions,True,Penn State Nittany Lions,7.9,,,,3.5,0.51,Penn State Nittany Lions,3.0,1.0
-college,cfb_401874299,1,2026-12-30 19:30,2026-12-31T00:30Z,Utah Utes,Miami Hurricanes,UTAH,MIA,-1.0,31,32,-0.5,62.1,63.5,0.487,Miami Hurricanes,False,Utah Utes,1.0,,,,-1.5,-0.14,Utah Utes,-1.5,
-college,cfb_401874429,1,2026-12-31 12:00,2026-12-31T17:00Z,Nebraska Cornhuskers,Florida Gators,NEB,FLA,-2.5,25,22,3.2,47.3,47.0,0.575,Nebraska Cornhuskers,True,Nebraska Cornhuskers,6.2,,,,-3.0,0.24,Nebraska Cornhuskers,,
-college,cfb_401874396,1,2026-12-31 14:00,2026-12-31T19:00Z,UCLA Bruins,SMU Mustangs,UCLA,SMU,10.5,27,25,2.1,51.6,48.5,0.549,UCLA Bruins,False,SMU Mustangs,4.4,,,,6.5,-0.15,SMU Mustangs,,
-college,cfb_401874430,1,2026-12-31 15:45,2026-12-31T20:45Z,Ole Miss Rebels,USC Trojans,MISS,USC,3.5,27,29,-2.4,55.6,69.0,0.444,USC Trojans,True,USC Trojans,0.9,,,,-1.5,-0.19,USC Trojans,,
-college,cfb_401874431,1,2026-12-31 19:30,2027-01-01T00:30Z,Missouri Tigers,Baylor Bears,MIZ,BAY,3.0,27,24,2.6,50.8,42.5,0.56,Missouri Tigers,False,Baylor Bears,0.4,,,,3.0,-0.55,Baylor Bears,,
-nfl,2026_17_BAL_CIN,17,2026-12-31 20:15,2027-01-01T01:15Z,CIN,BAL,CIN,BAL,11.5,28,22,5.6,49.7,51.5,0.66,CIN,False,BAL,2.9,,,,8.5,0.94,BAL,,
-college,cfb_401874320,1,2027-01-01 12:00,2027-01-01T17:00Z,Notre Dame Fighting Irish,Iowa Hawkeyes,ND,IOWA,10.0,28,19,8.5,46.6,43.5,0.691,Notre Dame Fighting Irish,False,Iowa Hawkeyes,1.5,,,,10.0,-0.08,Iowa Hawkeyes,,
+college,cfb_401874424,1,2026-12-29 14:00,2026-12-29T19:00Z,South Carolina Gamecocks,East Carolina Pirates,SC,ECU,14.0,23,22,0.3,44.2,47.0,0.508,South Carolina Gamecocks,False,East Carolina Pirates,14.2,8.0,1.0,1.0,14.5,0.6,East Carolina Pirates,14.0,1.0
+college,cfb_401874425,1,2026-12-29 17:30,2026-12-29T22:30Z,Clemson Tigers,Oklahoma State Cowboys,CLEM,OKST,3.0,23,34,-10.7,56.4,49.5,0.265,Oklahoma State Cowboys,True,Oklahoma State Cowboys,13.2,-23.0,1.0,1.0,2.5,-0.86,Oklahoma State Cowboys,5.5,0.0
+college,cfb_401874426,1,2026-12-29 21:00,2026-12-30T02:00Z,Oregon Ducks,Houston Cougars,ORE,HOU,4.0,31,27,4.3,57.4,60.0,0.6,Oregon Ducks,False,Oregon Ducks,1.3,22.0,1.0,1.0,3.0,-0.13,Oregon Ducks,6.5,1.0
+college,cfb_401874427,1,2026-12-30 11:30,2026-12-30T16:30Z,Auburn Tigers,Louisville Cardinals,AUB,LOU,14.5,27,28,-0.5,55.0,50.5,0.489,Louisville Cardinals,True,Louisville Cardinals,8.0,44.0,0.0,0.0,7.5,-0.56,Louisville Cardinals,14.5,0.0
+college,cfb_401874428,1,2026-12-30 15:00,2026-12-30T20:00Z,Kentucky Wildcats,Penn State Nittany Lions,UK,PSU,2.0,22,27,-4.4,49.1,43.0,0.397,Penn State Nittany Lions,True,Penn State Nittany Lions,7.9,-7.0,1.0,1.0,3.5,0.51,Penn State Nittany Lions,3.0,1.0
+college,cfb_401874299,1,2026-12-30 19:30,2026-12-31T00:30Z,Utah Utes,Miami Hurricanes,UTAH,MIA,-1.0,31,32,-0.5,62.1,63.5,0.487,Miami Hurricanes,False,Utah Utes,1.0,17.0,0.0,1.0,-1.5,-0.14,Utah Utes,-1.5,
+college,cfb_401874429,1,2026-12-31 12:00,2026-12-31T17:00Z,Nebraska Cornhuskers,Florida Gators,NEB,FLA,-2.5,25,22,3.2,47.3,47.0,0.575,Nebraska Cornhuskers,True,Nebraska Cornhuskers,6.2,4.0,1.0,1.0,-3.0,0.24,Nebraska Cornhuskers,-1.5,1.0
+college,cfb_401874396,1,2026-12-31 14:00,2026-12-31T19:00Z,UCLA Bruins,SMU Mustangs,UCLA,SMU,10.5,27,25,2.1,51.6,48.5,0.549,UCLA Bruins,False,SMU Mustangs,4.4,30.0,1.0,0.0,6.5,-0.15,SMU Mustangs,10.5,0.0
+college,cfb_401874430,1,2026-12-31 15:45,2026-12-31T20:45Z,Ole Miss Rebels,USC Trojans,MISS,USC,3.5,27,29,-2.4,55.6,69.0,0.444,USC Trojans,True,USC Trojans,0.9,11.0,0.0,0.0,-1.5,-0.19,USC Trojans,7.5,0.0
+college,cfb_401874431,1,2026-12-31 19:30,2027-01-01T00:30Z,Missouri Tigers,Baylor Bears,MIZ,BAY,3.0,27,24,2.6,50.8,42.5,0.56,Missouri Tigers,False,Baylor Bears,0.4,3.0,1.0,,3.0,-0.55,Baylor Bears,3.5,0.0
+nfl,2026_17_BAL_CIN,17,2026-12-31 20:15,2027-01-01T01:15Z,CIN,BAL,CIN,BAL,11.5,28,22,5.6,49.7,51.5,0.66,CIN,False,BAL,2.9,7.0,1.0,1.0,8.5,0.94,BAL,11.5,0.0
+college,cfb_401874320,1,2027-01-01 12:00,2027-01-01T17:00Z,Notre Dame Fighting Irish,Iowa Hawkeyes,ND,IOWA,10.5,28,19,8.5,46.6,44.5,0.691,Notre Dame Fighting Irish,False,Iowa Hawkeyes,1.5,,,,10.0,-0.1,Iowa Hawkeyes,,
 college,cfb_401874342,1,2027-01-01 16:00,2027-01-01T21:00Z,Georgia Bulldogs,BYU Cougars,UGA,BYU,17.5,31,21,10.2,52.8,49.5,0.726,Georgia Bulldogs,False,BYU Cougars,7.3,,,,17.5,0.11,BYU Cougars,,
 college,cfb_401874321,1,2027-01-01 20:00,2027-01-02T01:00Z,Wake Forest Demon Deacons,Texas Longhorns,WAKE,TEX,-3.5,30,23,7.4,53.0,43.5,0.668,Wake Forest Demon Deacons,True,Wake Forest Demon Deacons,10.4,,,,-3.0,0.37,Wake Forest Demon Deacons,,
-college,cfb_401874432,1,2027-01-02 12:00,2027-01-02T17:00Z,Wisconsin Badgers,Oklahoma Sooners,WIS,OU,-2.5,20,22,-1.5,42.2,38.5,0.466,Oklahoma Sooners,False,Wisconsin Badgers,1.5,,,,-3.0,0.55,Wisconsin Badgers,,
-college,cfb_401874433,1,2027-01-02 15:30,2027-01-02T20:30Z,Louisiana Tech Bulldogs,Memphis Tigers,LT,MEM,-10.5,31,32,-0.8,63.4,55.5,0.482,Memphis Tigers,False,Louisiana Tech Bulldogs,7.7,,,,-8.5,0.55,Louisiana Tech Bulldogs,,
-nfl,2026_17_WAS_JAX,17,2027-01-02 16:30,2027-01-02T21:30Z,JAX,WAS,JAX,WAS,6.5,25,17,8.0,42.5,43.5,0.723,JAX,False,JAX,1.0,,,,7.0,-0.5,JAX,,
-college,cfb_401923399,1,2027-01-02 16:30,2027-01-02T21:30Z,North Dakota State Bison,Ohio Bobcats,NDSU,OHIO,10.0,29,22,6.5,51.0,44.5,0.648,North Dakota State Bison,False,Ohio Bobcats,3.5,,,,10.0,0.03,Ohio Bobcats,,
-college,cfb_401874395,1,2027-01-02 19:30,2027-01-03T00:30Z,LSU Tigers,Iowa State Cyclones,LSU,ISU,7.0,31,22,9.1,53.5,52.5,0.704,LSU Tigers,False,LSU Tigers,2.1,,,,7.0,0.14,LSU Tigers,,
-nfl,2026_17_KC_LAC,17,2027-01-02 20:00,2027-01-03T01:00Z,LAC,KC,LAC,KC,-7.5,18,25,-7.1,42.3,43.5,0.299,KC,False,KC,0.1,,,,-7.0,-1.37,KC,,
-nfl,2026_17_BUF_MIA,17,2027-01-03 13:00,2027-01-03T18:00Z,MIA,BUF,MIA,BUF,-15.5,19,29,-10.1,48.6,43.5,0.227,BUF,False,MIA,7.4,,,,-17.5,-0.45,MIA,,
-nfl,2026_17_IND_CLE,17,2027-01-03 13:00,2027-01-03T18:00Z,CLE,IND,CLE,IND,6.0,24,19,5.4,43.1,41.5,0.657,CLE,False,CLE,0.9,,,,4.5,0.8,CLE,,
-nfl,2026_17_LA_TB,17,2027-01-03 13:00,2027-01-03T18:00Z,TB,LA,TB,LA,-3.5,22,21,0.5,43.1,40.5,0.515,TB,True,TB,4.0,,,,-3.5,-0.65,TB,,
-nfl,2026_17_MIN_NYJ,17,2027-01-03 13:00,2027-01-03T18:00Z,NYJ,MIN,NYJ,MIN,-4.5,21,19,2.1,39.6,38.5,0.561,NYJ,True,NYJ,6.6,,,,-4.5,0.5,NYJ,,
-nfl,2026_17_NO_ATL,17,2027-01-03 13:00,2027-01-03T18:00Z,ATL,NO,ATL,NO,-2.5,23,25,-2.2,48.0,45.5,0.435,NO,False,ATL,0.8,,,,-3.0,0.83,ATL,,
-nfl,2026_17_NYG_DAL,17,2027-01-03 13:00,2027-01-03T18:00Z,DAL,NYG,DAL,NYG,3.0,26,25,1.3,51.0,53.5,0.537,DAL,False,NYG,1.7,,,,3.0,0.34,NYG,,
-nfl,2026_17_PIT_TEN,17,2027-01-03 13:00,2027-01-03T18:00Z,TEN,PIT,TEN,PIT,-2.5,22,18,4.0,39.3,38.5,0.616,TEN,True,TEN,5.5,,,,-1.5,0.78,TEN,,
-nfl,2026_17_SEA_CAR,17,2027-01-03 13:00,2027-01-03T18:00Z,CAR,SEA,CAR,SEA,-3.5,23,24,-1.2,47.7,45.5,0.464,SEA,False,CAR,1.8,,,,-3.0,0.21,CAR,,
-nfl,2026_17_LV_ARI,17,2027-01-03 16:05,2027-01-03T21:05Z,ARI,LV,ARI,LV,-6.0,24,27,-3.3,50.7,46.5,0.403,LV,False,ARI,2.2,,,,-5.5,0.49,ARI,,
-nfl,2026_17_DET_CHI,17,2027-01-03 16:25,2027-01-03T21:25Z,CHI,DET,CHI,DET,5.5,25,22,2.7,47.6,50.5,0.579,CHI,False,DET,1.8,,,,4.5,0.01,DET,,
-nfl,2026_17_PHI_SF,17,2027-01-03 16:25,2027-01-03T21:25Z,SF,PHI,SF,PHI,16.5,31,14,17.1,45.8,41.5,0.898,SF,False,PHI,0.4,,,,17.5,1.28,PHI,,
-nfl,2026_17_DEN_NE,17,2027-01-03 20:20,2027-01-04T01:20Z,NE,DEN,NE,DEN,-2.5,21,24,-3.3,44.3,38.5,0.403,DEN,False,DEN,0.3,,,,-3.0,-0.33,DEN,,
-nfl,2026_17_HOU_GB,17,2027-01-04 20:15,2027-01-05T01:15Z,GB,HOU,GB,HOU,3.5,24,19,5.3,43.5,41.5,0.652,GB,False,GB,1.8,,,,3.5,1.12,GB,,
+college,cfb_401874432,1,2027-01-02 12:00,2027-01-02T17:00Z,Wisconsin Badgers,Oklahoma Sooners,WIS,OU,-2.0,20,22,-1.5,42.2,38.5,0.466,Oklahoma Sooners,False,Wisconsin Badgers,1.5,,,,-3.0,0.53,Wisconsin Badgers,,
+college,cfb_401874433,1,2027-01-02 15:30,2027-01-02T20:30Z,Louisiana Tech Bulldogs,Memphis Tigers,LT,MEM,-11.0,31,32,-0.8,63.4,55.0,0.482,Memphis Tigers,False,Louisiana Tech Bulldogs,7.7,,,,-8.5,0.57,Louisiana Tech Bulldogs,,
+nfl,2026_17_WAS_JAX,17,2027-01-02 16:30,2027-01-02T21:30Z,JAX,WAS,JAX,WAS,6.5,25,17,8.0,42.5,43.5,0.722,JAX,False,JAX,1.0,,,,7.0,-0.53,JAX,,
+college,cfb_401923399,1,2027-01-02 16:30,2027-01-02T21:30Z,North Dakota State Bison,Ohio Bobcats,NDSU,OHIO,10.0,29,22,6.5,51.0,44.0,0.648,North Dakota State Bison,False,Ohio Bobcats,3.5,,,,10.0,0.03,Ohio Bobcats,,
+college,cfb_401874395,1,2027-01-02 19:30,2027-01-03T00:30Z,LSU Tigers,Iowa State Cyclones,LSU,ISU,7.0,31,22,9.1,53.5,53.0,0.704,LSU Tigers,False,LSU Tigers,2.1,,,,7.0,0.14,LSU Tigers,,
+nfl,2026_17_KC_LAC,17,2027-01-02 20:00,2027-01-03T01:00Z,LAC,KC,LAC,KC,-7.5,18,25,-7.1,42.4,43.5,0.3,KC,False,KC,0.1,,,,-7.0,-1.38,KC,,
+nfl,2026_17_BUF_MIA,17,2027-01-03 13:00,2027-01-03T18:00Z,MIA,BUF,MIA,BUF,-16.5,19,29,-10.0,48.6,44.5,0.228,BUF,False,MIA,7.5,,,,-17.5,-0.45,MIA,,
+nfl,2026_17_IND_CLE,17,2027-01-03 13:00,2027-01-03T18:00Z,CLE,IND,CLE,IND,6.5,24,19,5.4,43.1,41.5,0.656,CLE,False,CLE,0.9,,,,4.5,0.79,CLE,,
+nfl,2026_17_LA_TB,17,2027-01-03 13:00,2027-01-03T18:00Z,TB,LA,TB,LA,-3.5,22,21,0.5,43.1,40.5,0.515,TB,True,TB,4.0,,,,-3.5,-0.66,TB,,
+nfl,2026_17_MIN_NYJ,17,2027-01-03 13:00,2027-01-03T18:00Z,NYJ,MIN,NYJ,MIN,-3.5,21,19,2.0,39.6,38.5,0.56,NYJ,True,NYJ,6.5,,,,-4.5,0.51,NYJ,,
+nfl,2026_17_NO_ATL,17,2027-01-03 13:00,2027-01-03T18:00Z,ATL,NO,ATL,NO,-2.5,23,25,-2.2,48.0,45.5,0.436,NO,False,ATL,0.8,,,,-3.0,0.82,ATL,,
+nfl,2026_17_NYG_DAL,17,2027-01-03 13:00,2027-01-03T18:00Z,DAL,NYG,DAL,NYG,3.0,26,25,1.2,51.0,53.5,0.537,DAL,False,NYG,1.8,,,,3.0,0.34,NYG,,
+nfl,2026_17_PIT_TEN,17,2027-01-03 13:00,2027-01-03T18:00Z,TEN,PIT,TEN,PIT,-2.5,22,18,4.0,39.3,38.5,0.615,TEN,True,TEN,5.5,,,,-1.5,0.79,TEN,,
+nfl,2026_17_SEA_CAR,17,2027-01-03 13:00,2027-01-03T18:00Z,CAR,SEA,CAR,SEA,-3.5,23,24,-1.2,47.7,45.5,0.465,SEA,False,CAR,1.8,,,,-3.0,0.23,CAR,,
+nfl,2026_17_LV_ARI,17,2027-01-03 16:05,2027-01-03T21:05Z,ARI,LV,ARI,LV,-4.5,24,27,-3.4,50.7,46.5,0.402,LV,False,ARI,2.1,,,,-5.5,0.45,ARI,,
+nfl,2026_17_DET_CHI,17,2027-01-03 16:25,2027-01-03T21:25Z,CHI,DET,CHI,DET,5.5,25,22,2.7,47.6,49.5,0.579,CHI,False,DET,1.8,,,,4.5,-0.0,DET,,
+nfl,2026_17_PHI_SF,17,2027-01-03 16:25,2027-01-03T21:25Z,SF,PHI,SF,PHI,15.5,31,14,17.0,45.8,38.5,0.897,SF,False,PHI,0.5,,,,17.5,1.3,PHI,,
+nfl,2026_17_DEN_NE,17,2027-01-03 20:20,2027-01-04T01:20Z,NE,DEN,NE,DEN,-2.5,21,24,-3.3,44.3,38.5,0.404,DEN,False,DEN,0.3,,,,-3.0,-0.34,DEN,,
+nfl,2026_17_HOU_GB,17,2027-01-04 20:15,2027-01-05T01:15Z,GB,HOU,GB,HOU,3.5,24,19,5.2,43.5,40.5,0.651,GB,False,GB,1.7,,,,3.5,1.16,GB,,
