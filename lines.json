@@ -1,5 +1,5 @@
 {
-"updated_utc": "2027-01-01T22:04Z",
+"updated_utc": "2027-01-01T22:36Z",
 "games": {
 "cfb_401874299": {
 "kickoff_utc": "2026-12-31T00:30Z",
@@ -106,7 +106,7 @@
 "open_set": "2026-12-27",
 "live": 10.0,
 "dk": 10.0,
-"total": 44.5,
+"total": 43.5,
 "src": "DraftKings"
 },
 "nfl_BAL_CIN": {
