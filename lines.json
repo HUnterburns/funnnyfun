@@ -1,5 +1,5 @@
 {
-"updated_utc": "2027-01-01T10:20Z",
+"updated_utc": "2027-01-01T11:15Z",
 "games": {
 "cfb_401874299": {
 "kickoff_utc": "2026-12-31T00:30Z",
@@ -176,7 +176,7 @@
 "kickoff_utc": "2027-01-03T18:00Z",
 "open": 4.5,
 "open_set": "2026-12-29",
-"live": 7.0,
+"live": 6.5,
 "dk": 6.5,
 "total": 41.5,
 "src": "Kalshi"
@@ -187,7 +187,7 @@
 "open_set": "2026-12-29",
 "live": -7.5,
 "dk": -7.5,
-"total": 44.5,
+"total": 43.5,
 "src": "Kalshi"
 },
 "nfl_LA_TB": {
