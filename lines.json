@@ -1,5 +1,5 @@
 {
-"updated_utc": "2027-01-01T20:33Z",
+"updated_utc": "2027-01-01T22:04Z",
 "games": {
 "cfb_401874299": {
 "kickoff_utc": "2026-12-31T00:30Z",
@@ -141,7 +141,7 @@
 "open": 4.5,
 "open_set": "2026-12-29",
 "live": 5.5,
-"dk": 6.0,
+"dk": 5.5,
 "total": 49.5,
 "src": "Kalshi"
 },
@@ -194,7 +194,7 @@
 "kickoff_utc": "2027-01-03T18:00Z",
 "open": -4.5,
 "open_set": "2026-12-29",
-"live": -4.0,
+"live": -3.5,
 "dk": -3.5,
 "total": 38.5,
 "src": "Kalshi"
