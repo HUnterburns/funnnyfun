@@ -1,5 +1,5 @@
 {
-"updated_utc": "2027-01-01T04:55Z",
+"updated_utc": "2027-01-01T05:53Z",
 "games": {
 "cfb_401874299": {
 "kickoff_utc": "2026-12-31T00:30Z",
@@ -16,7 +16,7 @@
 "open_set": "2026-12-27",
 "live": 10.5,
 "dk": 10.5,
-"total": 43.5,
+"total": 44.5,
 "src": "DraftKings"
 },
 "cfb_401874321": {
@@ -176,7 +176,7 @@
 "kickoff_utc": "2027-01-03T18:00Z",
 "open": 4.5,
 "open_set": "2026-12-29",
-"live": 6.5,
+"live": 7.0,
 "dk": 6.5,
 "total": 41.5,
 "src": "Kalshi"
@@ -203,7 +203,7 @@
 "kickoff_utc": "2027-01-03T21:05Z",
 "open": -5.5,
 "open_set": "2026-12-29",
-"live": -5.0,
+"live": -4.5,
 "dk": -4.5,
 "total": 46.5,
 "src": "Kalshi"
@@ -249,7 +249,7 @@
 "open": -1.5,
 "open_set": "2026-12-29",
 "live": -2.5,
-"dk": -3.0,
+"dk": -2.5,
 "total": 38.5,
 "src": "Kalshi"
 },
@@ -257,7 +257,7 @@
 "kickoff_utc": "2027-01-03T18:00Z",
 "open": -3.0,
 "open_set": "2026-12-29",
-"live": -3.5,
+"live": -4.0,
 "dk": -3.5,
 "total": 45.5,
 "src": "Kalshi"
