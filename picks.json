@@ -1,5 +1,5 @@
 {
- "updated_et": "2027-01-01 03:00",
+ "updated_et": "2027-01-01 06:57",
  "picks": [
   {
    "league": "college",
@@ -128,7 +128,7 @@
    "away": "Oklahoma Sooners",
    "home_short": "WIS",
    "away_short": "OU",
-   "home_favored_by": -2.0,
+   "home_favored_by": -1.5,
    "open_line": -3.0,
    "home_pts": 20,
    "away_pts": 22,
@@ -155,7 +155,7 @@
    "is_underdog_pick": false,
    "spread_pick": "Wisconsin Badgers",
    "spread_edge_pts": 1.5,
-   "vegas_miss": 0.53
+   "vegas_miss": 0.51
   },
   {
    "league": "college",

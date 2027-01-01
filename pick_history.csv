@@ -46,7 +46,7 @@ nfl,2026_17_BAL_CIN,17,2026-12-31 20:15,2027-01-01T01:15Z,CIN,BAL,CIN,BAL,11.5,2
 college,cfb_401874320,1,2027-01-01 12:00,2027-01-01T17:00Z,Notre Dame Fighting Irish,Iowa Hawkeyes,ND,IOWA,10.5,28,19,8.5,46.6,44.5,0.691,Notre Dame Fighting Irish,False,Iowa Hawkeyes,1.5,,,,10.0,-0.1,Iowa Hawkeyes,,
 college,cfb_401874342,1,2027-01-01 16:00,2027-01-01T21:00Z,Georgia Bulldogs,BYU Cougars,UGA,BYU,17.5,31,21,10.2,52.8,49.5,0.726,Georgia Bulldogs,False,BYU Cougars,7.3,,,,17.5,0.11,BYU Cougars,,
 college,cfb_401874321,1,2027-01-01 20:00,2027-01-02T01:00Z,Wake Forest Demon Deacons,Texas Longhorns,WAKE,TEX,-3.5,30,23,7.4,53.0,43.5,0.668,Wake Forest Demon Deacons,True,Wake Forest Demon Deacons,10.4,,,,-3.0,0.37,Wake Forest Demon Deacons,,
-college,cfb_401874432,1,2027-01-02 12:00,2027-01-02T17:00Z,Wisconsin Badgers,Oklahoma Sooners,WIS,OU,-2.0,20,22,-1.5,42.2,38.5,0.466,Oklahoma Sooners,False,Wisconsin Badgers,1.5,,,,-3.0,0.53,Wisconsin Badgers,,
+college,cfb_401874432,1,2027-01-02 12:00,2027-01-02T17:00Z,Wisconsin Badgers,Oklahoma Sooners,WIS,OU,-1.5,20,22,-1.5,42.2,38.5,0.466,Oklahoma Sooners,False,Wisconsin Badgers,1.5,,,,-3.0,0.51,Wisconsin Badgers,,
 college,cfb_401874433,1,2027-01-02 15:30,2027-01-02T20:30Z,Louisiana Tech Bulldogs,Memphis Tigers,LT,MEM,-11.0,31,32,-0.8,63.4,55.0,0.482,Memphis Tigers,False,Louisiana Tech Bulldogs,7.7,,,,-8.5,0.57,Louisiana Tech Bulldogs,,
 nfl,2026_17_WAS_JAX,17,2027-01-02 16:30,2027-01-02T21:30Z,JAX,WAS,JAX,WAS,6.5,25,17,8.0,42.5,43.5,0.722,JAX,False,JAX,1.0,,,,7.0,-0.53,JAX,,
 college,cfb_401923399,1,2027-01-02 16:30,2027-01-02T21:30Z,North Dakota State Bison,Ohio Bobcats,NDSU,OHIO,10.0,29,22,6.5,51.0,44.0,0.648,North Dakota State Bison,False,Ohio Bobcats,3.5,,,,10.0,0.03,Ohio Bobcats,,
