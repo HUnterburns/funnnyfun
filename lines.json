@@ -1,5 +1,5 @@
 {
-"updated_utc": "2027-01-02T04:42Z",
+"updated_utc": "2027-01-02T05:38Z",
 "games": {
 "cfb_401874320": {
 "kickoff_utc": "2027-01-01T17:00Z",
@@ -100,6 +100,15 @@
 "total": 43.5,
 "src": "DraftKings"
 },
+"nfl_ATL_CAR": {
+"kickoff_utc": "2027-01-10T05:00Z",
+"open": null,
+"open_set": null,
+"live": null,
+"dk": null,
+"total": null,
+"src": null
+},
 "nfl_BAL_CIN": {
 "kickoff_utc": "2027-01-01T01:15Z",
 "open": 8.5,
@@ -117,6 +126,33 @@
 "dk": -15.5,
 "total": 44.5,
 "src": "Kalshi"
+},
+"nfl_CHI_MIN": {
+"kickoff_utc": "2027-01-10T05:00Z",
+"open": null,
+"open_set": null,
+"live": null,
+"dk": null,
+"total": null,
+"src": null
+},
+"nfl_CLE_CIN": {
+"kickoff_utc": "2027-01-10T05:00Z",
+"open": null,
+"open_set": null,
+"live": null,
+"dk": null,
+"total": null,
+"src": null
+},
+"nfl_DAL_WAS": {
+"kickoff_utc": "2027-01-10T05:00Z",
+"open": null,
+"open_set": null,
+"live": null,
+"dk": null,
+"total": null,
+"src": null
 },
 "nfl_DEN_NE": {
 "kickoff_utc": "2027-01-04T01:20Z",
@@ -136,6 +172,15 @@
 "total": 49.5,
 "src": "Kalshi"
 },
+"nfl_DET_GB": {
+"kickoff_utc": "2027-01-10T05:00Z",
+"open": null,
+"open_set": null,
+"live": null,
+"dk": null,
+"total": null,
+"src": null
+},
 "nfl_HOU_GB": {
 "kickoff_utc": "2027-01-05T01:15Z",
 "open": 3.5,
@@ -154,6 +199,15 @@
 "total": 41.5,
 "src": "Kalshi"
 },
+"nfl_JAX_IND": {
+"kickoff_utc": "2027-01-10T05:00Z",
+"open": null,
+"open_set": null,
+"live": null,
+"dk": null,
+"total": null,
+"src": null
+},
 "nfl_KC_LAC": {
 "kickoff_utc": "2027-01-03T01:00Z",
 "open": -7.0,
@@ -162,6 +216,15 @@
 "dk": -7.0,
 "total": 43.5,
 "src": "Kalshi"
+},
+"nfl_LAC_DEN": {
+"kickoff_utc": "2027-01-10T05:00Z",
+"open": null,
+"open_set": null,
+"live": null,
+"dk": null,
+"total": null,
+"src": null
 },
 "nfl_LA_TB": {
 "kickoff_utc": "2027-01-03T18:00Z",
@@ -180,6 +243,24 @@
 "dk": -4.5,
 "total": 46.5,
 "src": "Kalshi"
+},
+"nfl_LV_KC": {
+"kickoff_utc": "2027-01-10T05:00Z",
+"open": null,
+"open_set": null,
+"live": null,
+"dk": null,
+"total": null,
+"src": null
+},
+"nfl_MIA_NE": {
+"kickoff_utc": "2027-01-10T05:00Z",
+"open": null,
+"open_set": null,
+"live": null,
+"dk": null,
+"total": null,
+"src": null
 },
 "nfl_MIN_NYJ": {
 "kickoff_utc": "2027-01-03T18:00Z",
@@ -208,6 +289,24 @@
 "total": 53.5,
 "src": "Kalshi"
 },
+"nfl_NYJ_BUF": {
+"kickoff_utc": "2027-01-10T05:00Z",
+"open": null,
+"open_set": null,
+"live": null,
+"dk": null,
+"total": null,
+"src": null
+},
+"nfl_PHI_NYG": {
+"kickoff_utc": "2027-01-10T05:00Z",
+"open": null,
+"open_set": null,
+"live": null,
+"dk": null,
+"total": null,
+"src": null
+},
 "nfl_PHI_SF": {
 "kickoff_utc": "2027-01-03T21:25Z",
 "open": 17.5,
@@ -216,6 +315,15 @@
 "dk": 15.5,
 "total": 38.5,
 "src": "Kalshi"
+},
+"nfl_PIT_BAL": {
+"kickoff_utc": "2027-01-10T05:00Z",
+"open": null,
+"open_set": null,
+"live": null,
+"dk": null,
+"total": null,
+"src": null
 },
 "nfl_PIT_TEN": {
 "kickoff_utc": "2027-01-03T18:00Z",
@@ -234,6 +342,42 @@
 "dk": -3.5,
 "total": 45.5,
 "src": "Kalshi"
+},
+"nfl_SEA_LA": {
+"kickoff_utc": "2027-01-10T05:00Z",
+"open": null,
+"open_set": null,
+"live": null,
+"dk": null,
+"total": null,
+"src": null
+},
+"nfl_SF_ARI": {
+"kickoff_utc": "2027-01-10T05:00Z",
+"open": null,
+"open_set": null,
+"live": null,
+"dk": null,
+"total": null,
+"src": null
+},
+"nfl_TB_NO": {
+"kickoff_utc": "2027-01-10T05:00Z",
+"open": null,
+"open_set": null,
+"live": null,
+"dk": null,
+"total": null,
+"src": null
+},
+"nfl_TEN_HOU": {
+"kickoff_utc": "2027-01-10T05:00Z",
+"open": null,
+"open_set": null,
+"live": null,
+"dk": null,
+"total": null,
+"src": null
 },
 "nfl_WAS_JAX": {
 "kickoff_utc": "2027-01-02T21:30Z",
