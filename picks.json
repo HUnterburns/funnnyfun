@@ -1,123 +1,6 @@
 {
- "updated_et": "2027-01-01 06:57",
+ "updated_et": "2027-01-02 06:49",
  "picks": [
-  {
-   "league": "college",
-   "game_id": "cfb_401874320",
-   "week": 1,
-   "kickoff_et": "2027-01-01 12:00",
-   "kickoff_utc": "2027-01-01T17:00Z",
-   "home": "Notre Dame Fighting Irish",
-   "away": "Iowa Hawkeyes",
-   "home_short": "ND",
-   "away_short": "IOWA",
-   "home_favored_by": 10.5,
-   "open_line": 10.0,
-   "home_pts": 28,
-   "away_pts": 19,
-   "model_margin": 8.5,
-   "model_total": 46.6,
-   "vegas_total": 44.5,
-   "cats": {
-    "pass_def": 0.87,
-    "run_def": -0.9,
-    "run_off": 0.92,
-    "pass_off": 0.94,
-    "primetime": 0.0,
-    "point_diff": 0.53,
-    "record": 0.27,
-    "sor": 0.32,
-    "qb": 1.2
-   },
-   "home_qb_out": false,
-   "away_qb_out": false,
-   "qb_out_pts": 0.0,
-   "starters": {},
-   "home_win_prob": 0.691,
-   "winner_pick": "Notre Dame Fighting Irish",
-   "is_underdog_pick": false,
-   "spread_pick": "Iowa Hawkeyes",
-   "spread_edge_pts": 1.5,
-   "vegas_miss": -0.1
-  },
-  {
-   "league": "college",
-   "game_id": "cfb_401874342",
-   "week": 1,
-   "kickoff_et": "2027-01-01 16:00",
-   "kickoff_utc": "2027-01-01T21:00Z",
-   "home": "Georgia Bulldogs",
-   "away": "BYU Cougars",
-   "home_short": "UGA",
-   "away_short": "BYU",
-   "home_favored_by": 17.5,
-   "open_line": 17.5,
-   "home_pts": 31,
-   "away_pts": 21,
-   "model_margin": 10.2,
-   "model_total": 52.8,
-   "vegas_total": 49.5,
-   "cats": {
-    "pass_def": 0.01,
-    "run_def": 0.64,
-    "run_off": 0.24,
-    "pass_off": 1.4,
-    "primetime": 0.0,
-    "point_diff": 0.75,
-    "record": 0.29,
-    "sor": 0.18,
-    "qb": 1.45
-   },
-   "home_qb_out": false,
-   "away_qb_out": false,
-   "qb_out_pts": 0.0,
-   "starters": {},
-   "home_win_prob": 0.726,
-   "winner_pick": "Georgia Bulldogs",
-   "is_underdog_pick": false,
-   "spread_pick": "BYU Cougars",
-   "spread_edge_pts": 7.3,
-   "vegas_miss": 0.11
-  },
-  {
-   "league": "college",
-   "game_id": "cfb_401874321",
-   "week": 1,
-   "kickoff_et": "2027-01-01 20:00",
-   "kickoff_utc": "2027-01-02T01:00Z",
-   "home": "Wake Forest Demon Deacons",
-   "away": "Texas Longhorns",
-   "home_short": "WAKE",
-   "away_short": "TEX",
-   "home_favored_by": -3.5,
-   "open_line": -3.0,
-   "home_pts": 30,
-   "away_pts": 23,
-   "model_margin": 7.4,
-   "model_total": 53.0,
-   "vegas_total": 43.5,
-   "cats": {
-    "pass_def": 0.06,
-    "run_def": -0.74,
-    "run_off": 1.45,
-    "pass_off": 1.22,
-    "primetime": -1.35,
-    "point_diff": 0.27,
-    "record": 0.52,
-    "sor": -0.09,
-    "qb": 1.49
-   },
-   "home_qb_out": false,
-   "away_qb_out": false,
-   "qb_out_pts": 0.0,
-   "starters": {},
-   "home_win_prob": 0.668,
-   "winner_pick": "Wake Forest Demon Deacons",
-   "is_underdog_pick": true,
-   "spread_pick": "Wake Forest Demon Deacons",
-   "spread_edge_pts": 10.4,
-   "vegas_miss": 0.37
-  },
   {
    "league": "college",
    "game_id": "cfb_401874432",
@@ -136,53 +19,53 @@
    "model_total": 42.2,
    "vegas_total": 38.5,
    "cats": {
-    "pass_def": -0.08,
-    "run_def": -0.4,
-    "run_off": 0.33,
-    "pass_off": -0.34,
+    "pass_def": -0.12,
+    "run_def": -0.39,
+    "run_off": 0.34,
+    "pass_off": -0.35,
     "primetime": 0.0,
     "point_diff": 0.0,
     "record": 0.0,
-    "sor": -0.33,
+    "sor": -0.35,
     "qb": -0.03
    },
    "home_qb_out": false,
    "away_qb_out": false,
    "qb_out_pts": 0.0,
    "starters": {},
-   "home_win_prob": 0.466,
+   "home_win_prob": 0.464,
    "winner_pick": "Oklahoma Sooners",
    "is_underdog_pick": false,
    "spread_pick": "Wisconsin Badgers",
    "spread_edge_pts": 1.5,
-   "vegas_miss": 0.51
+   "vegas_miss": 0.53
   },
   {
    "league": "college",
    "game_id": "cfb_401874433",
    "week": 1,
-   "kickoff_et": "2027-01-02 15:30",
-   "kickoff_utc": "2027-01-02T20:30Z",
+   "kickoff_et": "2027-01-02 16:00",
+   "kickoff_utc": "2027-01-02T21:00Z",
    "home": "Louisiana Tech Bulldogs",
    "away": "Memphis Tigers",
    "home_short": "LT",
    "away_short": "MEM",
-   "home_favored_by": -11.0,
+   "home_favored_by": -14.0,
    "open_line": -8.5,
    "home_pts": 31,
    "away_pts": 32,
    "model_margin": -0.8,
    "model_total": 63.4,
-   "vegas_total": 55.0,
+   "vegas_total": 54.5,
    "cats": {
     "pass_def": -0.51,
-    "run_def": 1.07,
-    "run_off": -0.47,
-    "pass_off": -0.48,
+    "run_def": 1.08,
+    "run_off": -0.46,
+    "pass_off": -0.49,
     "primetime": 0.0,
     "point_diff": 0.0,
     "record": 0.1,
-    "sor": 0.12,
+    "sor": 0.13,
     "qb": 0.03
    },
    "home_qb_out": false,
@@ -194,7 +77,46 @@
    "is_underdog_pick": false,
    "spread_pick": "Louisiana Tech Bulldogs",
    "spread_edge_pts": 7.7,
-   "vegas_miss": 0.57
+   "vegas_miss": 0.73
+  },
+  {
+   "league": "college",
+   "game_id": "cfb_401874321",
+   "week": 1,
+   "kickoff_et": "2027-01-02 16:00",
+   "kickoff_utc": "2027-01-02T21:00Z",
+   "home": "Wake Forest Demon Deacons",
+   "away": "Texas Longhorns",
+   "home_short": "WAKE",
+   "away_short": "TEX",
+   "home_favored_by": -3.5,
+   "open_line": -3.0,
+   "home_pts": 30,
+   "away_pts": 23,
+   "model_margin": 7.8,
+   "model_total": 53.0,
+   "vegas_total": 49.5,
+   "cats": {
+    "pass_def": -0.0,
+    "run_def": -0.77,
+    "run_off": 1.45,
+    "pass_off": 1.2,
+    "primetime": 0.0,
+    "point_diff": 0.23,
+    "record": 0.53,
+    "sor": -0.15,
+    "qb": 1.5
+   },
+   "home_qb_out": false,
+   "away_qb_out": false,
+   "qb_out_pts": 0.0,
+   "starters": {},
+   "home_win_prob": 0.677,
+   "winner_pick": "Wake Forest Demon Deacons",
+   "is_underdog_pick": true,
+   "spread_pick": "Wake Forest Demon Deacons",
+   "spread_edge_pts": 10.8,
+   "vegas_miss": 0.24
   },
   {
    "league": "nfl",
@@ -267,9 +189,9 @@
    "vegas_total": 44.0,
    "cats": {
     "pass_def": 0.51,
-    "run_def": 1.63,
-    "run_off": -0.55,
-    "pass_off": 0.4,
+    "run_def": 1.62,
+    "run_off": -0.56,
+    "pass_off": 0.41,
     "primetime": 0.0,
     "point_diff": 0.48,
     "record": 0.39,
@@ -285,7 +207,7 @@
    "is_underdog_pick": false,
    "spread_pick": "Ohio Bobcats",
    "spread_edge_pts": 3.5,
-   "vegas_miss": 0.03
+   "vegas_miss": 0.07
   },
   {
    "league": "college",
@@ -297,34 +219,34 @@
    "away": "Iowa State Cyclones",
    "home_short": "LSU",
    "away_short": "ISU",
-   "home_favored_by": 7.0,
+   "home_favored_by": 6.5,
    "open_line": 7.0,
    "home_pts": 31,
    "away_pts": 22,
-   "model_margin": 9.1,
+   "model_margin": 9.2,
    "model_total": 53.5,
    "vegas_total": 53.0,
    "cats": {
-    "pass_def": 1.64,
-    "run_def": 0.87,
-    "run_off": -0.39,
-    "pass_off": 0.72,
+    "pass_def": 1.63,
+    "run_def": 0.85,
+    "run_off": -0.41,
+    "pass_off": 0.78,
     "primetime": 1.03,
-    "point_diff": 0.45,
+    "point_diff": 0.46,
     "record": 0.32,
-    "sor": 0.35,
+    "sor": 0.38,
     "qb": 0.09
    },
    "home_qb_out": false,
    "away_qb_out": false,
    "qb_out_pts": 0.0,
    "starters": {},
-   "home_win_prob": 0.704,
+   "home_win_prob": 0.706,
    "winner_pick": "LSU Tigers",
    "is_underdog_pick": false,
    "spread_pick": "LSU Tigers",
-   "spread_edge_pts": 2.1,
-   "vegas_miss": 0.14
+   "spread_edge_pts": 2.2,
+   "vegas_miss": 0.19
   },
   {
    "league": "nfl",
@@ -336,7 +258,7 @@
    "away": "KC",
    "home_short": "LAC",
    "away_short": "KC",
-   "home_favored_by": -7.5,
+   "home_favored_by": -7.0,
    "open_line": -7.0,
    "home_pts": 18,
    "away_pts": 25,
@@ -428,7 +350,7 @@
    "is_underdog_pick": false,
    "spread_pick": "ATL",
    "spread_edge_pts": 0.8,
-   "vegas_miss": 0.82
+   "vegas_miss": 0.81
   },
   {
    "league": "nfl",
@@ -532,7 +454,7 @@
    "is_underdog_pick": false,
    "spread_pick": "CLE",
    "spread_edge_pts": 0.9,
-   "vegas_miss": 0.79
+   "vegas_miss": 0.77
   },
   {
    "league": "nfl",
@@ -546,9 +468,9 @@
    "away_short": "NYG",
    "home_favored_by": 3.0,
    "open_line": 3.0,
-   "home_pts": 26,
-   "away_pts": 25,
-   "model_margin": 1.2,
+   "home_pts": 28,
+   "away_pts": 23,
+   "model_margin": 4.0,
    "model_total": 51.0,
    "vegas_total": 53.5,
    "cats": {
@@ -563,7 +485,7 @@
     "qb": 1.12
    },
    "home_qb_out": false,
-   "away_qb_out": false,
+   "away_qb_out": true,
    "qb_out_pts": 0.0,
    "starters": {
     "home": {
@@ -573,18 +495,18 @@
      "out": 0
     },
     "away": {
-     "pts": -0.2,
-     "new": 0,
-     "name": "J.J. McCarthy",
-     "out": 0
+     "pts": -3.0,
+     "new": 1,
+     "name": null,
+     "out": 1
     }
    },
-   "home_win_prob": 0.537,
+   "home_win_prob": 0.618,
    "winner_pick": "DAL",
    "is_underdog_pick": false,
-   "spread_pick": "NYG",
-   "spread_edge_pts": 1.8,
-   "vegas_miss": 0.34
+   "spread_pick": "DAL",
+   "spread_edge_pts": 1.0,
+   "vegas_miss": 0.43
   },
   {
    "league": "nfl",
@@ -596,7 +518,7 @@
    "away": "BUF",
    "home_short": "MIA",
    "away_short": "BUF",
-   "home_favored_by": -16.5,
+   "home_favored_by": -15.5,
    "open_line": -17.5,
    "home_pts": 19,
    "away_pts": 29,
@@ -688,7 +610,7 @@
    "is_underdog_pick": true,
    "spread_pick": "NYJ",
    "spread_edge_pts": 6.5,
-   "vegas_miss": 0.51
+   "vegas_miss": 0.52
   },
   {
    "league": "nfl",
@@ -740,7 +662,7 @@
    "is_underdog_pick": true,
    "spread_pick": "TB",
    "spread_edge_pts": 4.0,
-   "vegas_miss": -0.66
+   "vegas_miss": -0.68
   },
   {
    "league": "nfl",
@@ -771,7 +693,7 @@
     "qb": 1.73
    },
    "home_qb_out": false,
-   "away_qb_out": false,
+   "away_qb_out": true,
    "qb_out_pts": 0.0,
    "starters": {
     "home": {
@@ -792,7 +714,7 @@
    "is_underdog_pick": true,
    "spread_pick": "TEN",
    "spread_edge_pts": 5.5,
-   "vegas_miss": 0.79
+   "vegas_miss": 0.84
   },
   {
    "league": "nfl",
@@ -806,9 +728,9 @@
    "away_short": "LV",
    "home_favored_by": -4.5,
    "open_line": -5.5,
-   "home_pts": 24,
+   "home_pts": 23,
    "away_pts": 27,
-   "model_margin": -3.4,
+   "model_margin": -4.2,
    "model_total": 50.7,
    "vegas_total": 46.5,
    "cats": {
@@ -827,10 +749,10 @@
    "qb_out_pts": 0.0,
    "starters": {
     "home": {
-     "pts": -1.0,
-     "new": 0,
-     "name": "Kedon Slovis",
-     "out": 0
+     "pts": -1.8,
+     "new": 1,
+     "name": null,
+     "out": 1
     },
     "away": {
      "pts": -0.6,
@@ -839,12 +761,12 @@
      "out": 0
     }
    },
-   "home_win_prob": 0.402,
+   "home_win_prob": 0.379,
    "winner_pick": "LV",
    "is_underdog_pick": false,
    "spread_pick": "ARI",
-   "spread_edge_pts": 2.1,
-   "vegas_miss": 0.45
+   "spread_edge_pts": 1.3,
+   "vegas_miss": 0.46
   },
   {
    "league": "nfl",
@@ -856,7 +778,7 @@
    "away": "DET",
    "home_short": "CHI",
    "away_short": "DET",
-   "home_favored_by": 5.5,
+   "home_favored_by": 6.0,
    "open_line": 4.5,
    "home_pts": 25,
    "away_pts": 22,
@@ -896,7 +818,7 @@
    "is_underdog_pick": false,
    "spread_pick": "DET",
    "spread_edge_pts": 1.8,
-   "vegas_miss": -0.0
+   "vegas_miss": 0.03
   },
   {
    "league": "nfl",
@@ -1000,7 +922,7 @@
    "is_underdog_pick": false,
    "spread_pick": "DEN",
    "spread_edge_pts": 0.3,
-   "vegas_miss": -0.34
+   "vegas_miss": -0.33
   },
   {
    "league": "nfl",
@@ -1018,7 +940,7 @@
    "away_pts": 19,
    "model_margin": 5.2,
    "model_total": 43.5,
-   "vegas_total": 40.5,
+   "vegas_total": 41.5,
    "cats": {
     "pass_def": -1.03,
     "run_def": 0.46,
@@ -1509,12 +1431,12 @@
  "live_record": {
   "college": {
    "winners": {
-    "right": 18,
-    "games": 26
+    "right": 20,
+    "games": 28
    },
    "spread": {
-    "right": 14,
-    "games": 25
+    "right": 15,
+    "games": 27
    },
    "underdogs": {
     "right": 4,
@@ -1522,7 +1444,7 @@
    },
    "beat_close": {
     "right": 4,
-    "games": 9
+    "games": 11
    }
   },
   "nfl": {
@@ -1564,18 +1486,18 @@
   {
    "model": "OLD weights, yards (original)",
    "league": "college",
-   "games": 7262,
+   "games": 7274,
    "win_%": 69.1,
    "spread_miss": 13.8,
-   "total_miss": 13.4,
+   "total_miss": 13.3,
    "vegas_spread_miss": 12.2,
-   "ATS_games": 7131,
+   "ATS_games": 7143,
    "ATS_%": 50.5,
    "luck_+/-": 1.2,
    "ATS_%_3pt_edge": 50.6,
-   "3pt_edge_games": 4787,
+   "3pt_edge_games": 4795,
    "vegas_total_miss": 12.8,
-   "over_under_%": 50.0
+   "over_under_%": 50.1
   },
   {
    "model": "NEW weights, yards, opp-adjusted",
@@ -1596,18 +1518,18 @@
   {
    "model": "NEW weights, yards, opp-adjusted",
    "league": "college",
-   "games": 7262,
+   "games": 7274,
    "win_%": 70.2,
    "spread_miss": 13.3,
-   "total_miss": 13.4,
+   "total_miss": 13.3,
    "vegas_spread_miss": 12.2,
-   "ATS_games": 7131,
+   "ATS_games": 7143,
    "ATS_%": 50.4,
    "luck_+/-": 1.2,
-   "ATS_%_3pt_edge": 49.8,
-   "3pt_edge_games": 4129,
+   "ATS_%_3pt_edge": 49.9,
+   "3pt_edge_games": 4138,
    "vegas_total_miss": 12.8,
-   "over_under_%": 50.0
+   "over_under_%": 50.1
   },
   {
    "model": "NEW weights, EPA/efficiency",
@@ -1628,18 +1550,18 @@
   {
    "model": "NEW weights, EPA/efficiency",
    "league": "college",
-   "games": 7262,
+   "games": 7274,
    "win_%": 69.3,
    "spread_miss": 13.7,
-   "total_miss": 13.4,
+   "total_miss": 13.3,
    "vegas_spread_miss": 12.2,
-   "ATS_games": 7131,
+   "ATS_games": 7143,
    "ATS_%": 50.2,
    "luck_+/-": 1.2,
    "ATS_%_3pt_edge": 50.1,
-   "3pt_edge_games": 4507,
+   "3pt_edge_games": 4516,
    "vegas_total_miss": 12.8,
-   "over_under_%": 50.0
+   "over_under_%": 50.1
   },
   {
    "model": "NEW weights, EPA, opp-adjusted",
@@ -1660,18 +1582,18 @@
   {
    "model": "NEW weights, EPA, opp-adjusted",
    "league": "college",
-   "games": 7262,
+   "games": 7274,
    "win_%": 69.6,
    "spread_miss": 13.4,
-   "total_miss": 13.4,
+   "total_miss": 13.3,
    "vegas_spread_miss": 12.2,
-   "ATS_games": 7131,
+   "ATS_games": 7143,
    "ATS_%": 50.8,
    "luck_+/-": 1.2,
    "ATS_%_3pt_edge": 50.6,
-   "3pt_edge_games": 4299,
+   "3pt_edge_games": 4307,
    "vegas_total_miss": 12.8,
-   "over_under_%": 50.0
+   "over_under_%": 50.1
   },
   {
    "model": "VEGAS-MISS model",
@@ -1692,18 +1614,18 @@
   {
    "model": "VEGAS-MISS model",
    "league": "college",
-   "games": 7262,
+   "games": 7274,
    "win_%": 73.1,
    "spread_miss": 12.3,
-   "total_miss": 13.4,
+   "total_miss": 13.3,
    "vegas_spread_miss": 12.2,
-   "ATS_games": 7131,
-   "ATS_%": 50.7,
+   "ATS_games": 7143,
+   "ATS_%": 50.6,
    "luck_+/-": 1.2,
    "ATS_%_3pt_edge": 53.1,
    "3pt_edge_games": 286,
    "vegas_total_miss": 12.8,
-   "over_under_%": 50.0
+   "over_under_%": 50.1
   }
  ],
  "backtest_underdogs": [
@@ -1718,8 +1640,8 @@
   {
    "model": "OLD weights, yards (original)",
    "league": "college",
-   "dog_picks": 1382,
-   "dog_won_%": 39.4,
+   "dog_picks": 1387,
+   "dog_won_%": 39.5,
    "luck_+/-": 2.6,
    "all_dogs_won_%": 26.9
   },
@@ -1734,8 +1656,8 @@
   {
    "model": "NEW weights, yards, opp-adjusted",
    "league": "college",
-   "dog_picks": 1079,
-   "dog_won_%": 40.3,
+   "dog_picks": 1084,
+   "dog_won_%": 40.4,
    "luck_+/-": 3.0,
    "all_dogs_won_%": 26.9
   },
@@ -1750,8 +1672,8 @@
   {
    "model": "NEW weights, EPA/efficiency",
    "league": "college",
-   "dog_picks": 1296,
-   "dog_won_%": 39.4,
+   "dog_picks": 1302,
+   "dog_won_%": 39.5,
    "luck_+/-": 2.7,
    "all_dogs_won_%": 26.9
   },
@@ -1766,8 +1688,8 @@
   {
    "model": "NEW weights, EPA, opp-adjusted",
    "league": "college",
-   "dog_picks": 1193,
-   "dog_won_%": 39.3,
+   "dog_picks": 1198,
+   "dog_won_%": 39.4,
    "luck_+/-": 2.8,
    "all_dogs_won_%": 26.9
   },
